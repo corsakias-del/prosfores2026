@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TN Προσφορές 2026 — Νεκτάριος Τομπούδης • Κ-443</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --tn-dark: #1F242B;
+      --tn-orange: #E86A17;
+      --tn-orange-dark: #c9560e;
+      --tn-white: #FFFFFF;
+      --tn-gray: #F2F4F7;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--tn-gray);
+      color: var(--tn-dark);
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Hide number input spinners */
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    /* Custom toast notification */
+    #toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: #1F242B;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      border: 1px solid #E86A17;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 9999;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Smooth tab transition */
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Selected item highlight */
+    .job-card.selected {
+      border-color: var(--tn-orange);
+      background-color: #FFF9F5;
+      box-shadow: 0 2px 10px rgba(232, 106, 23, 0.12);
+    }
+
+    /* Print Styles: Clean A4 Portrait Offer */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm 8mm 10mm 8mm;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        color: #1F242B !important;
+        font-size: 8.2pt !important;
+        line-height: 1.15 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      #tab-offer {
+        display: block !important;
+      }
+
+      #tab-select {
+        display: none !important;
+      }
+
+      #offer-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+
+      .print-header {
+        padding-bottom: 6px !important;
+        margin-bottom: 6px !important;
+      }
+
+      .print-client-box {
+        padding: 6px 8px !important;
+        margin-bottom: 6px !important;
+        gap: 6px !important;
+      }
+
+      .print-input {
+        border: none !important;
+        border-bottom: 1px solid #cbd5e1 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        padding: 1px 0 !important;
+        font-weight: 600 !important;
+        font-size: 8.5pt !important;
+      }
+
+      table {
+        page-break-inside: auto;
+        font-size: 8pt !important;
+        line-height: 1.15 !important;
+      }
+      table th {
+        padding: 3px 4px !important;
+        font-size: 8pt !important;
+      }
+      table td {
+        padding: 2.5px 4px !important;
+        font-size: 8pt !important;
+        line-height: 1.15 !important;
+      }
+      tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+      }
+      thead {
+        display: table-header-group;
+      }
+
+      .print-totals-wrap {
+        margin-bottom: 0 !important;
+      }
+      .print-totals-box {
+        font-size: 8.5pt !important;
+      }
+      .print-totals-box > div {
+        padding: 3px 8px !important;
+      }
+
+      /* Appendix 2 cleanly on its own final page */
+      .appendix-page {
+        page-break-before: always !important;
+        break-before: page !important;
+        border-top: none !important;
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+      }
+
+      .appendix-section {
+        page-break-inside: avoid;
+        font-size: 8.5pt !important;
+        line-height: 1.3 !important;
+      }
+      .signatures-block {
+        page-break-inside: avoid;
+        margin-top: 24px !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top App Bar (Hidden on print) -->
+  <header class="no-print sticky top-0 z-40 bg-[#1F242B] text-white shadow-md border-b-2 border-[#E86A17]">
+    <div class="max-w-4xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- Modern TN SVG Logo -->
+        <svg class="w-12 h-8 flex-shrink-0" viewBox="0 0 120 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="TN Logo">
+          <rect x="2" y="2" width="116" height="70" rx="14" fill="#1F242B" stroke="#E86A17" stroke-width="4" />
+          <path d="M18 19H48V28H38V55H28V28H18V19Z" fill="#FFFFFF" />
+          <path d="M74 55V19H84L98 40V19H107V55H97L83 34V55H74Z" fill="#FFFFFF" />
+          <path d="M65 8L46 40H59L51 66L74 32H60L65 8Z" fill="#E86A17" stroke="#1F242B" stroke-width="2" stroke-linejoin="round" />
+        </svg>
+        <div class="min-w-0 leading-tight">
+          <div class="text-sm sm:text-base font-bold truncate">Νεκτάριος Τομπούδης • Κ-443</div>
+          <div class="text-[11px] text-gray-300 truncate">Ηλεκτρολόγος Μηχανικός Τ.Ε. • Τιμοκατάλογος 2026</div>
+        </div>
+      </div>
+
+      <!-- Quick badge count -->
+      <button onclick="switchTab('offer')" class="flex-shrink-0 bg-[#E86A17] hover:bg-[#c9560e] text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5 transition">
+        <span>Προσφορά</span>
+        <span id="header-badge" class="bg-white text-[#1F242B] px-1.5 py-0.5 rounded-full text-[11px] leading-none">0</span>
+      </button>
+    </div>
+
+    <!-- Main Tab Switcher -->
+    <div class="max-w-4xl mx-auto px-3 sm:px-4 grid grid-cols-2 gap-1 bg-[#161a1f]">
+      <button id="btn-tab-select" onclick="switchTab('select')" class="py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-[#E86A17] text-white transition flex items-center justify-center gap-1.5">
+        <span>1. Επιλογή Εργασιών</span>
+      </button>
+      <button id="btn-tab-offer" onclick="switchTab('offer')" class="py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-gray-400 hover:text-white transition flex items-center justify-center gap-1.5">
+        <span>2. Προσφορά Πελάτη</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-4 py-4 pb-28">
+
+    <!-- ===================================================== -->
+    <!-- TAB 1: ΕΠΙΛΟΓΗ ΕΡΓΑΣΙΩΝ                               -->
+    <!-- ===================================================== -->
+    <section id="tab-select" class="tab-panel active">
+      <!-- Filter & Search Controls -->
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-3 sm:p-4 mb-4 space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-[#1F242B] mb-1">
+            Κατηγορία Εργασιών
+          </label>
+          <!-- Custom Popup / Bottom-Sheet Trigger Button -->
+          <button type="button" id="category-picker-btn" onclick="openCategoryModal()" class="w-full bg-[#F2F4F7] hover:bg-gray-200/70 border border-gray-300 text-[#1F242B] text-sm rounded-xl px-3 py-2.5 flex items-center justify-between gap-2 focus:outline-none focus:ring-2 focus:ring-[#E86A17] font-medium transition">
+            <span id="category-picker-label" class="truncate text-left">Όλες οι κατηγορίες (91 εργασίες)</span>
+            <span class="flex items-center gap-1.5 flex-shrink-0">
+              <span id="category-picker-badge" class="hidden inline-flex items-center gap-1 bg-[#E86A17] text-white text-[11px] font-bold px-2 py-0.5 rounded-full"></span>
+              <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </span>
+          </button>
+          <!-- Hidden select kept for compatibility with renderJobList -->
+          <select id="category-select" class="hidden" onchange="renderJobList()">
+            <option value="all">Όλες οι κατηγορίες (91 εργασίες)</option>
+          </select>
+        </div>
+
+        <div class="relative">
+          <input id="search-input" type="text" oninput="renderJobList()" placeholder="Αναζήτηση εργασίας (π.χ. πίνακας, ΥΔΕ, 3x2,5, σποτ...)" class="w-full bg-[#F2F4F7] border border-gray-300 text-[#1F242B] text-sm rounded-xl pl-9 pr-8 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#E86A17]" />
+          <svg class="w-4 h-4 text-gray-500 absolute left-3 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <button onclick="clearSearch()" id="clear-search-btn" class="hidden absolute right-2.5 top-2.5 text-gray-400 hover:text-gray-700 p-1">✕</button>
+        </div>
+
+        <!-- Quick filter pills -->
+        <div class="flex items-center justify-between text-xs text-gray-600 pt-0.5">
+          <span id="results-count" class="font-medium">Εμφανίζονται 91 εργασίες</span>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none font-medium text-[#1F242B]">
+            <input id="only-selected-toggle" type="checkbox" onchange="renderJobList()" class="rounded text-[#E86A17] focus:ring-[#E86A17]" />
+            <span>Μόνο επιλεγμένες</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Jobs List Container -->
+      <div id="jobs-container" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- TAB 2: ΠΡΟΣΦΟΡΑ ΠΕΛΑΤΗ                                -->
+    <!-- ===================================================== -->
+    <section id="tab-offer" class="tab-panel">
+
+      <!-- Action Buttons (Hidden on Print) -->
+      <div class="no-print bg-white rounded-2xl shadow-sm border border-gray-200 p-3 sm:p-4 mb-4">
+        <div class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2.5">Εξαγωγή & Αποστολή Προσφοράς</div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <button onclick="window.print()" class="bg-[#1F242B] hover:bg-black text-white text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition shadow-sm">
+            <svg class="w-4 h-4 text-[#E86A17]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            <span>Εκτύπωση / PDF</span>
+          </button>
+          <button onclick="sendWhatsApp()" class="bg-[#25D366] hover:bg-[#1ebe5a] text-white text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition shadow-sm">
+            <span>WhatsApp</span>
+          </button>
+          <button onclick="sendViber()" class="bg-[#7360F2] hover:bg-[#5e4be0] text-white text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition shadow-sm">
+            <span>Viber</span>
+          </button>
+          <button onclick="sendEmail()" class="bg-[#E86A17] hover:bg-[#c9560e] text-white text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition shadow-sm">
+            <span>Email</span>
+          </button>
+          <button onclick="copyOfferText()" class="bg-[#F2F4F7] hover:bg-gray-200 text-[#1F242B] border border-gray-300 text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+            <span>Αντιγραφή</span>
+          </button>
+          <button onclick="confirmResetOffer()" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+            <span>Καθαρισμός</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable Offer Sheet (A4 Portrait Style) -->
+      <div id="offer-sheet" class="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sm:p-6">
+
+        <!-- Offer Header -->
+        <div class="print-header flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#1F242B] pb-4 mb-4">
+          <div class="flex items-center gap-3">
+            <!-- Modern TN SVG Logo -->
+            <svg class="w-16 h-10 flex-shrink-0" viewBox="0 0 120 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="116" height="70" rx="14" fill="#1F242B" stroke="#E86A17" stroke-width="4" />
+              <path d="M18 19H48V28H38V55H28V28H18V19Z" fill="#FFFFFF" />
+              <path d="M74 55V19H84L98 40V19H107V55H97L83 34V55H74Z" fill="#FFFFFF" />
+              <path d="M65 8L46 40H59L51 66L74 32H60L65 8Z" fill="#E86A17" stroke="#1F242B" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+            <div>
+              <h1 class="text-base sm:text-lg font-extrabold text-[#1F242B] leading-tight">ΤΟΜΠΟΥΔΗΣ ΝΕΚΤΑΡΙΟΣ</h1>
+              <p class="text-xs font-semibold text-[#E86A17]">Ηλεκτρολόγος Μηχανικός Τ.Ε. • Κ-443</p>
+              <p class="text-[11px] text-gray-600 mt-0.5">Άγιος Χριστόφορος Παγγαίου, Καβάλα • 6939403195 • electricalchief@gmail.com</p>
+            </div>
+          </div>
+          <div class="sm:text-right border-l-4 sm:border-l-0 sm:border-r-4 border-[#E86A17] pl-3 sm:pl-0 sm:pr-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-gray-500">Οικονομική Προσφορά</div>
+            <div class="text-sm font-bold text-[#1F242B]">Ισχύς: 30 ημέρες</div>
+          </div>
+        </div>
+
+        <!-- Client Info Fields -->
+        <div class="print-client-box grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5 bg-[#F2F4F7] p-3 rounded-xl border border-gray-200">
+          <div>
+            <label for="client-name" class="block text-[11px] font-bold text-gray-600 uppercase mb-0.5">Προς (Πελάτης)</label>
+            <input id="client-name" type="text" oninput="saveMeta()" placeholder="Ονοματεπώνυμο / Εταιρεία" class="print-input w-full bg-white border border-gray-300 rounded-lg px-2.5 py-1.5 text-sm text-[#1F242B] focus:outline-none focus:ring-2 focus:ring-[#E86A17]" />
+          </div>
+          <div>
+            <label for="client-project" class="block text-[11px] font-bold text-gray-600 uppercase mb-0.5">Έργο / Τοποθεσία</label>
+            <input id="client-project" type="text" oninput="saveMeta()" placeholder="Περιγραφή έργου / διεύθυνση" class="print-input w-full bg-white border border-gray-300 rounded-lg px-2.5 py-1.5 text-sm text-[#1F242B] focus:outline-none focus:ring-2 focus:ring-[#E86A17]" />
+          </div>
+          <div>
+            <label for="offer-date" class="block text-[11px] font-bold text-gray-600 uppercase mb-0.5">Ημερομηνία</label>
+            <input id="offer-date" type="date" onchange="saveMeta()" class="print-input w-full bg-white border border-gray-300 rounded-lg px-2.5 py-1.5 text-sm text-[#1F242B] focus:outline-none focus:ring-2 focus:ring-[#E86A17]" />
+          </div>
+        </div>
+
+        <!-- Offer Items Table -->
+        <div class="overflow-x-auto mb-4">
+          <table class="w-full border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#1F242B] text-white">
+                <th class="py-2 px-2 text-center font-semibold border border-[#1F242B] w-10">Α/Α</th>
+                <th class="py-2 px-2 text-left font-semibold border border-[#1F242B]">Είδος Εργασίας</th>
+                <th class="py-2 px-2 text-center font-semibold border border-[#1F242B] w-14">Μον.</th>
+                <th class="py-2 px-2 text-center font-semibold border border-[#1F242B] w-20">Ποσότ.</th>
+                <th class="py-2 px-2 text-right font-semibold border border-[#1F242B] w-24">Τιμή (€)</th>
+                <th class="py-2 px-2 text-right font-semibold border border-[#1F242B] w-24">Σύνολο (€)</th>
+                <th class="no-print py-2 px-1 text-center font-semibold border border-[#1F242B] w-8"></th>
+              </tr>
+            </thead>
+            <tbody id="offer-table-body">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Empty Offer Placeholder -->
+        <div id="offer-empty" class="hidden text-center py-8 bg-[#F2F4F7] rounded-xl border border-dashed border-gray-300 mb-4">
+          <p class="text-sm font-semibold text-gray-600 mb-2">Δεν έχετε επιλέξει ακόμα καμία εργασία.</p>
+          <button onclick="switchTab('select')" class="no-print bg-[#E86A17] hover:bg-[#c9560e] text-white text-xs font-bold px-4 py-2 rounded-xl transition">
+            ← Μετάβαση στην Επιλογή Εργασιών
+          </button>
+        </div>
+
+        <!-- Totals Block -->
+        <div class="print-totals-wrap flex justify-end mb-6">
+          <div class="print-totals-box w-full sm:w-80 bg-[#F2F4F7] rounded-xl border border-gray-300 overflow-hidden">
+            <div class="flex justify-between items-center px-3.5 py-2 border-b border-gray-200 text-sm">
+              <span class="font-medium text-gray-700">Κόστος (άνευ ΦΠΑ)</span>
+              <span id="sum-subtotal" class="font-bold text-[#1F242B]">0,00 €</span>
+            </div>
+            <div class="flex justify-between items-center px-3.5 py-2 border-b border-gray-200 text-sm">
+              <div class="flex items-center gap-2">
+                <span class="font-medium text-gray-700">Έκπτωση (%)</span>
+                <input id="discount-input" type="number" min="0" max="100" step="0.5" value="0" oninput="saveMeta(); renderOffer();" class="print-input w-14 text-center bg-white border border-gray-300 rounded px-1 py-0.5 text-xs font-bold text-[#1F242B] focus:outline-none focus:ring-1 focus:ring-[#E86A17]" />
+              </div>
+              <span id="sum-discount" class="font-semibold text-gray-700">-0,00 €</span>
+            </div>
+            <div class="flex justify-between items-center px-3.5 py-2 border-b border-gray-200 text-sm">
+              <span class="font-medium text-gray-700">Καθαρό (μετά έκπτωσης)</span>
+              <span id="sum-after-discount" class="font-bold text-[#1F242B]">0,00 €</span>
+            </div>
+            <div class="flex justify-between items-center px-3.5 py-2 border-b border-gray-300 text-sm">
+              <span class="font-medium text-gray-700">ΦΠΑ (24%)</span>
+              <span id="sum-vat" class="font-bold text-[#1F242B]">0,00 €</span>
+            </div>
+            <div class="flex justify-between items-center px-3.5 py-2.5 bg-[#1F242B] text-white">
+              <span class="font-bold text-sm uppercase tracking-wide">Τελικό Σύνολο</span>
+              <span id="sum-total" class="font-extrabold text-base text-[#E86A17]">0,00 €</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Appendix 2: Technical Specifications & Terms (Separate final page on print) -->
+        <div class="appendix-page appendix-section border-t-2 border-[#1F242B] pt-4 mt-4 space-y-3 text-xs leading-relaxed text-[#1F242B]">
+          <div class="flex items-center justify-between bg-[#1F242B] text-white px-3 py-1.5 rounded-lg">
+            <h2 class="font-bold text-xs sm:text-sm">Παράρτημα 2 — Τεχνικές Προδιαγραφές & Όροι Προσφοράς</h2>
+            <span class="text-[10px] text-gray-300 hidden sm:inline">Αναπόσπαστο τμήμα</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Section 1 -->
+            <div class="bg-[#F2F4F7] p-3 rounded-xl border border-gray-200">
+              <h3 class="font-bold text-[#E86A17] mb-1">1. Κανονισμός & Αντικείμενο Εργασιών (ΕΗΕ – HD 60364 / ΕΛΟΤ 60364)</h3>
+              <ul class="list-disc pl-4 space-y-1 text-gray-700">
+                <li>Κατασκευή Εσωτερικής Ηλεκτρικής Εγκατάστασης (ΕΗΕ) σύμφωνα με τον κανονισμό <strong>HD 60364 / ΕΛΟΤ 60364</strong>, με επώνυμα πιστοποιημένα υλικά και άρτια τεχνική εκτέλεση.</li>
+                <li>Περιλαμβάνει σωληνώσεις, καλωδιώσεις, γενικό πίνακα, σύνδεση συσκευών και γραμμές ασθενών ρευμάτων (τηλέφωνο / δίκτυο / TV) βάσει της προσφοράς.</li>
+                <li>Διαστασιολόγηση κυκλωμάτων & πίνακα (γενικός διακόπτης, γενική ασφάλεια, ΔΔΕ 30mA, κυκλώματα φωτισμού/πριζών) ανάλογα με τις ανάγκες του έργου.</li>
+              </ul>
+            </div>
+
+            <!-- Section 2 -->
+            <div class="bg-[#F2F4F7] p-3 rounded-xl border border-gray-200">
+              <h3 class="font-bold text-[#E86A17] mb-1">2. Εξαιρέσεις Προσφοράς (εκτός ρητής συμφωνίας)</h3>
+              <ul class="list-disc pl-4 space-y-1 text-gray-700">
+                <li><strong>Συστήματα & Εξοπλισμός:</strong> Κάμερες, συναγερμός, τηλεφωνικές συσκευές/κέντρα, ενεργός εξοπλισμός δικτύου (routers, switches), κεραίες & ενισχυτές TV.</li>
+                <li><strong>Τελικό Υλικό & Συσκευές:</strong> Ηλεκτρικές συσκευές, πριζοδιακοπτικό υλικό και φωτιστικά σώματα παντός τύπου.</li>
+                <li><strong>Οικοδομικές Εργασίες:</strong> Μερεμέτια, σοβαντίσματα, εκσκαφές και οικοδομικά υλικά επί τόπου (ευθύνη εργοδότη).</li>
+                <li><strong>ΔΕΔΔΗΕ:</strong> Έντυπα, αιτήσεις ηλεκτροδότησης & ΥΔΕ (εφόσον δεν αναγράφονται στον πίνακα). Νέες εργασίες κοστολογούνται κατόπιν συμφωνίας.</li>
+              </ul>
+            </div>
+
+            <!-- Section 3 -->
+            <div class="bg-[#F2F4F7] p-3 rounded-xl border border-gray-200">
+              <h3 class="font-bold text-[#E86A17] mb-1">3. Τεχνικές Προδιαγραφές Υλικών</h3>
+              <ul class="list-disc pl-4 space-y-1 text-gray-700">
+                <li><strong>Πίνακες & Εξαρτήματα:</strong> Οίκων <strong>Gewiss, ABB, Hager</strong>, κιβώτια <strong>Hager</strong> ή <strong>Geyer</strong>, πλήρης σήμανση κυκλωμάτων και κλέμμες <strong>WAGO/OBO</strong>.</li>
+                <li><strong>Προστασία & ΔΔΕ:</strong> Ρελέ διαρροής <strong>Τύπου Α</strong> κατά ΕΛΟΤ 60364 (προαιρετικά Τύπου F), απαγωγός κρουστικών υπερτάσεων <strong>SPD</strong> στον γενικό πίνακα και σύσταση RCD/RCBO 10mA σε λουτρά/WC.</li>
+                <li><strong>Καλώδια & Σωληνώσεις:</strong> Ελληνικών εταιρειών (<strong>CABLEL, Nexans</strong> κ.λπ.) – ΝΥΑ εντός τοιχοποιίας, ΝΥΜ σε δάπεδα/γυψοσανίδες, ΝΥΥ εξωτερικά. Σωλήνες 320Nm εσωτερικά & ενισχυμένοι στα δάπεδα.</li>
+              </ul>
+            </div>
+
+          <!-- Signatures Block -->
+          <div class="signatures-block grid grid-cols-2 gap-6 mt-8 pt-4 border-t border-gray-300 text-xs text-center">
+            <div>
+              <div class="font-bold text-[#1F242B] mb-10">Ο Ανάδοχος Μελετητής / Εγκαταστάτης</div>
+              <div class="border-t border-gray-400 pt-1 text-gray-600">Νεκτάριος Τομπούδης • Κ-443<br />Ηλεκτρολόγος Μηχανικός Τ.Ε.</div>
+            </div>
+            <div>
+              <div class="font-bold text-[#1F242B] mb-10">Αποδοχή Εργοδότη / Πελάτη</div>
+              <div class="border-t border-gray-400 pt-1 text-gray-600">Ονοματεπώνυμο, Υπογραφή & Σφραγίδα</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Custom Category Popup / Bottom-Sheet Modal -->
+  <div id="category-modal" class="no-print hidden fixed inset-0 z-50 bg-black/60 flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="handleCategoryModalBackdrop(event)">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl border border-gray-200 max-h-[82vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 bg-[#1F242B] text-white border-b-2 border-[#E86A17]">
+        <div>
+          <h3 class="text-sm font-bold">Επιλογή Κατηγορίας</h3>
+          <p class="text-[11px] text-gray-300">Εμφανίζεται ✓ και πλήθος επιλεγμένων εργασιών</p>
+        </div>
+        <button type="button" onclick="closeCategoryModal()" class="text-gray-300 hover:text-white text-lg font-bold px-2 py-1">✕</button>
+      </div>
+      <div id="category-modal-list" class="overflow-y-auto p-3 space-y-2">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Bottom Bar (Tab 1 only, hidden on print) -->
+  <div id="sticky-bar" class="no-print fixed bottom-0 left-0 right-0 z-40 bg-[#1F242B] text-white border-t-2 border-[#E86A17] shadow-2xl">
+    <div class="max-w-4xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
+      <div class="min-w-0 leading-tight">
+        <div class="text-[11px] text-gray-300">
+          Επιλεγμένες: <strong id="sticky-count" class="text-white">0</strong> εργασίες
+        </div>
+        <div class="text-sm sm:text-base font-extrabold text-[#E86A17]">
+          <span id="sticky-total">0,00 €</span> <span class="text-[10px] font-normal text-gray-300">(άνευ ΦΠΑ)</span>
+        </div>
+      </div>
+      <button onclick="switchTab('offer')" class="flex-shrink-0 bg-[#E86A17] hover:bg-[#c9560e] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow transition flex items-center gap-1">
+        <span>Μετάβαση στην Προσφορά</span>
+        <span>→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Custom Toast Message Box -->
+  <div id="toast"></div>
+
+  <!-- Custom Confirm Modal (No native alert/confirm) -->
+  <div id="confirm-modal" class="no-print hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-gray-200">
+      <h3 class="text-base font-bold text-[#1F242B] mb-2">Καθαρισμός Προσφοράς;</h3>
+      <p class="text-sm text-gray-600 mb-5">Θέλετε σίγουρα να μηδενίσετε όλες τις επιλεγμένες ποσότητες και τα στοιχεία πελάτη;</p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 text-sm font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl transition">Ακύρωση</button>
+        <button onclick="executeResetOffer()" class="px-4 py-2 text-sm font-bold text-white bg-red-600 hover:bg-red-700 rounded-xl transition">Ναι, Καθαρισμός</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CATALOG DATA (9 Categories, 91 Jobs)
+    // =========================================================================
+    const CATEGORIES = [
+      { id: 1, name: "1. ΥΔΕ, Εργασίες Μπετού & Σωλήνες" },
+      { id: 2, name: "2. Γείωση" },
+      { id: 3, name: "3. Παροχές" },
+      { id: 4, name: "4. Πίνακες" },
+      { id: 5, name: "5. Ανεξάρτητες Γραμμές" },
+      { id: 6, name: "6. Σημεία Ρευματοληψίας, Λήψης & Λειτουργίας" },
+      { id: 7, name: "7. Τοποθέτηση" },
+      { id: 8, name: "8. Σύνδεση & Αυτονομία / Θέρμανση" },
+      { id: 9, name: "9. Θυροτηλέφωνα, Τηλέφωνα, Δίκτυα, TV & Συναγερμός" }
+    ];
+
+    const JOBS = [
+      // 1. ΥΔΕ, Εργασίες Μπετού & Σωλήνες
+      { id: 1, cat: 1, desc: "Έκδοση ΥΔΕ", unit: "τεμ", price: 130 },
+      { id: 2, cat: 1, desc: "Αίτηση ΔΕΔΔΗΕ/ΥΔΕ/ μέχρι τελική ηλεκτροδότηση", unit: "τεμ", price: 180 },
+      { id: 3, cat: 1, desc: "Κατασκευή φρεατίων διέλευσης σωλήνων και καλωδίων (χωρίς προμήθεια φρεατίων)", unit: "τεμ", price: 30 },
+      { id: 4, cat: 1, desc: "Τοποθέτηση R50/R63 μπετού με σωλήνα 750Nm σε ξυλότυπο", unit: "τεμ", price: 8 },
+      { id: 5, cat: 1, desc: "Αγωγός γείωσης - χαλκός 25mm2 (σύνδεση θεμελιακής με ΔΕΔΔΗΕ)", unit: "μ", price: 8 },
+      { id: 6, cat: 1, desc: "Σωλήνας υπογείων / σκυροδέματος διελεύσεων Φ20 750Nm - προμήθεια & εγκατάσταση", unit: "μ", price: 1 },
+      { id: 7, cat: 1, desc: "Σωλήνας υπογείων / σκυροδέματος διελεύσεων Φ25 450Nm", unit: "μ", price: 1.2 },
+      { id: 8, cat: 1, desc: "Σωλήνας υπογείων / σκυροδέματος διελεύσεων Φ32 450Nm", unit: "μ", price: 1.4 },
+      { id: 9, cat: 1, desc: "Σωλήνας υπογείων διελεύσεων Φ40 450Nm", unit: "μ", price: 2 },
+      { id: 10, cat: 1, desc: "Σωλήνας υπογείων διελεύσεων Φ50 450Nm", unit: "μ", price: 3 },
+      { id: 11, cat: 1, desc: "Σωλήνας υπογείων διελεύσεων Φ63 450Nm", unit: "μ", price: 5 },
+      { id: 12, cat: 1, desc: "Σωλήνας υπογείων διελεύσεων Φ110 450Nm", unit: "μ", price: 7 },
+
+      // 2. Γείωση
+      { id: 13, cat: 2, desc: "Κατασκευή γείωσης / συνδέσεων με χαλκό στη θέση μετρητή", unit: "τεμ", price: 100 },
+      { id: 14, cat: 2, desc: "Προμήθεια-τοποθέτηση ισοδυναμικής μπάρας γείωσης", unit: "τεμ", price: 30 },
+      { id: 15, cat: 2, desc: "Γείωση εργοταξιακού", unit: "τεμ", price: 80 },
+      { id: 16, cat: 2, desc: "Θεμελιακή γείωση – εργασία", unit: "μ", price: 5 },
+      { id: 17, cat: 2, desc: "Θεμελιακή γείωση - προμήθεια και τοποθέτηση", unit: "μ", price: 10 },
+      { id: 18, cat: 2, desc: "Αγωγός γείωσης (σύνδεση θεμελιακής με μετρητή-πίνακα) – εργασία", unit: "μ", price: 3 },
+
+      // 3. Παροχές
+      { id: 19, cat: 3, desc: "Παροχή Υποπίνακα 3x6", unit: "μ", price: 8 },
+      { id: 20, cat: 3, desc: "Παροχή Γενική με καλώδιο 3x10 NYY E1VV-R", unit: "μ", price: 13 },
+      { id: 21, cat: 3, desc: "Παροχή Γενική με καλώδιο 3x10 NYY E1VV-R με σωλήνα", unit: "μ", price: 14 },
+      { id: 22, cat: 3, desc: "Παροχή καλώδιο 3x10 NYY - εργασία", unit: "μ", price: 5 },
+      { id: 23, cat: 3, desc: "Παροχή τριφασική με καλώδιο 5x6 (υποπίνακας, αντλία, φορτιστής κλπ)", unit: "μ", price: 10 },
+      { id: 24, cat: 3, desc: "Παροχή καλώδιο 5x10 NYY - εργασία", unit: "μ", price: 5 },
+      { id: 25, cat: 3, desc: "Παροχή με καλώδιο 5x10 NYY E1VV-R", unit: "μ", price: 17 },
+      { id: 26, cat: 3, desc: "Παροχή Γενική με καλώδιο 5x16 NYY E1VV-R", unit: "μ", price: 22 },
+
+      // 4. Πίνακες
+      { id: 27, cat: 4, desc: "Εργοταξιακός πίνακας στεγανός 3Φ προμήθεια/εγκατάσταση", unit: "τεμ", price: 250 },
+      { id: 28, cat: 4, desc: "1Φ Πίνακας πλήρης 2 σειρών-αντικατάσταση - golf/Gewiss/prc", unit: "τεμ", price: 270 },
+      { id: 29, cat: 4, desc: "1Φ πίνακας πλήρης 2 σειρών με αντικεραυνικό - golf/Gewiss/prc - οικοδομή", unit: "τεμ", price: 250 },
+      { id: 30, cat: 4, desc: "1Φ πίνακας 3 σειρών (μέχρι 10 κυκλώματα) Volta - Hager", unit: "τεμ", price: 450 },
+      { id: 31, cat: 4, desc: "1Φ πίνακας 3 σειρών (μέχρι 10 κυκλώματα) Volta - υλικό Hager L+N με spd", unit: "τεμ", price: 530 },
+      { id: 32, cat: 4, desc: "Γενικός Πίνακας Κτιρίου, όπως στα σχέδια και την τεχνική περιγραφή", unit: "τεμ", price: 0, customPrice: true },
+      { id: 33, cat: 4, desc: "3Φ Πίνακας, 3 Σειρών/36 με αντικεραυνικά - golf/Gewiss/prc", unit: "τεμ", price: 400 },
+      { id: 34, cat: 4, desc: "3Φ Πίνακας, αντικεραυνικά - L+N ασφάλειες", unit: "τεμ", price: 480 },
+      { id: 35, cat: 4, desc: "3Φ πίνακας 4 σειρών (μέχρι 15 κυκλώματα) Volta - υλικό Hager με spd", unit: "τεμ", price: 580 },
+      { id: 36, cat: 4, desc: "3Φ πίνακας 4 σειρών (μέχρι 15 κυκλώματα) Volta - υλικό Hager L+N με spd", unit: "τεμ", price: 700 },
+      { id: 37, cat: 4, desc: "Υποπίνακας διανομής - κατασκευή υποδομής για υπόγειο", unit: "τεμ", price: 0, customPrice: true },
+      { id: 38, cat: 4, desc: "Πίνακας εξωτερικού φωτισμού κήπου", unit: "τεμ", price: 0, customPrice: true },
+
+      // 5. Ανεξάρτητες Γραμμές
+      { id: 39, cat: 5, desc: "Γραμμή ανεξάρτητη 3x1,5 μέχρι 15μ (ψυγείο, fancoil, μικροκυμάτων, alarm, cctv, LAN κλπ)", unit: "τεμ", price: 60 },
+      { id: 40, cat: 5, desc: "Γραμμή ανεξάρτητη 3x2,5 μέχρι 15-20μ (πλυντήριο, φούρνος, A/C πχ)", unit: "τεμ", price: 70 },
+      { id: 41, cat: 5, desc: "Γραμμή ανεξάρτητη 3x4 (θερμοσίφωνας, εστίες κλπ - ανά μέτρο)", unit: "μ", price: 7 },
+      { id: 42, cat: 5, desc: "Γραμμή ανεξάρτητη 3x4 μέχρι 15-20μ (ηλιακό πχ)", unit: "τεμ", price: 90 },
+      { id: 43, cat: 5, desc: "Γραμμή ανεξάρτητη 3x4 - επιπλέον ανά μέτρο", unit: "μ", price: 6 },
+      { id: 44, cat: 5, desc: "Γραμμή ανεξάρτητη 3x6 μέχρι 10-15μ (κουζίνα)", unit: "τεμ", price: 90 },
+      { id: 45, cat: 5, desc: "Γραμμή ανεξάρτητη 3x6 - επιπλέον ανά μέτρο", unit: "μ", price: 7 },
+      { id: 46, cat: 5, desc: "Γραμμή ανεξάρτητη 5x2,5 (εστίες, κουζίνα, A/C - ανά μέτρο)", unit: "μ", price: 7 },
+      { id: 47, cat: 5, desc: "Γραμμή ανεξάρτητη 5x2,5 μέχρι 15μ (κουζίνα, αντλία)", unit: "τεμ", price: 90 },
+      { id: 48, cat: 5, desc: "Γραμμή ανεξάρτητη 5x2,5 - επιπλέον ανά μέτρο", unit: "μ", price: 7 },
+      { id: 49, cat: 5, desc: "Γραμμή ανεξάρτητη 5x4 μέχρι 15μ (φορτιστής, αντλία)", unit: "τεμ", price: 120 },
+      { id: 50, cat: 5, desc: "Παροχή καλώδιο 5x1,5 (εξωτερικός φωτισμός κλπ)", unit: "μ", price: 5 },
+      { id: 51, cat: 5, desc: "Παροχή ηλεκτρικής αυλόπορτας 3x1,5 NYY E1VV-R", unit: "μ", price: 5 },
+      { id: 52, cat: 5, desc: "Γραμμή ανεξάρτητη 5x6 μέχρι 15μ (φορτιστής, αντλία)", unit: "τεμ", price: 150 },
+
+      // 6. Σημεία Ρευματοληψίας, Λήψης & Λειτουργίας
+      { id: 53, cat: 6, desc: "Σημείο λήψης απλού φωτιστικού (εσωτερικά ή έξω, 3x1,5 μέχρι 3μ)", unit: "τεμ", price: 25 },
+      { id: 54, cat: 6, desc: "Σημείο λήψης φωτιστικού εσωτερικά (σποτ οροφής, φωτιστικό ασφαλείας)", unit: "τεμ", price: 10 },
+      { id: 55, cat: 6, desc: "Σημείο λήψης φωτιστικού σποτ οροφής - παροχή", unit: "τεμ", price: 20 },
+      { id: 56, cat: 6, desc: "Επιπλέον γραμμή καλωδίωση σποτ / άναμμα", unit: "τεμ", price: 5 },
+      { id: 57, cat: 6, desc: "Σημείο λήψης φωτισμού LED / ράγας - γραμμή τροφοδοτικού", unit: "τεμ", price: 25 },
+      { id: 58, cat: 6, desc: "Σημείο λειτουργίας φωτιστικού (διακόπτης), απλός/διπλός, αλλερετούρ κλπ", unit: "τεμ", price: 15 },
+      { id: 59, cat: 6, desc: "Σημείο ρευματοληψίας (πρίζα) 3x1,5", unit: "τεμ", price: 35 },
+      { id: 60, cat: 6, desc: "Σημείο ρευματοληψίας (πρίζα) 3x2,5 - ενισχυμένη / πάγκου", unit: "τεμ", price: 45 },
+      { id: 61, cat: 6, desc: "Σημείο ρευματοληψίας πολλαπλή (2/3/4) με 3x2,5 (πάγκου)", unit: "τεμ", price: 55 },
+      { id: 62, cat: 6, desc: "Σημείο ρευματοληψίας συσκευής (απορροφητήρας, κουδούνι, εξαερισμός κλπ)", unit: "τεμ", price: 15 },
+      { id: 63, cat: 6, desc: "Αναμονή σύνδεσης ηλεκτρικό ρολό", unit: "τεμ", price: 25 },
+      { id: 64, cat: 6, desc: "Αναμονή σύνδεσης ηλεκτρική τέντα 5x1,5", unit: "τεμ", price: 50 },
+      { id: 65, cat: 6, desc: "Τοποθέτηση διακοπτικού υλικού (πρίζες, διακόπτες, TV, OTE, LAN κλπ)", unit: "τεμ", price: 2 },
+
+      // 7. Τοποθέτηση
+      { id: 66, cat: 7, desc: "Τοποθέτηση φωτιστικών απλών εσωτερικά", unit: "τεμ", price: 10 },
+      { id: 67, cat: 7, desc: "Τοποθέτηση φωτιστικών απλών εξωτερικά", unit: "τεμ", price: 5 },
+      { id: 68, cat: 7, desc: "Τοποθέτηση φωτιστικών σποτ απλής τρύπας", unit: "τεμ", price: 4 },
+      { id: 69, cat: 7, desc: "Τοποθέτηση φωτιστικών γύψινα χωνευτά σποτ / πολλαπλά / PL", unit: "τεμ", price: 10 },
+      { id: 70, cat: 7, desc: "Τοποθέτηση φωτιστικών ενδοδαπέδια", unit: "τεμ", price: 15 },
+      { id: 71, cat: 7, desc: "Τοποθέτηση φωτιστικών κρεμαστών / πολύφωτα / ράγες", unit: "τεμ", price: 25 },
+      { id: 72, cat: 7, desc: "Τοποθέτηση ταινίας LED/ράγας επιφανειακή (ανά μέτρο)", unit: "μ", price: 7 },
+      { id: 73, cat: 7, desc: "Τοποθέτηση ταινίας LED/ράγας χωνευτή (ανά μέτρο)", unit: "μ", price: 15 },
+
+      // 8. Σύνδεση & Αυτονομία / Θέρμανση
+      { id: 74, cat: 8, desc: "Γραμμή θερμοστάτη", unit: "μ", price: 4 },
+      { id: 75, cat: 8, desc: "Γραμμή θερμοστάτη 5x1 (αντλίας θερμότητας) Liciy", unit: "μ", price: 4 },
+      { id: 76, cat: 8, desc: "Σύνδεση αντλίας θερμότητας - χωρίς υλικά", unit: "τεμ", price: 80 },
+      { id: 77, cat: 8, desc: "Αυτονομία θέρμανσης - προμήθεια και τοποθέτηση (ανά διαμέρισμα)", unit: "τεμ", price: 70 },
+
+      // 9. Θυροτηλέφωνα, Τηλέφωνα, Δίκτυα, TV & Συναγερμός
+      { id: 78, cat: 9, desc: "Παροχή τηλεφωνικής γραμμής UTP cat5-pet", unit: "μ", price: 4 },
+      { id: 79, cat: 9, desc: "Παροχή 'ΟΤΕ' - τηλεφωνική γραμμή UTP cat5-pet υπόγειο", unit: "τεμ", price: 50 },
+      { id: 80, cat: 9, desc: "Λήψη τηλεφώνου (πρίζα)", unit: "τεμ", price: 35 },
+      { id: 81, cat: 9, desc: "Λήψη δικτύου UTP Cat5 (πρίζα)", unit: "τεμ", price: 35 },
+      { id: 82, cat: 9, desc: "Λήψη δικτύου UTP Cat6 (πρίζα)", unit: "τεμ", price: 45 },
+      { id: 83, cat: 9, desc: "Λήψη κάμερας RG59 ή UTP cat5", unit: "τεμ", price: 35 },
+      { id: 84, cat: 9, desc: "Λήψη τροφοδοσίας κάμερας εύκαμπτο 2x1,5", unit: "τεμ", price: 25 },
+      { id: 85, cat: 9, desc: "Λήψη - σημεία συναγερμού (ραντάρ, παγίδα, σειρήνα, πληκτρολόγιο κλπ)", unit: "τεμ", price: 25 },
+      { id: 86, cat: 9, desc: "Λήψη TV-SAT (πρίζα) 75Ω ομοαξονικό άσπρο", unit: "τεμ", price: 25 },
+      { id: 87, cat: 9, desc: "Λήψη-καλωδίωση θυροτηλεφώνου UTP cat5", unit: "τεμ", price: 50 },
+      { id: 88, cat: 9, desc: "Εγκατάσταση θυροτηλεφώνου / θυροτηλεόρασης (ανά διαμέρισμα)", unit: "τεμ", price: 45 },
+      { id: 89, cat: 9, desc: "Κεντρική τηλεφωνική γραμμή με καλώδιο UTP cat5-pet - μέτρο", unit: "μ", price: 4 },
+      { id: 90, cat: 9, desc: "Κεντρική γραμμή TV 75Ω - ομοαξονικό προς κεραία", unit: "μ", price: 4 },
+      { id: 91, cat: 9, desc: "Γραμμή θυροτηλεφώνου UTP cat5-pet (ανά μέτρο)", unit: "μ", price: 4 }
+    ];
+
+    // =========================================================================
+    // 2. STATE & LOCAL STORAGE
+    // =========================================================================
+    const STORAGE_KEY_ITEMS = "tn_prosfores_2026_items_v1";
+    const STORAGE_KEY_META = "tn_prosfores_2026_meta_v1";
+
+    // selectedItems: { [jobId]: { qty: number, priceOverride?: number } }
+    let selectedItems = {};
+    let meta = {
+      clientName: "",
+      clientProject: "",
+      offerDate: new Date().toISOString().split("T")[0],
+      discount: 0
+    };
+
+    function loadState() {
+      try {
+        const savedItems = localStorage.getItem(STORAGE_KEY_ITEMS);
+        if (savedItems) selectedItems = JSON.parse(savedItems) || {};
+      } catch (e) {
+        selectedItems = {};
+      }
+
+      try {
+        const savedMeta = localStorage.getItem(STORAGE_KEY_META);
+        if (savedMeta) {
+          const parsed = JSON.parse(savedMeta);
+          meta = Object.assign({}, meta, parsed);
+        }
+      } catch (e) {
+        // Keep defaults
+      }
+    }
+
+    function saveItems() {
+      try {
+        localStorage.setItem(STORAGE_KEY_ITEMS, JSON.stringify(selectedItems));
+      } catch (e) {
+        console.warn("Storage save failed", e);
+      }
+    }
+
+    function saveMeta() {
+      meta.clientName = document.getElementById("client-name").value.trim();
+      meta.clientProject = document.getElementById("client-project").value.trim();
+      meta.offerDate = document.getElementById("offer-date").value;
+      const discVal = parseFloat(document.getElementById("discount-input").value);
+      meta.discount = isNaN(discVal) ? 0 : Math.min(100, Math.max(0, discVal));
+      try {
+        localStorage.setItem(STORAGE_KEY_META, JSON.stringify(meta));
+      } catch (e) {
+        console.warn("Meta save failed", e);
+      }
+    }
+
+    // =========================================================================
+    // 3. HELPERS
+    // =========================================================================
+    function formatEuro(num) {
+      return (Number(num) || 0).toLocaleString("el-GR", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }) + " €";
+    }
+
+    function getEffectivePrice(job) {
+      const entry = selectedItems[job.id];
+      if (entry && typeof entry.priceOverride === "number") {
+        return entry.priceOverride;
+      }
+      return job.price;
+    }
+
+    function getQty(jobId) {
+      return (selectedItems[jobId] && selectedItems[jobId].qty) ? selectedItems[jobId].qty : 0;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    // =========================================================================
+    // 4. TABS & INITIALIZATION
+    // =========================================================================
+    function switchTab(tab) {
+      const selectPanel = document.getElementById("tab-select");
+      const offerPanel = document.getElementById("tab-offer");
+      const btnSelect = document.getElementById("btn-tab-select");
+      const btnOffer = document.getElementById("btn-tab-offer");
+      const stickyBar = document.getElementById("sticky-bar");
+
+      if (tab === "select") {
+        selectPanel.classList.add("active");
+        offerPanel.classList.remove("active");
+        btnSelect.classList.add("border-[#E86A17]", "text-white");
+        btnSelect.classList.remove("border-transparent", "text-gray-400");
+        btnOffer.classList.remove("border-[#E86A17]", "text-white");
+        btnOffer.classList.add("border-transparent", "text-gray-400");
+        stickyBar.classList.remove("hidden");
+        renderJobList();
+      } else {
+        selectPanel.classList.remove("active");
+        offerPanel.classList.add("active");
+        btnOffer.classList.add("border-[#E86A17]", "text-white");
+        btnOffer.classList.remove("border-transparent", "text-gray-400");
+        btnSelect.classList.remove("border-[#E86A17]", "text-white");
+        btnSelect.classList.add("border-transparent", "text-gray-400");
+        stickyBar.classList.add("hidden");
+        renderOffer();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function populateCategoryDropdown() {
+      const sel = document.getElementById("category-select");
+      sel.innerHTML = `<option value="all">Όλες οι κατηγορίες (${JOBS.length} εργασίες)</option>`;
+      CATEGORIES.forEach(c => {
+        const count = JOBS.filter(j => j.cat === c.id).length;
+        const opt = document.createElement("option");
+        opt.value = String(c.id);
+        opt.textContent = `${c.name} (${count})`;
+        sel.appendChild(opt);
+      });
+      updateCategoryPickerButton();
+    }
+
+    function getSelectedCountForCategory(catId) {
+      if (catId === "all") {
+        return JOBS.filter(j => getQty(j.id) > 0).length;
+      }
+      return JOBS.filter(j => j.cat === Number(catId) && getQty(j.id) > 0).length;
+    }
+
+    function updateCategoryPickerButton() {
+      const sel = document.getElementById("category-select");
+      const val = sel ? sel.value : "all";
+      const labelEl = document.getElementById("category-picker-label");
+      const badgeEl = document.getElementById("category-picker-badge");
+      if (!labelEl || !badgeEl) return;
+
+      const selectedCount = getSelectedCountForCategory(val);
+      if (val === "all") {
+        labelEl.textContent = `Όλες οι κατηγορίες (${JOBS.length} εργασίες)`;
+      } else {
+        const catObj = CATEGORIES.find(c => String(c.id) === String(val));
+        labelEl.textContent = catObj ? catObj.name : "Κατηγορία";
+      }
+
+      if (selectedCount > 0) {
+        badgeEl.textContent = `✓ ${selectedCount}`;
+        badgeEl.classList.remove("hidden");
+      } else {
+        badgeEl.classList.add("hidden");
+      }
+    }
+
+    function openCategoryModal() {
+      const modal = document.getElementById("category-modal");
+      const list = document.getElementById("category-modal-list");
+      const currentVal = document.getElementById("category-select").value;
+
+      const totalSelected = getSelectedCountForCategory("all");
+      let html = `
+        <button type="button" onclick="selectCategoryFromModal('all')"
+          class="w-full text-left px-3.5 py-3 rounded-xl border flex items-center justify-between gap-2 transition ${currentVal === "all" ? "border-[#E86A17] bg-[#FFF9F5]" : "border-gray-200 bg-[#F2F4F7] hover:bg-gray-200/70"}">
+          <div class="min-w-0">
+            <div class="text-sm font-bold text-[#1F242B]">Όλες οι κατηγορίες</div>
+            <div class="text-[11px] text-gray-500">${JOBS.length} εργασίες συνολικά</div>
+          </div>
+          ${totalSelected > 0 ? `<span class="flex-shrink-0 inline-flex items-center gap-1 bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-full">✓ ${totalSelected}</span>` : ""}
+        </button>`;
+
+      CATEGORIES.forEach(c => {
+        const totalInCat = JOBS.filter(j => j.cat === c.id).length;
+        const selInCat = getSelectedCountForCategory(c.id);
+        const isActive = String(c.id) === String(currentVal);
+        html += `
+          <button type="button" onclick="selectCategoryFromModal('${c.id}')"
+            class="w-full text-left px-3.5 py-3 rounded-xl border flex items-center justify-between gap-2 transition ${isActive ? "border-[#E86A17] bg-[#FFF9F5]" : selInCat > 0 ? "border-emerald-300 bg-emerald-50/40 hover:bg-emerald-50" : "border-gray-200 bg-white hover:bg-gray-50"}">
+            <div class="min-w-0">
+              <div class="text-sm font-semibold text-[#1F242B] leading-snug">${c.name}</div>
+              <div class="text-[11px] text-gray-500">${totalInCat} εργασίες</div>
+            </div>
+            ${selInCat > 0
+              ? `<span class="flex-shrink-0 inline-flex items-center gap-1 bg-[#E86A17] text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">✓ ${selInCat}</span>`
+              : `<span class="flex-shrink-0 text-[11px] font-medium text-gray-400">0</span>`}
+          </button>`;
+      });
+
+      list.innerHTML = html;
+      modal.classList.remove("hidden");
+    }
+
+    function closeCategoryModal() {
+      document.getElementById("category-modal").classList.add("hidden");
+    }
+
+    function handleCategoryModalBackdrop(e) {
+      if (e.target && e.target.id === "category-modal") {
+        closeCategoryModal();
+      }
+    }
+
+    function selectCategoryFromModal(catVal) {
+      document.getElementById("category-select").value = String(catVal);
+      updateCategoryPickerButton();
+      closeCategoryModal();
+      renderJobList();
+    }
+
+    function clearSearch() {
+      document.getElementById("search-input").value = "";
+      renderJobList();
+    }
+
+    // =========================================================================
+    // 5. TAB 1 RENDERING & ACTIONS
+    // =========================================================================
+    function renderJobList() {
+      const catVal = document.getElementById("category-select").value;
+      const query = document.getElementById("search-input").value.trim().toLowerCase();
+      const onlySelected = document.getElementById("only-selected-toggle").checked;
+      document.getElementById("clear-search-btn").classList.toggle("hidden", !query);
+
+      const filtered = JOBS.filter(job => {
+        if (catVal !== "all" && String(job.cat) !== catVal) return false;
+        if (onlySelected && getQty(job.id) <= 0) return false;
+        if (query) {
+          const hay = `${job.id} ${job.desc} ${job.unit}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("results-count").textContent =
+        `Εμφανίζονται ${filtered.length} από ${JOBS.length} εργασίες`;
+
+      const container = document.getElementById("jobs-container");
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-gray-200 p-8 text-center text-gray-500 text-sm">
+            Δεν βρέθηκαν εργασίες με αυτά τα κριτήρια.
+          </div>`;
+        updateSummaryCounters();
+        return;
+      }
+
+      let html = "";
+      let lastCat = null;
+
+      filtered.forEach(job => {
+        if (catVal === "all" && job.cat !== lastCat) {
+          lastCat = job.cat;
+          const catObj = CATEGORIES.find(c => c.id === job.cat);
+          html += `
+            <div class="pt-2 pb-0.5 px-1">
+              <h2 class="text-xs font-extrabold uppercase tracking-wide text-[#1F242B] border-l-4 border-[#E86A17] pl-2">
+                ${catObj.name}
+              </h2>
+            </div>`;
+        }
+
+        const qty = getQty(job.id);
+        const effPrice = getEffectivePrice(job);
+        const isSelected = qty > 0;
+        const priceLabel = job.customPrice && effPrice === 0
+          ? `<span class="text-[#E86A17] font-semibold">κατά συμφωνία</span>`
+          : `<span class="font-bold text-[#1F242B]">${formatEuro(effPrice)}</span>`;
+
+        html += `
+          <div id="job-card-${job.id}" class="job-card ${isSelected ? "selected" : ""} bg-white rounded-2xl border border-gray-200 p-3 shadow-sm transition">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 mb-0.5">
+                  <span class="bg-[#1F242B] text-white text-[10px] font-bold px-1.5 py-0.5 rounded">${job.id}</span>
+                  <span class="text-[11px] font-medium text-gray-500">Μον: ${job.unit}</span>
+                  ${isSelected ? `<span class="text-[10px] font-bold bg-orange-100 text-[#E86A17] px-1.5 py-0.5 rounded-full">✓ Στην προσφορά</span>` : ""}
+                </div>
+                <p class="text-sm font-semibold text-[#1F242B] leading-snug">${job.desc}</p>
+              </div>
+              <div class="text-right flex-shrink-0 text-xs">
+                ${priceLabel}
+                <div class="text-[10px] text-gray-400">άνευ ΦΠΑ</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-gray-100">
+              ${job.customPrice ? `
+                <div class="flex items-center gap-1.5">
+                  <label class="text-[11px] font-medium text-gray-600">Τιμή (€):</label>
+                  <input id="price-input-${job.id}" type="number" min="0" step="1" value="${effPrice || ""}" placeholder="0"
+                    onchange="updateCustomPrice(${job.id}, this.value)"
+                    class="w-20 bg-[#F2F4F7] border border-gray-300 rounded-lg px-2 py-1 text-xs font-bold text-[#1F242B] focus:outline-none focus:ring-2 focus:ring-[#E86A17]" />
+                </div>
+              ` : `<div class="text-xs font-semibold text-gray-600">${qty > 0 ? `Υποσύνολο: <span class="text-[#1F242B]">${formatEuro(qty * effPrice)}</span>` : ""}</div>`}
+
+              <div class="flex items-center gap-1.5 ml-auto">
+                <div class="flex items-center bg-[#F2F4F7] rounded-xl border border-gray-300 overflow-hidden">
+                  <button type="button" onclick="stepQty(${job.id}, -1)" class="w-9 h-9 flex items-center justify-center text-lg font-bold text-[#1F242B] hover:bg-gray-200 active:bg-gray-300">−</button>
+                  <input id="qty-input-${job.id}" type="number" min="0" step="any" value="${qty > 0 ? qty : ""}" placeholder="0"
+                    onchange="setQty(${job.id}, this.value)"
+                    class="w-12 h-9 text-center bg-white text-sm font-bold text-[#1F242B] focus:outline-none" />
+                  <button type="button" onclick="stepQty(${job.id}, 1)" class="w-9 h-9 flex items-center justify-center text-lg font-bold text-[#1F242B] hover:bg-gray-200 active:bg-gray-300">+</button>
+                </div>
+                <button type="button" onclick="quickAdd(${job.id})" class="bg-[#E86A17] hover:bg-[#c9560e] active:scale-95 text-white text-xs font-bold px-3 h-9 rounded-xl transition shadow-sm">
+                  Προσθήκη
+                </button>
+              </div>
+            </div>
+          </div>`;
+      });
+
+      container.innerHTML = html;
+      updateSummaryCounters();
+    }
+
+    function stepQty(jobId, delta) {
+      const current = getQty(jobId);
+      const next = Math.max(0, Math.round((current + delta) * 100) / 100);
+      setQty(jobId, next);
+    }
+
+    function setQty(jobId, rawVal) {
+      const qty = Math.max(0, parseFloat(rawVal) || 0);
+      if (qty > 0) {
+        if (!selectedItems[jobId]) selectedItems[jobId] = { qty };
+        else selectedItems[jobId].qty = qty;
+      } else {
+        if (selectedItems[jobId] && typeof selectedItems[jobId].priceOverride === "number") {
+          selectedItems[jobId].qty = 0;
+        } else {
+          delete selectedItems[jobId];
+        }
+      }
+      saveItems();
+      renderJobList();
+    }
+
+    function updateCustomPrice(jobId, rawVal) {
+      const price = Math.max(0, parseFloat(rawVal) || 0);
+      if (!selectedItems[jobId]) selectedItems[jobId] = { qty: 0, priceOverride: price };
+      else selectedItems[jobId].priceOverride = price;
+      saveItems();
+      updateSummaryCounters();
+      showToast(`Ενημερώθηκε η τιμή: ${formatEuro(price)}`);
+    }
+
+    function quickAdd(jobId) {
+      const job = JOBS.find(j => j.id === jobId);
+      const inp = document.getElementById(`qty-input-${jobId}`);
+      let val = parseFloat(inp ? inp.value : 0);
+      if (!val || val <= 0) {
+        val = 1;
+      }
+      if (!selectedItems[jobId]) selectedItems[jobId] = { qty: val };
+      else selectedItems[jobId].qty = val;
+
+      if (job.customPrice) {
+        const pInp = document.getElementById(`price-input-${jobId}`);
+        if (pInp && pInp.value !== "") {
+          selectedItems[jobId].priceOverride = Math.max(0, parseFloat(pInp.value) || 0);
+        }
+      }
+      saveItems();
+      renderJobList();
+      showToast(`Προστέθηκε: Α/Α ${jobId} (ποσότητα ${val})`);
+    }
+
+    // =========================================================================
+    // 6. CALCULATIONS & TAB 2 RENDERING
+    // =========================================================================
+    function getOfferTotals() {
+      let count = 0;
+      let subtotal = 0;
+      const lines = [];
+
+      JOBS.forEach(job => {
+        const qty = getQty(job.id);
+        if (qty > 0) {
+          const price = getEffectivePrice(job);
+          const lineTotal = qty * price;
+          count++;
+          subtotal += lineTotal;
+          lines.push({ job, qty, price, lineTotal });
+        }
+      });
+
+      const discountPct = Number(meta.discount) || 0;
+      const discountAmount = subtotal * (discountPct / 100);
+      const afterDiscount = subtotal - discountAmount;
+      const vat = afterDiscount * 0.24;
+      const total = afterDiscount + vat;
+
+      return { count, subtotal, discountPct, discountAmount, afterDiscount, vat, total, lines };
+    }
+
+    function updateSummaryCounters() {
+      const { count, subtotal } = getOfferTotals();
+      document.getElementById("header-badge").textContent = count;
+      document.getElementById("sticky-count").textContent = count;
+      document.getElementById("sticky-total").textContent = formatEuro(subtotal);
+      updateCategoryPickerButton();
+    }
+
+    function renderOffer() {
+      const { subtotal, discountAmount, afterDiscount, vat, total, lines } = getOfferTotals();
+      updateSummaryCounters();
+
+      const tbody = document.getElementById("offer-table-body");
+      const emptyBox = document.getElementById("offer-empty");
+
+      if (lines.length === 0) {
+        tbody.innerHTML = "";
+        emptyBox.classList.remove("hidden");
+      } else {
+        emptyBox.classList.add("hidden");
+        tbody.innerHTML = lines.map(({ job, qty, price, lineTotal }, idx) => `
+          <tr class="${idx % 2 === 1 ? "bg-[#F8FAFC]" : "bg-white"}">
+            <td class="py-2 px-2 text-center border border-gray-300 font-semibold">${job.id}</td>
+            <td class="py-2 px-2 border border-gray-300 leading-snug">${job.desc}</td>
+            <td class="py-2 px-2 text-center border border-gray-300 whitespace-nowrap">${job.unit}</td>
+            <td class="py-1.5 px-1 text-center border border-gray-300">
+              <input type="number" min="0" step="any" value="${qty}"
+                onchange="setOfferQty(${job.id}, this.value)"
+                class="print-input w-14 text-center bg-[#F2F4F7] border border-gray-300 rounded px-1 py-0.5 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-[#E86A17]" />
+            </td>
+            <td class="py-2 px-2 text-right border border-gray-300 whitespace-nowrap">${formatEuro(price)}</td>
+            <td class="py-2 px-2 text-right border border-gray-300 font-bold whitespace-nowrap">${formatEuro(lineTotal)}</td>
+            <td class="no-print py-1.5 px-1 text-center border border-gray-300">
+              <button onclick="removeOfferItem(${job.id})" title="Αφαίρεση" class="text-red-500 hover:text-red-700 font-bold text-xs px-1">✕</button>
+            </td>
+          </tr>
+        `).join("");
+      }
+
+      document.getElementById("sum-subtotal").textContent = formatEuro(subtotal);
+      document.getElementById("sum-discount").textContent = "-" + formatEuro(discountAmount);
+      document.getElementById("sum-after-discount").textContent = formatEuro(afterDiscount);
+      document.getElementById("sum-vat").textContent = formatEuro(vat);
+      document.getElementById("sum-total").textContent = formatEuro(total);
+    }
+
+    function setOfferQty(jobId, rawVal) {
+      const qty = Math.max(0, parseFloat(rawVal) || 0);
+      if (qty > 0) {
+        if (!selectedItems[jobId]) selectedItems[jobId] = { qty };
+        else selectedItems[jobId].qty = qty;
+      } else {
+        delete selectedItems[jobId];
+      }
+      saveItems();
+      renderOffer();
+    }
+
+    function removeOfferItem(jobId) {
+      delete selectedItems[jobId];
+      saveItems();
+      renderOffer();
+      showToast("Η εργασία αφαιρέθηκε από την προσφορά");
+    }
+
+    // =========================================================================
+    // 7. SHARE / EXPORT HELPERS (Clipboard, WhatsApp, Viber, Email)
+    // =========================================================================
+    function buildOfferPlainText() {
+      const { subtotal, discountPct, discountAmount, vat, total, lines } = getOfferTotals();
+      const linesTxt = [
+        "ΝΕΚΤΑΡΙΟΣ ΤΟΜΠΟΥΔΗΣ • Κ-443",
+        "Ηλεκτρολόγος Μηχανικός Τ.Ε.",
+        "Τηλ: 6939 403195 | email: electricalchief@gmail.com",
+        "----------------------------------------",
+        "ΟΙΚΟΝΟΜΙΚΗ ΠΡΟΣΦΟΡΑ ΕΡΓΑΣΙΩΝ",
+        meta.clientName ? `Προς: ${meta.clientName}` : null,
+        meta.clientProject ? `Έργο: ${meta.clientProject}` : null,
+        meta.offerDate ? `Ημερομηνία: ${meta.offerDate}` : null,
+        "----------------------------------------"
+      ].filter(Boolean);
+
+      if (lines.length === 0) {
+        linesTxt.push("(Δεν έχουν επιλεγεί εργασίες)");
+      } else {
+        lines.forEach(({ job, qty, price, lineTotal }) => {
+          linesTxt.push(`• [${job.id}] ${job.desc}`);
+          linesTxt.push(`   ${qty} ${job.unit} × ${formatEuro(price)} = ${formatEuro(lineTotal)}`);
+        });
+      }
+
+      linesTxt.push("----------------------------------------");
+      linesTxt.push(`Κόστος (άνευ ΦΠΑ): ${formatEuro(subtotal)}`);
+      if (discountPct > 0) {
+        linesTxt.push(`Έκπτωση (${discountPct}%): -${formatEuro(discountAmount)}`);
+      }
+      linesTxt.push(`ΦΠΑ (24%): ${formatEuro(vat)}`);
+      linesTxt.push(`ΤΕΛΙΚΟ ΣΥΝΟΛΟ (με ΦΠΑ): ${formatEuro(total)}`);
+      linesTxt.push("----------------------------------------");
+      linesTxt.push("Ισχύς προσφοράς: 30 ημέρες • Τιμές άνευ ΦΠΑ");
+      linesTxt.push("Προκαταβολή: 1/3 με την έναρξη & τμηματικά ανά στάδιο.");
+
+      return linesTxt.join("\n");
+    }
+
+    function copyToClipboardFallback(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        return true;
+      } catch (err) {
+        document.body.removeChild(ta);
+        return false;
+      }
+    }
+
+    function copyOfferText() {
+      const txt = buildOfferPlainText();
+      if (copyToClipboardFallback(txt)) {
+        showToast("Το κείμενο της προσφοράς αντιγράφηκε!");
+      } else {
+        showToast("Δεν ήταν δυνατή η αντιγραφή.");
+      }
+    }
+
+    function sendWhatsApp() {
+      const txt = buildOfferPlainText();
+      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank");
+    }
+
+    function sendViber() {
+      const txt = buildOfferPlainText();
+      copyToClipboardFallback(txt);
+      showToast("Αντιγράφηκε! Άνοιγμα Viber...");
+      window.location.href = `viber://forward?text=${encodeURIComponent(txt)}`;
+    }
+
+    function sendEmail() {
+      const txt = buildOfferPlainText();
+      const subj = `Οικονομική Προσφορά — ${meta.clientProject || meta.clientName || "Ηλεκτρολογικές Εργασίες"} (Νεκτάριος Τομπούδης)`;
+      window.location.href = `mailto:?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(txt)}`;
+    }
+
+    // =========================================================================
+    // 8. RESET MODAL
+    // =========================================================================
+    function confirmResetOffer() {
+      document.getElementById("confirm-modal").classList.remove("hidden");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirm-modal").classList.add("hidden");
+    }
+
+    function executeResetOffer() {
+      selectedItems = {};
+      meta = {
+        clientName: "",
+        clientProject: "",
+        offerDate: new Date().toISOString().split("T")[0],
+        discount: 0
+      };
+      saveItems();
+      try {
+        localStorage.removeItem(STORAGE_KEY_META);
+      } catch (e) {}
+
+      document.getElementById("client-name").value = "";
+      document.getElementById("client-project").value = "";
+      document.getElementById("offer-date").value = meta.offerDate;
+      document.getElementById("discount-input").value = 0;
+
+      closeConfirmModal();
+      renderJobList();
+      renderOffer();
+      showToast("Η προσφορά καθαρίστηκε πλήρως.");
+    }
+
+    // =========================================================================
+    // 9. BOOTSTRAP
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      populateCategoryDropdown();
+
+      document.getElementById("client-name").value = meta.clientName || "";
+      document.getElementById("client-project").value = meta.clientProject || "";
+      document.getElementById("offer-date").value = meta.offerDate || new Date().toISOString().split("T")[0];
+      document.getElementById("discount-input").value = meta.discount || 0;
+
+      renderJobList();
+      renderOffer();
+    });
+  </script>
+</body>
+</html>
