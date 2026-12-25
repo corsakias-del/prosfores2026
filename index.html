@@ -274,10 +274,19 @@
       </div>
 
       <!-- Quick badge count -->
-      <button onclick="switchTab('offer')" class="flex-shrink-0 bg-[#E86A17] hover:bg-[#c9560e] text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5 transition">
-        <span>Προσφορά</span>
-        <span id="header-badge" class="bg-white text-[#1F242B] px-1.5 py-0.5 rounded-full text-[11px] leading-none">0</span>
-      </button>
+      <div class="flex items-center gap-1.5 flex-shrink-0">
+        <button type="button" onclick="openHistoryModal()" class="bg-[#2c333d] hover:bg-[#3a4350] text-white text-xs font-semibold px-2.5 py-1.5 rounded-full flex items-center gap-1 transition border border-gray-600" title="Ιστορικό Προσφορών">
+          <svg class="w-3.5 h-3.5 text-[#E86A17]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span class="hidden sm:inline">Ιστορικό</span>
+          <span id="history-badge" class="bg-[#E86A17] text-white px-1.5 py-0.5 rounded-full text-[10px] leading-none">0</span>
+        </button>
+        <button onclick="switchTab('offer')" class="flex-shrink-0 bg-[#E86A17] hover:bg-[#c9560e] text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5 transition">
+          <span>Προσφορά</span>
+          <span id="header-badge" class="bg-white text-[#1F242B] px-1.5 py-0.5 rounded-full text-[11px] leading-none">0</span>
+        </button>
+      </div>
     </div>
 
     <!-- Main Tab Switcher -->
@@ -349,25 +358,12 @@
 
       <!-- Action Buttons (Hidden on Print) -->
       <div class="no-print bg-white rounded-2xl shadow-sm border border-gray-200 p-3 sm:p-4 mb-4">
-        <div class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2.5">Εξαγωγή & Αποστολή Προσφοράς</div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-          <button onclick="window.print()" class="bg-[#1F242B] hover:bg-black text-white text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition shadow-sm">
-            <svg class="w-4 h-4 text-[#E86A17]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-            <span>Εκτύπωση / PDF</span>
+        <div class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2.5">Διαχείριση Προσφοράς</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="openHistoryModal()" class="bg-[#F2F4F7] hover:bg-gray-200 text-[#1F242B] border border-gray-300 text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+            <span>📂 Προηγούμενες Προσφορές</span>
           </button>
-          <button onclick="sendWhatsApp()" class="bg-[#25D366] hover:bg-[#1ebe5a] text-white text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition shadow-sm">
-            <span>WhatsApp</span>
-          </button>
-          <button onclick="sendViber()" class="bg-[#7360F2] hover:bg-[#5e4be0] text-white text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition shadow-sm">
-            <span>Viber</span>
-          </button>
-          <button onclick="sendEmail()" class="bg-[#E86A17] hover:bg-[#c9560e] text-white text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition shadow-sm">
-            <span>Email</span>
-          </button>
-          <button onclick="copyOfferText()" class="bg-[#F2F4F7] hover:bg-gray-200 text-[#1F242B] border border-gray-300 text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
-            <span>Αντιγραφή</span>
-          </button>
-          <button onclick="confirmResetOffer()" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+          <button type="button" onclick="confirmResetOffer()" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
             <span>Καθαρισμός</span>
           </button>
         </div>
@@ -509,6 +505,7 @@
                 <li><strong>Καλώδια & Σωληνώσεις:</strong> Ελληνικών εταιρειών (<strong>CABLEL, Nexans</strong> κ.λπ.) – ΝΥΑ εντός τοιχοποιίας, ΝΥΜ σε δάπεδα/γυψοσανίδες, ΝΥΥ εξωτερικά. Σωλήνες 320Nm εσωτερικά & ενισχυμένοι στα δάπεδα.</li>
               </ul>
             </div>
+          </div>
 
           <!-- Signatures Block -->
           <div class="signatures-block grid grid-cols-2 gap-6 mt-8 pt-4 border-t border-gray-300 text-xs text-center">
@@ -537,7 +534,7 @@
           <button id="btn-download-pdf" type="button" onclick="downloadPdf()" class="bg-[#1F242B] hover:bg-black text-white text-xs font-semibold py-2.5 px-2 rounded-xl flex items-center justify-center gap-1 transition shadow-sm">
             <span>Λήψη PDF</span>
           </button>
-          <button type="button" onclick="window.print()" class="bg-[#F2F4F7] hover:bg-gray-200 text-[#1F242B] border border-gray-300 text-xs font-semibold py-2.5 px-2 rounded-xl flex items-center justify-center gap-1 transition">
+          <button type="button" onclick="printOffer()" class="bg-[#F2F4F7] hover:bg-gray-200 text-[#1F242B] border border-gray-300 text-xs font-semibold py-2.5 px-2 rounded-xl flex items-center justify-center gap-1 transition">
             <span>Εκτύπωση</span>
           </button>
           <button type="button" onclick="copyOfferText()" class="bg-[#F2F4F7] hover:bg-gray-200 text-[#1F242B] border border-gray-300 text-xs font-semibold py-2.5 px-2 rounded-xl flex items-center justify-center gap-1 transition">
@@ -585,6 +582,26 @@
       <div class="flex justify-end gap-2">
         <button onclick="closeConfirmModal()" class="px-4 py-2 text-sm font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl transition">Ακύρωση</button>
         <button onclick="executeResetOffer()" class="px-4 py-2 text-sm font-bold text-white bg-red-600 hover:bg-red-700 rounded-xl transition">Ναι, Καθαρισμός</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- History Modal (Saved Offers) -->
+  <div id="history-modal" class="no-print hidden fixed inset-0 z-50 bg-black/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[85vh] flex flex-col">
+      <div class="px-4 py-3 bg-[#1F242B] text-white flex items-center justify-between border-b-2 border-[#E86A17]">
+        <div>
+          <h3 class="font-bold text-sm">Ιστορικό Εκδοθέντων Προσφορών</h3>
+          <p class="text-[11px] text-gray-300">Αποθηκευμένες τοπικά στη συσκευή για επεξεργασία ή επανέκδοση PDF</p>
+        </div>
+        <button type="button" onclick="closeHistoryModal()" class="text-gray-300 hover:text-white text-xl leading-none px-1">✕</button>
+      </div>
+      <div id="history-list" class="overflow-y-auto p-3 space-y-2.5 flex-1 bg-[#F2F4F7]">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="px-4 py-2.5 bg-white border-t border-gray-200 flex items-center justify-between gap-2">
+        <span class="text-[11px] text-gray-500">Έως 50 πρόσφατες προσφορές</span>
+        <button type="button" onclick="closeHistoryModal()" class="px-4 py-1.5 text-xs font-bold bg-[#1F242B] text-white rounded-lg">Κλείσιμο</button>
       </div>
     </div>
   </div>
@@ -744,8 +761,10 @@
     // =========================================================================
     const STORAGE_KEY_ITEMS = "tn_prosfores_2026_items";
     const STORAGE_KEY_META = "tn_prosfores_2026_meta";
+    const STORAGE_KEY_HISTORY = "tn_prosfores_2026_history";
 
     let selectedItems = {}; // { [jobId]: { qty: number, customPrice?: number } }
+    let offerHistory = []; // Array of saved offer snapshots
     let meta = {
       clientName: "",
       clientProject: "",
@@ -767,6 +786,151 @@
           meta = { ...meta, ...(JSON.parse(savedMeta) || {}) };
         }
       } catch (e) {}
+
+      try {
+        const savedHistory = localStorage.getItem(STORAGE_KEY_HISTORY);
+        if (savedHistory) {
+          offerHistory = JSON.parse(savedHistory) || [];
+        }
+      } catch (e) {
+        offerHistory = [];
+      }
+    }
+
+    function saveHistory() {
+      try {
+        localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(offerHistory));
+      } catch (e) {}
+      updateHistoryBadge();
+    }
+
+    function updateHistoryBadge() {
+      const badge = document.getElementById("history-badge");
+      if (badge) badge.textContent = offerHistory.length;
+    }
+
+    function saveCurrentOfferToHistory(silent = false) {
+      saveMeta();
+      const { lines, total } = getOfferTotals();
+      if (lines.length === 0) {
+        if (!silent) showToast("Επιλέξτε πρώτα τουλάχιστον μία εργασία.");
+        return;
+      }
+
+      const now = new Date();
+      const entry = {
+        id: "of_" + Date.now(),
+        savedAt: now.toISOString(),
+        meta: { ...meta },
+        selectedItems: JSON.parse(JSON.stringify(selectedItems)),
+        itemCount: lines.length,
+        total: total
+      };
+
+      offerHistory.unshift(entry);
+      if (offerHistory.length > 50) {
+        offerHistory = offerHistory.slice(0, 50);
+      }
+      saveHistory();
+
+      if (!silent) {
+        showToast("Η προσφορά αποθηκεύτηκε στο Ιστορικό!");
+      }
+    }
+
+    function openHistoryModal() {
+      const modal = document.getElementById("history-modal");
+      const list = document.getElementById("history-list");
+      if (!modal || !list) return;
+
+      if (offerHistory.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-10 bg-white rounded-xl border border-dashed border-gray-300 text-sm text-gray-500">
+            Δεν υπάρχουν ακόμη αποθηκευμένες προσφορές.<br/>
+            <span class="text-xs text-gray-400 mt-1 block">Όταν εκδίδετε PDF («Λήψη PDF», «Κοινοποίηση PDF» ή «Εκτύπωση»), η προσφορά θα αποθηκεύεται αυτόματα εδώ.</span>
+          </div>
+        `;
+      } else {
+        list.innerHTML = offerHistory
+          .map((entry) => {
+            const client = entry.meta?.clientName || "Χωρίς όνομα πελάτη";
+            const project = entry.meta?.clientProject || "—";
+            const offerDate = entry.meta?.offerDate || "";
+            const savedDate = new Date(entry.savedAt).toLocaleString("el-GR", {
+              day: "2-digit",
+              month: "2-digit",
+              year: "numeric",
+              hour: "2-digit",
+              minute: "2-digit"
+            });
+            return `
+              <div class="bg-white rounded-xl border border-gray-200 p-3 shadow-sm">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-sm font-bold text-[#1F242B] truncate">${client}</div>
+                    <div class="text-xs text-gray-600 truncate">Έργο: ${project}</div>
+                    <div class="text-[11px] text-gray-400 mt-0.5">Ημ/νία: ${offerDate} • Αποθηκεύτηκε: ${savedDate}</div>
+                  </div>
+                  <div class="text-right flex-shrink-0">
+                    <div class="text-sm font-extrabold text-[#E86A17]">${formatEuro(entry.total)}</div>
+                    <div class="text-[10px] text-gray-500">${entry.itemCount} εργασίες</div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 mt-2.5 pt-2 border-t border-gray-100">
+                  <button type="button" onclick="loadOfferFromHistory('${entry.id}')" class="bg-[#1F242B] hover:bg-black text-white text-xs font-semibold py-2 rounded-lg transition">
+                    Φόρτωση &amp; Επεξεργασία
+                  </button>
+                  <button type="button" onclick="deleteOfferFromHistory('${entry.id}')" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-semibold py-2 rounded-lg transition">
+                    Διαγραφή
+                  </button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      modal.classList.remove("hidden");
+    }
+
+    function closeHistoryModal() {
+      document.getElementById("history-modal")?.classList.add("hidden");
+    }
+
+    function loadOfferFromHistory(entryId) {
+      const entry = offerHistory.find((e) => e.id === entryId);
+      if (!entry) return;
+
+      selectedItems = JSON.parse(JSON.stringify(entry.selectedItems || {}));
+      meta = {
+        clientName: entry.meta?.clientName || "",
+        clientProject: entry.meta?.clientProject || "",
+        offerDate: entry.meta?.offerDate || new Date().toISOString().split("T")[0],
+        discount: Number(entry.meta?.discount) || 0
+      };
+
+      saveItems();
+      try {
+        localStorage.setItem(STORAGE_KEY_META, JSON.stringify(meta));
+      } catch (e) {}
+
+      document.getElementById("client-name").value = meta.clientName;
+      document.getElementById("client-project").value = meta.clientProject;
+      document.getElementById("offer-date").value = meta.offerDate;
+      document.getElementById("discount-input").value = meta.discount;
+
+      closeHistoryModal();
+      renderJobList();
+      renderOffer();
+      switchTab("offer");
+      showToast("Η προσφορά φορτώθηκε για επεξεργασία!");
+    }
+
+    function deleteOfferFromHistory(entryId) {
+      offerHistory = offerHistory.filter((e) => e.id !== entryId);
+      saveHistory();
+      openHistoryModal();
+      showToast("Η προσφορά διαγράφηκε από το ιστορικό.");
     }
 
     function saveItems() {
@@ -1210,6 +1374,7 @@
       setPdfLoaderVisible(true);
       try {
         const blob = await generatePdfBlob();
+        saveCurrentOfferToHistory(true);
         const pdfFile = new File([blob], PDF_FILENAME, { type: "application/pdf" });
 
         // Στέλνουμε ΜΟΝΟ το files array ώστε το Viber / WhatsApp / Gmail να το
@@ -1238,6 +1403,7 @@
       setPdfLoaderVisible(true);
       try {
         const blob = await generatePdfBlob();
+        saveCurrentOfferToHistory(true);
         triggerBlobDownload(blob, PDF_FILENAME);
         showToast("Το PDF αποθηκεύτηκε: " + PDF_FILENAME);
       } catch (err) {
@@ -1246,6 +1412,11 @@
       } finally {
         setPdfLoaderVisible(false);
       }
+    }
+
+    function printOffer() {
+      saveCurrentOfferToHistory(true);
+      window.print();
     }
 
     function buildOfferPlainText() {
@@ -1312,24 +1483,6 @@
       }
     }
 
-    function sendWhatsApp() {
-      const txt = buildOfferPlainText();
-      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank");
-    }
-
-    function sendViber() {
-      const txt = buildOfferPlainText();
-      copyToClipboardFallback(txt);
-      showToast("Αντιγράφηκε! Άνοιγμα Viber...");
-      window.location.href = `viber://forward?text=${encodeURIComponent(txt)}`;
-    }
-
-    function sendEmail() {
-      const txt = buildOfferPlainText();
-      const subj = `Οικονομική Προσφορά — ${meta.clientProject || meta.clientName || "Ηλεκτρολογικές Εργασίες"} (Νεκτάριος Τομπούδης)`;
-      window.location.href = `mailto:?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(txt)}`;
-    }
-
     // =========================================================================
     // 8. RESET MODAL
     // =========================================================================
@@ -1379,6 +1532,7 @@
 
       renderJobList();
       renderOffer();
+      updateHistoryBadge();
     });
   </script>
 </body>
