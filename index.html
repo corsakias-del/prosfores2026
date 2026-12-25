@@ -456,6 +456,10 @@
               <span class="font-medium text-gray-700">Καθαρό (μετά έκπτωσης)</span>
               <span id="sum-after-discount" class="font-bold text-[#1F242B]">0,00 €</span>
             </div>
+            <div class="flex justify-between items-center px-3.5 py-2 border-b border-gray-200 text-sm bg-orange-50/60">
+              <span class="font-semibold text-[#1F242B]">Στρογγυλοποίηση</span>
+              <span id="sum-rounded-net" class="font-bold text-[#E86A17]">0,00 €</span>
+            </div>
             <div class="flex justify-between items-center px-3.5 py-2 border-b border-gray-300 text-sm">
               <span class="font-medium text-gray-700">ΦΠΑ (24%)</span>
               <span id="sum-vat" class="font-bold text-[#1F242B]">0,00 €</span>
@@ -1258,10 +1262,11 @@
       const discountPct = Math.max(0, Math.min(100, Number(meta.discount) || 0));
       const discountAmount = subtotal * (discountPct / 100);
       const afterDiscount = subtotal - discountAmount;
-      const vat = afterDiscount * 0.24;
-      const total = afterDiscount + vat;
+      const roundedNet = Math.round(afterDiscount / 50) * 50;
+      const vat = roundedNet * 0.24;
+      const total = Math.round(roundedNet + vat);
 
-      return { lines, subtotal, discountPct, discountAmount, afterDiscount, vat, total };
+      return { lines, subtotal, discountPct, discountAmount, afterDiscount, roundedNet, vat, total };
     }
 
     function updateSummaryBadges() {
@@ -1276,7 +1281,7 @@
     }
 
     function renderOffer() {
-      const { lines, subtotal, discountAmount, afterDiscount, vat, total } = getOfferTotals();
+      const { lines, subtotal, discountAmount, afterDiscount, roundedNet, vat, total } = getOfferTotals();
       const tbody = document.getElementById("offer-table-body");
       const empty = document.getElementById("offer-empty");
       if (!tbody) return;
@@ -1308,6 +1313,7 @@
       document.getElementById("sum-subtotal").textContent = formatEuro(subtotal);
       document.getElementById("sum-discount").textContent = `-${formatEuro(discountAmount)}`;
       document.getElementById("sum-after-discount").textContent = formatEuro(afterDiscount);
+      document.getElementById("sum-rounded-net").textContent = formatEuro(roundedNet);
       document.getElementById("sum-vat").textContent = formatEuro(vat);
       document.getElementById("sum-total").textContent = formatEuro(total);
 
@@ -1420,7 +1426,7 @@
     }
 
     function buildOfferPlainText() {
-      const { subtotal, discountPct, discountAmount, vat, total, lines } = getOfferTotals();
+      const { subtotal, discountPct, discountAmount, roundedNet, vat, total, lines } = getOfferTotals();
       const linesTxt = [
         "ΝΕΚΤΑΡΙΟΣ ΤΟΜΠΟΥΔΗΣ • Κ-443",
         "Ηλεκτρολόγος Μηχανικός Τ.Ε.",
@@ -1447,6 +1453,7 @@
       if (discountPct > 0) {
         linesTxt.push(`Έκπτωση (${discountPct}%): -${formatEuro(discountAmount)}`);
       }
+      linesTxt.push(`Στρογγυλοποίηση (άνευ ΦΠΑ): ${formatEuro(roundedNet)}`);
       linesTxt.push(`ΦΠΑ (24%): ${formatEuro(vat)}`);
       linesTxt.push(`ΤΕΛΙΚΟ ΣΥΝΟΛΟ (με ΦΠΑ): ${formatEuro(total)}`);
       linesTxt.push("----------------------------------------");
