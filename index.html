@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#181D24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
   <title>TN Προσφορές 2026 — Νεκτάριος Τομπούδης • Κ-443</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -15,11 +21,14 @@
 
   <style>
     :root {
-      --tn-dark: #1F242B;
+      --tn-dark: #181D24;
+      --tn-dark-soft: #232A34;
       --tn-orange: #E86A17;
       --tn-orange-dark: #c9560e;
+      --tn-orange-soft: #FFF6F0;
       --tn-white: #FFFFFF;
-      --tn-gray: #F2F4F7;
+      --tn-gray: #F3F5F8;
+      --tn-border: #E2E7EE;
     }
 
     * {
@@ -33,6 +42,21 @@
       color: var(--tn-dark);
       margin: 0;
       padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Tabular numbers for clean financial alignment */
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hide scrollbars on horizontal chip strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
 
     /* Hide number input spinners */
@@ -45,24 +69,32 @@
       -moz-appearance: textfield;
     }
 
+    /* Screen-only vs Print-only inline helpers */
+    .print-only-inline {
+      display: none;
+    }
+
     /* Custom toast notification */
     #toast {
       position: fixed;
-      bottom: 84px;
+      bottom: 64px;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background-color: #1F242B;
+      transform: translateX(-50%) translateY(18px) scale(0.96);
+      background-color: rgba(24, 29, 36, 0.96);
       color: #FFFFFF;
       padding: 10px 18px;
       border-radius: 9999px;
-      font-size: 0.875rem;
-      font-weight: 500;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-      border: 1px solid #E86A17;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(232, 106, 23, 0.75);
       opacity: 0;
       pointer-events: none;
-      transition: all 0.25s ease;
+      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
       z-index: 9999;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       white-space: nowrap;
       max-width: 92vw;
       overflow: hidden;
@@ -70,22 +102,47 @@
     }
     #toast.show {
       opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      transform: translateX(-50%) translateY(0) scale(1);
     }
 
-    /* Smooth tab transition */
+    /* Smooth tab panel */
     .tab-panel {
       display: none;
     }
     .tab-panel.active {
       display: block;
+      animation: panelFadeIn 0.18s ease-out;
     }
 
-    /* Selected item highlight */
+    @keyframes panelFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes sheetSlideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-sheet {
+      animation: sheetSlideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Job card styling */
+    .job-card {
+      border-left: 3px solid transparent;
+      transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
     .job-card.selected {
-      border-color: var(--tn-orange);
-      background-color: #FFF9F5;
-      box-shadow: 0 2px 10px rgba(232, 106, 23, 0.12);
+      border-color: #F4C3A0;
+      border-left: 4px solid var(--tn-orange);
+      background-color: #FFFAF6;
+      box-shadow: 0 3px 12px rgba(232, 106, 23, 0.10);
+    }
+
+    /* Safe-area bottom padding for floating dock */
+    .dock-safe-bottom {
+      padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
     }
 
     /* Print Styles: Clean A4 Portrait Offer */
@@ -95,19 +152,43 @@
         margin: 8mm 8mm 10mm 8mm;
       }
 
+      html,
       body {
+        display: block !important;
+        height: auto !important;
+        min-height: 0 !important;
+        width: 100% !important;
+        overflow: visible !important;
         background: #FFFFFF !important;
         color: #1F242B !important;
-        font-size: 8.2pt !important;
-        line-height: 1.15 !important;
+        font-size: 8.5pt !important;
+        line-height: 1.2 !important;
         padding: 0 !important;
         margin: 0 !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
 
+      main {
+        display: block !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
+
       .no-print {
         display: none !important;
+      }
+
+      .print-only-inline {
+        display: inline !important;
+      }
+
+      .tab-panel.active {
+        animation: none !important;
+        transform: none !important;
       }
 
       #tab-offer {
@@ -125,17 +206,34 @@
         padding: 0 !important;
         margin: 0 !important;
         max-width: 100% !important;
+        width: 100% !important;
       }
 
       .print-header {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 12px !important;
         padding-bottom: 6px !important;
-        margin-bottom: 6px !important;
+        margin-bottom: 8px !important;
+      }
+
+      .print-header-right {
+        text-align: right !important;
+        border-left: none !important;
+        border-right: 4px solid #E86A17 !important;
+        padding-left: 0 !important;
+        padding-right: 10px !important;
+        flex-shrink: 0 !important;
       }
 
       .print-client-box {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
         padding: 6px 8px !important;
-        margin-bottom: 6px !important;
-        gap: 6px !important;
+        margin-bottom: 8px !important;
+        gap: 8px !important;
       }
 
       .print-input {
@@ -148,22 +246,39 @@
         font-size: 8.5pt !important;
       }
 
+      .offer-table-wrap {
+        overflow: visible !important;
+        border: none !important;
+        border-radius: 0 !important;
+        margin-bottom: 8px !important;
+      }
+
       table {
+        width: 100% !important;
+        table-layout: fixed !important;
         page-break-inside: auto;
-        font-size: 8pt !important;
-        line-height: 1.15 !important;
+        font-size: 7.5pt !important;
+        line-height: 1.16 !important;
       }
       table th {
-        padding: 3px 4px !important;
-        font-size: 8pt !important;
+        padding: 3px 3.5px !important;
+        font-size: 7.4pt !important;
+        white-space: nowrap !important;
       }
       table td {
-        padding: 2.5px 4px !important;
-        font-size: 8pt !important;
-        line-height: 1.15 !important;
+        padding: 2.5px 3.5px !important;
+        font-size: 7.5pt !important;
+        line-height: 1.16 !important;
       }
+      table .col-aa { width: 26px !important; }
+      table .col-desc { width: auto !important; white-space: normal !important; }
+      table .col-unit { width: 48px !important; white-space: nowrap !important; }
+      table .col-qty { width: 36px !important; white-space: nowrap !important; }
+      table .col-price { width: 52px !important; white-space: nowrap !important; }
+      table .col-total { width: 58px !important; white-space: nowrap !important; }
       tr {
         page-break-inside: avoid;
+        break-inside: avoid;
         page-break-after: auto;
       }
       thead {
@@ -171,13 +286,41 @@
       }
 
       .print-totals-wrap {
+        display: flex !important;
+        justify-content: flex-end !important;
         margin-bottom: 0 !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
       }
       .print-totals-box {
-        font-size: 8.5pt !important;
+        width: 285px !important;
+        font-size: 7.4pt !important;
+        box-shadow: none !important;
+        background: #FFFFFF !important;
+        border: 1px solid #9ca3af !important;
+        border-radius: 6px !important;
       }
       .print-totals-box > div {
-        padding: 3px 8px !important;
+        padding: 3px 7px !important;
+        font-size: 7.4pt !important;
+        background: #FFFFFF !important;
+        color: #1F242B !important;
+        white-space: nowrap !important;
+      }
+      .print-totals-box span {
+        white-space: nowrap !important;
+      }
+      .print-totals-box .totals-row-highlight {
+        background: #FFFFFF !important;
+        border-top: 1.5px solid #1F242B !important;
+        border-bottom: 1.5px solid #1F242B !important;
+        padding: 3.5px 7px !important;
+        font-size: 7.9pt !important;
+      }
+      .print-totals-box .totals-row-highlight span {
+        color: #1F242B !important;
+        font-weight: 800 !important;
+        font-size: 7.9pt !important;
       }
 
       /* Appendix 2 cleanly on its own final page */
@@ -187,23 +330,53 @@
         border-top: none !important;
         margin-top: 0 !important;
         padding-top: 0 !important;
-      }
-
-      .appendix-section {
-        page-break-inside: avoid;
         font-size: 8.5pt !important;
         line-height: 1.3 !important;
       }
+
+      .appendix-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+
+      .appendix-card {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        padding: 8px 10px !important;
+      }
+
+      .appendix-card-wide {
+        grid-column: span 2 / span 2 !important;
+      }
+
       .signatures-block {
-        page-break-inside: avoid;
-        margin-top: 24px !important;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 24px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        margin-top: 22px !important;
       }
     }
 
-    /* Compact PDF export mode used temporarily during html2pdf generation */
+    /* Pin html2pdf internal container at (0,0) and prevent mobile viewport clipping */
+    .html2pdf__overlay {
+      overflow: visible !important;
+    }
+    .html2pdf__container {
+      left: 0 !important;
+      right: auto !important;
+      top: 0 !important;
+      margin: 0 !important;
+    }
+
+    /* Compact A4 PDF export mode applied to detached clone during html2pdf generation */
     .pdf-export-mode {
-      font-size: 8pt !important;
-      line-height: 1.18 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      font-size: 8.2pt !important;
+      line-height: 1.2 !important;
       padding: 0 !important;
       margin: 0 !important;
       box-shadow: none !important;
@@ -215,140 +388,253 @@
     .pdf-export-mode .no-print {
       display: none !important;
     }
+    .pdf-export-mode .print-only-inline {
+      display: inline !important;
+    }
     .pdf-export-mode .print-header {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 12px !important;
       padding-bottom: 6px !important;
-      margin-bottom: 6px !important;
+      margin-bottom: 8px !important;
+    }
+    .pdf-export-mode .print-header-right {
+      text-align: right !important;
+      border-left: none !important;
+      border-right: 4px solid #E86A17 !important;
+      padding-left: 0 !important;
+      padding-right: 10px !important;
+      flex-shrink: 0 !important;
     }
     .pdf-export-mode .print-client-box {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
       padding: 6px 8px !important;
-      margin-bottom: 6px !important;
-      gap: 6px !important;
+      margin-bottom: 8px !important;
+      gap: 8px !important;
     }
-    .pdf-export-mode .print-input {
-      border: none !important;
+    .pdf-export-mode .pdf-field-val {
       border-bottom: 1px solid #cbd5e1 !important;
-      border-radius: 0 !important;
-      background: transparent !important;
-      padding: 1px 0 !important;
+      padding: 2px 0 !important;
       font-weight: 600 !important;
       font-size: 8.5pt !important;
+      color: #1F242B !important;
+      min-height: 18px !important;
+      word-break: break-word !important;
+    }
+    .pdf-export-mode .offer-table-wrap {
+      overflow: visible !important;
+      border: none !important;
+      border-radius: 0 !important;
+      margin-bottom: 8px !important;
     }
     .pdf-export-mode table {
-      font-size: 7.8pt !important;
-      line-height: 1.15 !important;
+      width: 100% !important;
+      table-layout: fixed !important;
+      font-size: 7.5pt !important;
+      line-height: 1.16 !important;
     }
     .pdf-export-mode table th {
-      padding: 3px 4px !important;
-      font-size: 7.8pt !important;
+      padding: 3px 3.5px !important;
+      font-size: 7.4pt !important;
+      white-space: nowrap !important;
     }
     .pdf-export-mode table td {
-      padding: 2.5px 4px !important;
-      font-size: 7.8pt !important;
+      padding: 2.5px 3.5px !important;
+      font-size: 7.5pt !important;
+      line-height: 1.16 !important;
+    }
+    .pdf-export-mode table .col-aa { width: 26px !important; }
+    .pdf-export-mode table .col-desc { width: auto !important; white-space: normal !important; }
+    .pdf-export-mode table .col-unit { width: 48px !important; white-space: nowrap !important; }
+    .pdf-export-mode table .col-qty { width: 36px !important; white-space: nowrap !important; }
+    .pdf-export-mode table .col-price { width: 52px !important; white-space: nowrap !important; }
+    .pdf-export-mode table .col-total { width: 58px !important; white-space: nowrap !important; }
+    .pdf-export-mode .print-totals-wrap {
+      display: flex !important;
+      justify-content: flex-end !important;
+      margin-bottom: 0 !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+    }
+    .pdf-export-mode .print-totals-box {
+      width: 285px !important;
+      font-size: 7.4pt !important;
+      box-shadow: none !important;
+      background: #FFFFFF !important;
+      border: 1px solid #9ca3af !important;
+      border-radius: 6px !important;
+    }
+    .pdf-export-mode .print-totals-box > div {
+      padding: 3px 7px !important;
+      font-size: 7.4pt !important;
+      background: #FFFFFF !important;
+      color: #1F242B !important;
+      white-space: nowrap !important;
+    }
+    .pdf-export-mode .print-totals-box span {
+      white-space: nowrap !important;
+    }
+    .pdf-export-mode .print-totals-box .totals-row-highlight {
+      background: #FFFFFF !important;
+      border-top: 1.5px solid #1F242B !important;
+      border-bottom: 1.5px solid #1F242B !important;
+      padding: 3.5px 7px !important;
+      font-size: 7.9pt !important;
+    }
+    .pdf-export-mode .print-totals-box .totals-row-highlight span {
+      color: #1F242B !important;
+      font-weight: 800 !important;
+      font-size: 7.9pt !important;
     }
     .pdf-export-mode .appendix-page {
       page-break-before: always !important;
       break-before: page !important;
       border-top: none !important;
       margin-top: 0 !important;
-      padding-top: 4px !important;
+      padding-top: 2px !important;
+      font-size: 8.4pt !important;
+      line-height: 1.3 !important;
+    }
+    .pdf-export-mode .appendix-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 8px !important;
+    }
+    .pdf-export-mode .appendix-card {
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+      padding: 8px 10px !important;
+    }
+    .pdf-export-mode .appendix-card-wide {
+      grid-column: span 2 / span 2 !important;
+    }
+    .pdf-export-mode .signatures-block {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 24px !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+      margin-top: 22px !important;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- Top App Bar (Hidden on print) -->
-  <header class="no-print sticky top-0 z-40 bg-[#1F242B] text-white shadow-md border-b-2 border-[#E86A17]">
-    <div class="max-w-4xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <!-- Modern TN SVG Logo -->
-        <svg class="w-12 h-8 flex-shrink-0" viewBox="0 0 120 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="TN Logo">
-          <rect x="2" y="2" width="116" height="70" rx="14" fill="#1F242B" stroke="#E86A17" stroke-width="4" />
+  <header class="no-print sticky top-0 z-40 bg-gradient-to-b from-[#1F252E] to-[#161B22] text-white shadow-md border-b-2 border-[#E86A17]">
+    <div class="max-w-4xl mx-auto px-3 sm:px-4 py-1.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
+      <!-- Brand (Compact single-line) -->
+      <div class="flex items-center gap-2 min-w-0">
+        <svg class="w-9 h-6 flex-shrink-0" viewBox="0 0 120 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="TN Logo">
+          <rect x="2" y="2" width="116" height="70" rx="14" fill="#181D24" stroke="#E86A17" stroke-width="4" />
           <path d="M18 19H48V28H38V55H28V28H18V19Z" fill="#FFFFFF" />
           <path d="M74 55V19H84L98 40V19H107V55H97L83 34V55H74Z" fill="#FFFFFF" />
-          <path d="M65 8L46 40H59L51 66L74 32H60L65 8Z" fill="#E86A17" stroke="#1F242B" stroke-width="2" stroke-linejoin="round" />
+          <path d="M65 8L46 40H59L51 66L74 32H60L65 8Z" fill="#E86A17" stroke="#181D24" stroke-width="2" stroke-linejoin="round" />
         </svg>
-        <div class="min-w-0 leading-tight">
-          <div class="text-sm sm:text-base font-bold truncate">Νεκτάριος Τομπούδης • Κ-443</div>
-          <div class="text-[11px] text-gray-300 truncate">Ηλεκτρολόγος Μηχανικός Τ.Ε. • Τιμοκατάλογος 2026</div>
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span class="text-xs sm:text-sm font-extrabold tracking-tight truncate">Νεκτάριος Τομπούδης</span>
+          <span class="inline-block bg-[#E86A17]/20 text-[#FF9B54] border border-[#E86A17]/40 text-[10px] font-bold px-1.5 py-0.5 rounded flex-shrink-0">Κ-443</span>
+          <span id="header-version-tag" class="hidden md:inline-block bg-white/10 text-gray-300 text-[10px] font-semibold px-1.5 py-0.5 rounded flex-shrink-0" title="Έκδοση εφαρμογής">v2.0 • 27/12/2026</span>
         </div>
       </div>
 
-      <!-- Quick badge count -->
-      <div class="flex items-center gap-1.5 flex-shrink-0">
-        <button type="button" onclick="openHistoryModal()" class="bg-[#2c333d] hover:bg-[#3a4350] text-white text-xs font-semibold px-2.5 py-1.5 rounded-full flex items-center gap-1 transition border border-gray-600" title="Ιστορικό Προσφορών">
+      <!-- Segmented Tab Switcher (Inline on laptop/tablet, 2nd compact row on mobile) -->
+      <div class="order-3 sm:order-2 w-full sm:w-auto sm:min-w-[260px] grid grid-cols-2 gap-1 bg-black/35 p-0.5 rounded-lg border border-white/10">
+        <button id="btn-tab-select" type="button" onclick="switchTab('select')" class="py-1.5 px-2.5 rounded-md text-xs font-bold bg-[#E86A17] text-white shadow-sm transition flex items-center justify-center gap-1.5">
+          <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+          </svg>
+          <span>1. Εργασίες</span>
+        </button>
+        <button id="btn-tab-offer" type="button" onclick="switchTab('offer')" class="py-1.5 px-2.5 rounded-md text-xs font-semibold text-gray-300 hover:text-white transition flex items-center justify-center gap-1.5">
+          <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>2. Προσφορά</span>
+          <span id="header-badge" class="num bg-white/15 text-white px-1.5 py-0.5 rounded-full text-[10px] font-bold leading-none min-w-[18px] text-center">0</span>
+        </button>
+      </div>
+
+      <!-- Sync & History Buttons -->
+      <div class="order-2 sm:order-3 flex items-center gap-1.5 flex-shrink-0">
+        <button id="sync-header-btn" type="button" onclick="openSyncModal()" class="bg-white/10 hover:bg-white/15 active:scale-95 text-white text-xs font-semibold px-2 py-1 rounded-lg flex items-center gap-1.5 transition border border-white/15" title="Συγχρονισμός Google Sheets & Offline">
+          <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-gray-400 flex-shrink-0"></span>
+          <svg id="sync-header-icon" class="w-3.5 h-3.5 text-gray-200 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span id="sync-pending-badge" class="hidden num bg-[#E86A17] text-white px-1.5 py-0.5 rounded-full text-[10px] font-bold leading-none">0</span>
+        </button>
+        <button type="button" onclick="openHistoryModal()" class="bg-white/10 hover:bg-white/15 active:scale-95 text-white text-xs font-semibold px-2 py-1 rounded-lg flex items-center gap-1.5 transition border border-white/15" title="Ιστορικό Προσφορών">
           <svg class="w-3.5 h-3.5 text-[#E86A17]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
-          <span class="hidden sm:inline">Ιστορικό</span>
-          <span id="history-badge" class="bg-[#E86A17] text-white px-1.5 py-0.5 rounded-full text-[10px] leading-none">0</span>
-        </button>
-        <button onclick="switchTab('offer')" class="flex-shrink-0 bg-[#E86A17] hover:bg-[#c9560e] text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5 transition">
-          <span>Προσφορά</span>
-          <span id="header-badge" class="bg-white text-[#1F242B] px-1.5 py-0.5 rounded-full text-[11px] leading-none">0</span>
+          <span class="hidden md:inline">Ιστορικό</span>
+          <span id="history-badge" class="num bg-[#E86A17] text-white px-1.5 py-0.5 rounded-full text-[10px] font-bold leading-none min-w-[18px] text-center">0</span>
         </button>
       </div>
-    </div>
-
-    <!-- Main Tab Switcher -->
-    <div class="max-w-4xl mx-auto px-3 sm:px-4 grid grid-cols-2 gap-1 bg-[#161a1f]">
-      <button id="btn-tab-select" onclick="switchTab('select')" class="py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-[#E86A17] text-white transition flex items-center justify-center gap-1.5">
-        <span>1. Επιλογή Εργασιών</span>
-      </button>
-      <button id="btn-tab-offer" onclick="switchTab('offer')" class="py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-gray-400 hover:text-white transition flex items-center justify-center gap-1.5">
-        <span>2. Προσφορά Πελάτη</span>
-      </button>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-4 py-4 pb-28">
+  <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-4 py-2.5 pb-20">
 
     <!-- ===================================================== -->
     <!-- TAB 1: ΕΠΙΛΟΓΗ ΕΡΓΑΣΙΩΝ                               -->
     <!-- ===================================================== -->
     <section id="tab-select" class="tab-panel active">
-      <!-- Filter & Search Controls -->
-      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-3 sm:p-4 mb-4 space-y-3">
-        <div>
-          <label class="block text-xs font-semibold text-[#1F242B] mb-1">
-            Κατηγορία Εργασιών
-          </label>
-          <!-- Custom Popup / Bottom-Sheet Trigger Button -->
-          <button type="button" id="category-picker-btn" onclick="openCategoryModal()" class="w-full bg-[#F2F4F7] hover:bg-gray-200/70 border border-gray-300 text-[#1F242B] text-sm rounded-xl px-3 py-2.5 flex items-center justify-between gap-2 focus:outline-none focus:ring-2 focus:ring-[#E86A17] font-medium transition">
-            <span id="category-picker-label" class="truncate text-left">Όλες οι κατηγορίες (91 εργασίες)</span>
-            <span class="flex items-center gap-1.5 flex-shrink-0">
-              <span id="category-picker-badge" class="hidden inline-flex items-center gap-1 bg-[#E86A17] text-white text-[11px] font-bold px-2 py-0.5 rounded-full"></span>
-              <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-              </svg>
-            </span>
+      <!-- Search & Filter Controls -->
+      <div class="bg-white rounded-2xl shadow-sm border border-[#E2E7EE] p-2.5 sm:p-3 mb-2.5 space-y-2">
+        <!-- Search + Full Category Sheet Trigger -->
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1 min-w-0">
+            <input id="search-input" type="text" oninput="renderJobList()" placeholder="Αναζήτηση (π.χ. πινακας, ΥΔΕ, 3x2,5, σποτ...)" class="w-full bg-[#F3F5F8] border border-[#DCE2EA] text-[#181D24] text-sm rounded-xl pl-9 pr-9 py-2 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E86A17]/70 focus:border-[#E86A17] transition" />
+            <svg class="w-4 h-4 text-gray-400 absolute left-3 top-2.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <button type="button" onclick="clearSearch()" id="clear-search-btn" aria-label="Καθαρισμός αναζήτησης" class="hidden absolute right-2 top-1.5 w-7 h-7 rounded-lg bg-gray-200/80 hover:bg-gray-300 text-gray-600 flex items-center justify-center text-xs font-bold transition">✕</button>
+          </div>
+          <!-- Full Category Picker Modal Button -->
+          <button type="button" id="category-picker-btn" onclick="openCategoryModal()" class="flex-shrink-0 bg-[#181D24] hover:bg-[#232A34] active:scale-95 text-white text-xs font-semibold rounded-xl px-3 py-2 flex items-center gap-1.5 transition shadow-sm" title="Επιλογή Κατηγορίας">
+            <svg class="w-4 h-4 text-[#E86A17]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h10M4 18h6" />
+            </svg>
+            <span id="category-picker-label" class="hidden sm:inline max-w-[160px] truncate">Όλες</span>
+            <span id="category-picker-badge" class="hidden num bg-[#E86A17] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full"></span>
           </button>
-          <!-- Hidden select kept for compatibility with renderJobList -->
+          <!-- Hidden select kept for compatibility -->
           <select id="category-select" class="hidden" onchange="renderJobList()">
             <option value="all">Όλες οι κατηγορίες (91 εργασίες)</option>
           </select>
         </div>
 
-        <div class="relative">
-          <input id="search-input" type="text" oninput="renderJobList()" placeholder="Αναζήτηση εργασίας (π.χ. πίνακας, ΥΔΕ, 3x2,5, σποτ...)" class="w-full bg-[#F2F4F7] border border-gray-300 text-[#1F242B] text-sm rounded-xl pl-9 pr-8 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#E86A17]" />
-          <svg class="w-4 h-4 text-gray-500 absolute left-3 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
-          </svg>
-          <button onclick="clearSearch()" id="clear-search-btn" class="hidden absolute right-2.5 top-2.5 text-gray-400 hover:text-gray-700 p-1">✕</button>
+        <!-- Horizontal Scrollable Category Chips -->
+        <div id="category-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 -mx-0.5 px-0.5">
+          <!-- Populated dynamically -->
         </div>
 
-        <!-- Quick filter pills -->
-        <div class="flex items-center justify-between text-xs text-gray-600 pt-0.5">
-          <span id="results-count" class="font-medium">Εμφανίζονται 91 εργασίες</span>
-          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none font-medium text-[#1F242B]">
-            <input id="only-selected-toggle" type="checkbox" onchange="renderJobList()" class="rounded text-[#E86A17] focus:ring-[#E86A17]" />
-            <span>Μόνο επιλεγμένες</span>
+        <!-- Status Row & Only Selected Pill Toggle -->
+        <div class="flex items-center justify-between gap-2 pt-1 border-t border-gray-100 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="results-count" class="text-gray-500 font-medium truncate">Εμφανίζονται 91 εργασίες</span>
+            <button type="button" id="clear-filters-btn" onclick="resetFilters()" class="hidden text-[#E86A17] hover:underline font-semibold flex-shrink-0">Εκκαθάριση</button>
+          </div>
+          <label id="only-selected-pill" class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2.5 py-1 rounded-full border border-gray-200 bg-[#F3F5F8] text-[#181D24] font-semibold transition flex-shrink-0">
+            <input id="only-selected-toggle" type="checkbox" onchange="renderJobList()" class="sr-only" />
+            <span id="only-selected-dot" class="w-2 h-2 rounded-full bg-gray-400 transition"></span>
+            <span>Επιλεγμένες</span>
+            <span id="only-selected-count" class="num text-[11px] font-bold text-gray-500">(0)</span>
           </label>
         </div>
       </div>
 
       <!-- Jobs List Container -->
       <div id="jobs-container" class="space-y-2.5"></div>
+
+      <!-- Bottom Navigation (Next Category / Next Tab) -->
+      <div id="tab1-bottom-nav" class="mt-5 space-y-2"></div>
     </section>
 
     <!-- ===================================================== -->
@@ -356,71 +642,148 @@
     <!-- ===================================================== -->
     <section id="tab-offer" class="tab-panel">
 
-      <!-- Action Buttons (Hidden on Print) -->
-      <div class="no-print bg-white rounded-2xl shadow-sm border border-gray-200 p-3 sm:p-4 mb-4">
-        <div class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2.5">Διαχείριση Προσφοράς</div>
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="openHistoryModal()" class="bg-[#F2F4F7] hover:bg-gray-200 text-[#1F242B] border border-gray-300 text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
-            <span>📂 Προηγούμενες Προσφορές</span>
+      <!-- Action Toolbar (Hidden on Print) -->
+      <div class="no-print bg-white rounded-2xl shadow-sm border border-[#E2E7EE] p-2.5 sm:p-3 mb-2.5 space-y-2.5">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" onclick="toggleCustomItemForm()" class="bg-[#181D24] hover:bg-black active:scale-[0.98] text-white text-xs font-bold py-2 px-2 rounded-xl flex items-center justify-center gap-1.5 transition shadow-sm">
+            <svg class="w-4 h-4 text-[#E86A17] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
+            </svg>
+            <span class="truncate">Ελεύθερο Είδος</span>
           </button>
-          <button type="button" onclick="confirmResetOffer()" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
-            <span>Καθαρισμός</span>
+          <button type="button" onclick="saveCurrentOfferToHistory(false)" class="bg-[#FFF6F0] hover:bg-[#FFEAD9] active:scale-[0.98] text-[#C9560E] border border-[#F6C8A6] text-xs font-bold py-2 px-2 rounded-xl flex items-center justify-center gap-1.5 transition">
+            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+            </svg>
+            <span class="truncate">Αποθήκευση</span>
           </button>
+          <button type="button" onclick="openHistoryModal()" class="bg-[#F3F5F8] hover:bg-gray-200/80 active:scale-[0.98] text-[#181D24] border border-[#DCE2EA] text-xs font-bold py-2 px-2 rounded-xl flex items-center justify-center gap-1.5 transition">
+            <svg class="w-4 h-4 text-[#E86A17] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span class="truncate">Ιστορικό</span>
+            <span id="toolbar-history-badge" class="num bg-[#181D24] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full leading-none">0</span>
+          </button>
+          <button type="button" onclick="confirmResetOffer()" class="bg-red-50 hover:bg-red-100 active:scale-[0.98] text-red-700 border border-red-200 text-xs font-bold py-2 px-2 rounded-xl flex items-center justify-center gap-1.5 transition">
+            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+            <span class="truncate">Καθαρισμός</span>
+          </button>
+        </div>
+
+        <!-- Engineer-Only Hidden Surcharge Bar (NEVER printed / NEVER in PDF) -->
+        <div class="bg-[#F8FAFC] rounded-xl border border-dashed border-slate-300 px-3 py-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <svg class="w-3.5 h-3.5 text-slate-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              <span class="text-[11px] font-bold text-[#181D24]">Προσαύξηση έργου (%)</span>
+              <span class="text-[10px] text-slate-500 hidden sm:inline">• Δυσκολία / εκτός έδρας (ορατή μόνο σε σένα, ενσωματώνεται στις τιμές)</span>
+            </div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button type="button" onclick="setQuickSurcharge(0)" class="surcharge-preset text-[11px] font-bold px-2 py-0.5 rounded-md border border-gray-200 bg-white text-gray-600 transition" data-val="0">0%</button>
+              <button type="button" onclick="setQuickSurcharge(5)" class="surcharge-preset text-[11px] font-bold px-2 py-0.5 rounded-md border border-gray-200 bg-white text-gray-600 transition" data-val="5">+5%</button>
+              <button type="button" onclick="setQuickSurcharge(10)" class="surcharge-preset text-[11px] font-bold px-2 py-0.5 rounded-md border border-gray-200 bg-white text-gray-600 transition" data-val="10">+10%</button>
+              <button type="button" onclick="setQuickSurcharge(15)" class="surcharge-preset text-[11px] font-bold px-2 py-0.5 rounded-md border border-gray-200 bg-white text-gray-600 transition" data-val="15">+15%</button>
+              <button type="button" onclick="setQuickSurcharge(20)" class="surcharge-preset text-[11px] font-bold px-2 py-0.5 rounded-md border border-gray-200 bg-white text-gray-600 transition" data-val="20">+20%</button>
+              <input id="surcharge-input" type="number" inputmode="decimal" min="0" max="200" step="1" value="0" oninput="saveMeta(); renderOffer();" class="num w-14 text-center bg-white border border-slate-300 rounded-md px-1 py-0.5 text-xs font-bold text-[#181D24] focus:outline-none focus:ring-2 focus:ring-[#E86A17]/60" />
+            </div>
+          </div>
+          <div class="sm:hidden text-[10px] text-slate-500 mt-1">Δυσκολία / εκτός έδρας • Ορατή μόνο σε σένα, ενσωματώνεται στις τιμές</div>
+        </div>
+
+        <!-- Collapsible Manual Custom Job / Product Form -->
+        <div id="custom-item-form" class="hidden bg-[#FFF9F4] rounded-xl border border-[#F4C3A0] p-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-[#181D24]">Προσθήκη Ελεύθερης Εργασίας / Προϊόντος</span>
+            <button type="button" onclick="toggleCustomItemForm(false)" class="text-xs text-gray-500 hover:text-gray-800 font-bold px-1">✕</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <div class="sm:col-span-6">
+              <label class="block text-[10px] font-bold text-gray-600 mb-0.5">Περιγραφή</label>
+              <input id="custom-desc" type="text" placeholder="π.χ. Προμήθεια υλικών / ειδική εργασία..." class="w-full bg-white border border-gray-300 rounded-lg px-2.5 py-1.5 text-xs text-[#181D24] focus:outline-none focus:ring-2 focus:ring-[#E86A17]" />
+            </div>
+            <div class="grid grid-cols-3 sm:col-span-6 gap-2">
+              <div>
+                <label class="block text-[10px] font-bold text-gray-600 mb-0.5">Μονάδα</label>
+                <select id="custom-unit" class="w-full bg-white border border-gray-300 rounded-lg px-1.5 py-1.5 text-xs text-[#181D24] focus:outline-none focus:ring-2 focus:ring-[#E86A17]">
+                  <option value="τεμάχιο">τεμάχιο</option>
+                  <option value="μέτρο">μέτρο</option>
+                  <option value="ώρα">ώρα</option>
+                  <option value="αποκοπή">αποκοπή</option>
+                  <option value="σετ">σετ</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-gray-600 mb-0.5">Ποσότ.</label>
+                <input id="custom-qty" type="number" inputmode="decimal" min="0.1" step="any" value="1" class="num w-full bg-white border border-gray-300 rounded-lg px-2 py-1.5 text-xs font-bold text-center text-[#181D24] focus:outline-none focus:ring-2 focus:ring-[#E86A17]" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-gray-600 mb-0.5">Τιμή (€)</label>
+                <input id="custom-price" type="number" inputmode="decimal" min="0" step="0.5" placeholder="0,00" class="num w-full bg-white border border-gray-300 rounded-lg px-2 py-1.5 text-xs font-bold text-right text-[#181D24] focus:outline-none focus:ring-2 focus:ring-[#E86A17]" />
+              </div>
+            </div>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="toggleCustomItemForm(false)" class="px-3 py-1.5 text-xs font-semibold text-gray-600 bg-white border border-gray-300 hover:bg-gray-100 rounded-lg transition">Ακύρωση</button>
+            <button type="button" onclick="addCustomItem()" class="px-4 py-1.5 text-xs font-bold text-white bg-[#E86A17] hover:bg-[#c9560e] active:scale-95 rounded-lg shadow-sm transition">+ Προσθήκη στον Προϋπολογισμό</button>
+          </div>
         </div>
       </div>
 
       <!-- Printable Offer Sheet (A4 Portrait Style) -->
-      <div id="offer-sheet" class="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sm:p-6">
+      <div id="offer-sheet" class="bg-white rounded-2xl shadow-sm border border-[#E2E7EE] p-4 sm:p-6">
 
         <!-- Offer Header -->
         <div class="print-header flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#1F242B] pb-4 mb-4">
           <div class="flex items-center gap-3">
             <!-- Modern TN SVG Logo -->
-            <svg class="w-16 h-10 flex-shrink-0" viewBox="0 0 120 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg width="64" height="40" class="w-16 h-10 flex-shrink-0" viewBox="0 0 120 74" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect x="2" y="2" width="116" height="70" rx="14" fill="#1F242B" stroke="#E86A17" stroke-width="4" />
               <path d="M18 19H48V28H38V55H28V28H18V19Z" fill="#FFFFFF" />
               <path d="M74 55V19H84L98 40V19H107V55H97L83 34V55H74Z" fill="#FFFFFF" />
               <path d="M65 8L46 40H59L51 66L74 32H60L65 8Z" fill="#E86A17" stroke="#1F242B" stroke-width="2" stroke-linejoin="round" />
             </svg>
             <div>
-              <h1 class="text-base sm:text-lg font-extrabold text-[#1F242B] leading-tight">ΤΟΜΠΟΥΔΗΣ ΝΕΚΤΑΡΙΟΣ</h1>
-              <p class="text-xs font-semibold text-[#E86A17]">Ηλεκτρολόγος Μηχανικός Τ.Ε. • Κ-443</p>
+              <h1 class="text-base sm:text-lg font-extrabold text-[#1F242B] tracking-tight leading-tight">ΤΟΜΠΟΥΔΗΣ ΝΕΚΤΑΡΙΟΣ</h1>
+              <p class="text-xs font-bold text-[#E86A17]">Ηλεκτρολόγος Μηχανικός Τ.Ε. • Κ-443</p>
               <p class="text-[11px] text-gray-600 mt-0.5">Άγιος Χριστόφορος Παγγαίου, Καβάλα • 6939403195 • electricalchief@gmail.com</p>
             </div>
           </div>
-          <div class="sm:text-right border-l-4 sm:border-l-0 sm:border-r-4 border-[#E86A17] pl-3 sm:pl-0 sm:pr-3">
-            <div class="text-xs font-bold uppercase tracking-wider text-gray-500">Οικονομική Προσφορά</div>
-            <div class="text-sm font-bold text-[#1F242B]">Ισχύς: 30 ημέρες</div>
+          <div class="print-header-right sm:text-right border-l-4 sm:border-l-0 sm:border-r-4 border-[#E86A17] pl-3 sm:pl-0 sm:pr-3">
+            <div class="text-xs sm:text-sm font-extrabold tracking-wider text-[#1F242B]">ΠΡΟΫΠΟΛΟΓΙΣΜΟΣ ΕΡΓΟΥ</div>
           </div>
         </div>
 
         <!-- Client Info Fields -->
-        <div class="print-client-box grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5 bg-[#F2F4F7] p-3 rounded-xl border border-gray-200">
+        <div class="print-client-box grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5 bg-[#F3F5F8] p-3.5 rounded-xl border border-[#E2E7EE]">
           <div>
-            <label for="client-name" class="block text-[11px] font-bold text-gray-600 uppercase mb-0.5">Προς (Πελάτης)</label>
-            <input id="client-name" type="text" oninput="saveMeta()" placeholder="Ονοματεπώνυμο / Εταιρεία" class="print-input w-full bg-white border border-gray-300 rounded-lg px-2.5 py-1.5 text-sm text-[#1F242B] focus:outline-none focus:ring-2 focus:ring-[#E86A17]" />
+            <label for="client-name" class="block text-[11px] font-bold text-gray-600 tracking-wide mb-1">ΠΡΟΣ (ΠΕΛΑΤΗΣ)</label>
+            <input id="client-name" type="text" oninput="saveMeta()" placeholder="Ονοματεπώνυμο / Εταιρεία" class="print-input w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm text-[#1F242B] focus:outline-none focus:ring-2 focus:ring-[#E86A17]/70 focus:border-[#E86A17] transition" />
           </div>
           <div>
-            <label for="client-project" class="block text-[11px] font-bold text-gray-600 uppercase mb-0.5">Έργο / Τοποθεσία</label>
-            <input id="client-project" type="text" oninput="saveMeta()" placeholder="Περιγραφή έργου / διεύθυνση" class="print-input w-full bg-white border border-gray-300 rounded-lg px-2.5 py-1.5 text-sm text-[#1F242B] focus:outline-none focus:ring-2 focus:ring-[#E86A17]" />
+            <label for="client-project" class="block text-[11px] font-bold text-gray-600 tracking-wide mb-1">ΕΡΓΟ / ΤΟΠΟΘΕΣΙΑ</label>
+            <input id="client-project" type="text" oninput="saveMeta()" placeholder="Περιγραφή έργου / διεύθυνση" class="print-input w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm text-[#1F242B] focus:outline-none focus:ring-2 focus:ring-[#E86A17]/70 focus:border-[#E86A17] transition" />
           </div>
           <div>
-            <label for="offer-date" class="block text-[11px] font-bold text-gray-600 uppercase mb-0.5">Ημερομηνία</label>
-            <input id="offer-date" type="date" onchange="saveMeta()" class="print-input w-full bg-white border border-gray-300 rounded-lg px-2.5 py-1.5 text-sm text-[#1F242B] focus:outline-none focus:ring-2 focus:ring-[#E86A17]" />
+            <label for="offer-date" class="block text-[11px] font-bold text-gray-600 tracking-wide mb-1">ΗΜΕΡΟΜΗΝΙΑ</label>
+            <input id="offer-date" type="date" onchange="saveMeta()" class="print-input w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm text-[#1F242B] focus:outline-none focus:ring-2 focus:ring-[#E86A17]/70 focus:border-[#E86A17] transition" />
           </div>
         </div>
 
         <!-- Offer Items Table -->
-        <div class="overflow-x-auto mb-4">
+        <div class="offer-table-wrap overflow-x-auto mb-4 rounded-xl border border-gray-300 print:border-0 print:rounded-none">
           <table class="w-full border-collapse text-xs sm:text-sm">
             <thead>
               <tr class="bg-[#1F242B] text-white">
-                <th class="py-2 px-2 text-center font-semibold border border-[#1F242B] w-10">Α/Α</th>
-                <th class="py-2 px-2 text-left font-semibold border border-[#1F242B]">Είδος Εργασίας</th>
-                <th class="py-2 px-2 text-center font-semibold border border-[#1F242B] w-14">Μον.</th>
-                <th class="py-2 px-2 text-center font-semibold border border-[#1F242B] w-20">Ποσότ.</th>
-                <th class="py-2 px-2 text-right font-semibold border border-[#1F242B] w-24">Τιμή (€)</th>
-                <th class="py-2 px-2 text-right font-semibold border border-[#1F242B] w-24">Σύνολο (€)</th>
+                <th class="col-aa py-2 px-1.5 text-center font-semibold border border-[#1F242B] w-8">Α/Α</th>
+                <th class="col-desc py-2 px-2 text-left font-semibold border border-[#1F242B]">Είδος Εργασίας</th>
+                <th class="col-unit py-2 px-1.5 text-center font-semibold border border-[#1F242B] w-14">Μον.</th>
+                <th class="col-qty py-2 px-1.5 text-center font-semibold border border-[#1F242B] w-20">Ποσότ.</th>
+                <th class="col-price py-2 px-1.5 text-right font-semibold border border-[#1F242B] w-16">Τιμή (€)</th>
+                <th class="col-total py-2 px-1.5 text-right font-semibold border border-[#1F242B] w-20">Σύνολο (€)</th>
                 <th class="no-print py-2 px-1 text-center font-semibold border border-[#1F242B] w-8"></th>
               </tr>
             </thead>
@@ -431,57 +794,73 @@
         </div>
 
         <!-- Empty Offer Placeholder -->
-        <div id="offer-empty" class="hidden text-center py-8 bg-[#F2F4F7] rounded-xl border border-dashed border-gray-300 mb-4">
-          <p class="text-sm font-semibold text-gray-600 mb-2">Δεν έχετε επιλέξει ακόμα καμία εργασία.</p>
-          <button onclick="switchTab('select')" class="no-print bg-[#E86A17] hover:bg-[#c9560e] text-white text-xs font-bold px-4 py-2 rounded-xl transition">
-            ← Μετάβαση στην Επιλογή Εργασιών
+        <div id="offer-empty" class="hidden text-center py-10 px-4 bg-[#F3F5F8] rounded-2xl border-2 border-dashed border-gray-300 mb-5">
+          <div class="w-12 h-12 rounded-2xl bg-white border border-gray-200 shadow-sm flex items-center justify-center mx-auto mb-3 text-[#E86A17]">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+          </div>
+          <p class="text-sm font-bold text-[#181D24] mb-1">Η προσφορά είναι κενή</p>
+          <p class="text-xs text-gray-500 mb-4">Επιλέξτε εργασίες από τον τιμοκατάλογο για να υπολογιστεί αυτόματα η προσφορά.</p>
+          <button type="button" onclick="switchTab('select')" class="no-print bg-[#E86A17] hover:bg-[#c9560e] active:scale-95 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-sm transition">
+            ← Επιλογή Εργασιών
           </button>
         </div>
 
         <!-- Totals Block -->
         <div class="print-totals-wrap flex justify-end mb-6">
-          <div class="print-totals-box w-full sm:w-80 bg-[#F2F4F7] rounded-xl border border-gray-300 overflow-hidden">
-            <div class="flex justify-between items-center px-3.5 py-2 border-b border-gray-200 text-sm">
-              <span class="font-medium text-gray-700">Κόστος (άνευ ΦΠΑ)</span>
-              <span id="sum-subtotal" class="font-bold text-[#1F242B]">0,00 €</span>
+          <div class="print-totals-box w-full sm:w-80 bg-white rounded-xl border border-gray-300 overflow-hidden shadow-sm">
+            <div class="flex justify-between items-center gap-2 px-3 py-1.5 border-b border-gray-200 text-xs">
+              <span class="font-medium text-gray-700 whitespace-nowrap">Κόστος (άνευ ΦΠΑ)</span>
+              <span id="sum-subtotal" class="num font-semibold text-[#1F242B] whitespace-nowrap">0,00 €</span>
             </div>
-            <div class="flex justify-between items-center px-3.5 py-2 border-b border-gray-200 text-sm">
-              <div class="flex items-center gap-2">
-                <span class="font-medium text-gray-700">Έκπτωση (%)</span>
-                <input id="discount-input" type="number" min="0" max="100" step="0.5" value="0" oninput="saveMeta(); renderOffer();" class="print-input w-14 text-center bg-white border border-gray-300 rounded px-1 py-0.5 text-xs font-bold text-[#1F242B] focus:outline-none focus:ring-1 focus:ring-[#E86A17]" />
+            <div class="px-3 py-1.5 border-b border-gray-200 text-xs">
+              <div class="flex justify-between items-center gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-medium text-gray-700 whitespace-nowrap">Έκπτωση (%)</span>
+                  <input id="discount-input" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="0" oninput="saveMeta(); renderOffer();" class="print-input num w-12 text-center bg-white border border-gray-300 rounded-md px-1 py-0.5 text-xs font-bold text-[#1F242B] focus:outline-none focus:ring-2 focus:ring-[#E86A17]/60" />
+                </div>
+                <span id="sum-discount" class="num font-semibold text-gray-700 whitespace-nowrap">-0,00 €</span>
               </div>
-              <span id="sum-discount" class="font-semibold text-gray-700">-0,00 €</span>
+              <!-- Quick Discount Presets (Screen only) -->
+              <div class="no-print flex items-center gap-1.5 mt-1.5">
+                <span class="text-[10px] font-semibold text-gray-400 mr-0.5">Γρήγορα:</span>
+                <button type="button" onclick="setQuickDiscount(0)" class="discount-preset text-[11px] font-bold px-2 py-0.5 rounded-md border border-gray-200 bg-white hover:border-[#E86A17] hover:text-[#E86A17] text-gray-600 transition" data-val="0">0%</button>
+                <button type="button" onclick="setQuickDiscount(5)" class="discount-preset text-[11px] font-bold px-2 py-0.5 rounded-md border border-gray-200 bg-white hover:border-[#E86A17] hover:text-[#E86A17] text-gray-600 transition" data-val="5">5%</button>
+                <button type="button" onclick="setQuickDiscount(10)" class="discount-preset text-[11px] font-bold px-2 py-0.5 rounded-md border border-gray-200 bg-white hover:border-[#E86A17] hover:text-[#E86A17] text-gray-600 transition" data-val="10">10%</button>
+                <button type="button" onclick="setQuickDiscount(15)" class="discount-preset text-[11px] font-bold px-2 py-0.5 rounded-md border border-gray-200 bg-white hover:border-[#E86A17] hover:text-[#E86A17] text-gray-600 transition" data-val="15">15%</button>
+              </div>
             </div>
-            <div class="flex justify-between items-center px-3.5 py-2 border-b border-gray-200 text-sm">
-              <span class="font-medium text-gray-700">Καθαρό (μετά έκπτωσης)</span>
-              <span id="sum-after-discount" class="font-bold text-[#1F242B]">0,00 €</span>
+            <div class="flex justify-between items-center gap-2 px-3 py-1.5 border-b border-gray-200 text-xs">
+              <span class="font-medium text-gray-700 whitespace-nowrap">Καθαρό (μετά έκπτωσης)</span>
+              <span id="sum-after-discount" class="num font-semibold text-[#1F242B] whitespace-nowrap">0,00 €</span>
             </div>
-            <div class="flex justify-between items-center px-3.5 py-2 border-b border-gray-200 text-sm bg-orange-50/60">
-              <span class="font-semibold text-[#1F242B]">Στρογγυλοποίηση</span>
-              <span id="sum-rounded-net" class="font-bold text-[#E86A17]">0,00 €</span>
+            <div class="totals-row-highlight flex justify-between items-center gap-2 px-3 py-2 border-y-2 border-[#1F242B] bg-gray-100/80 text-xs">
+              <span class="font-extrabold text-[#1F242B] whitespace-nowrap">Σύνολο (μετά από στρογγυλοποίηση)</span>
+              <span id="sum-rounded-net" class="num font-extrabold text-[13px] text-[#1F242B] whitespace-nowrap flex-shrink-0">0,00 €</span>
             </div>
-            <div class="flex justify-between items-center px-3.5 py-2 border-b border-gray-300 text-sm">
-              <span class="font-medium text-gray-700">ΦΠΑ (24%)</span>
-              <span id="sum-vat" class="font-bold text-[#1F242B]">0,00 €</span>
+            <div class="flex justify-between items-center gap-2 px-3 py-1.5 border-b border-gray-200 text-xs">
+              <span class="font-medium text-gray-700 whitespace-nowrap">ΦΠΑ (24%)</span>
+              <span id="sum-vat" class="num font-semibold text-[#1F242B] whitespace-nowrap">0,00 €</span>
             </div>
-            <div class="flex justify-between items-center px-3.5 py-2.5 bg-[#1F242B] text-white">
-              <span class="font-bold text-sm uppercase tracking-wide">Τελικό Σύνολο</span>
-              <span id="sum-total" class="font-extrabold text-base text-[#E86A17]">0,00 €</span>
+            <div class="flex justify-between items-center gap-2 px-3 py-1.5 text-xs">
+              <span class="font-medium text-gray-700 whitespace-nowrap">Σύνολο με ΦΠΑ</span>
+              <span id="sum-total" class="num font-semibold text-[#1F242B] whitespace-nowrap">0,00 €</span>
             </div>
           </div>
         </div>
 
         <!-- Appendix 2: Technical Specifications & Terms (Separate final page on print) -->
-        <div class="appendix-page appendix-section border-t-2 border-[#1F242B] pt-4 mt-4 space-y-3 text-xs leading-relaxed text-[#1F242B]">
-          <div class="flex items-center justify-between bg-[#1F242B] text-white px-3 py-1.5 rounded-lg">
-            <h2 class="font-bold text-xs sm:text-sm">Παράρτημα 2 — Τεχνικές Προδιαγραφές & Όροι Προσφοράς</h2>
-            <span class="text-[10px] text-gray-300 hidden sm:inline">Αναπόσπαστο τμήμα</span>
+        <div class="appendix-page border-t-2 border-[#1F242B] pt-4 mt-4 space-y-3 text-xs leading-relaxed text-[#1F242B]">
+          <div class="flex items-center justify-between border-b-2 border-[#1F242B] pb-1.5">
+            <h2 class="font-extrabold text-xs sm:text-sm text-[#1F242B] tracking-tight">Παράρτημα 2 — Τεχνικές Προδιαγραφές &amp; Όροι Προσφοράς</h2>
+            <span class="text-[10px] font-medium text-gray-500 hidden sm:inline">Αναπόσπαστο τμήμα</span>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="appendix-grid grid grid-cols-1 sm:grid-cols-2 gap-3">
             <!-- Section 1 -->
-            <div class="bg-[#F2F4F7] p-3 rounded-xl border border-gray-200">
-              <h3 class="font-bold text-[#E86A17] mb-1">1. Κανονισμός & Αντικείμενο Εργασιών (ΕΗΕ – HD 60364 / ΕΛΟΤ 60364)</h3>
+            <div class="appendix-card bg-[#F3F5F8] p-3.5 rounded-xl border border-gray-200">
+              <h3 class="font-bold text-[#E86A17] mb-1.5">1. Κανονισμός & Αντικείμενο Εργασιών (ΕΗΕ – HD 60364 / ΕΛΟΤ 60364)</h3>
               <ul class="list-disc pl-4 space-y-1 text-gray-700">
                 <li>Κατασκευή Εσωτερικής Ηλεκτρικής Εγκατάστασης (ΕΗΕ) σύμφωνα με τον κανονισμό <strong>HD 60364 / ΕΛΟΤ 60364</strong>, με επώνυμα πιστοποιημένα υλικά και άρτια τεχνική εκτέλεση.</li>
                 <li>Περιλαμβάνει σωληνώσεις, καλωδιώσεις, γενικό πίνακα, σύνδεση συσκευών και γραμμές ασθενών ρευμάτων (τηλέφωνο / δίκτυο / TV) βάσει της προσφοράς.</li>
@@ -490,8 +869,8 @@
             </div>
 
             <!-- Section 2 -->
-            <div class="bg-[#F2F4F7] p-3 rounded-xl border border-gray-200">
-              <h3 class="font-bold text-[#E86A17] mb-1">2. Εξαιρέσεις Προσφοράς (εκτός ρητής συμφωνίας)</h3>
+            <div class="appendix-card bg-[#F3F5F8] p-3.5 rounded-xl border border-gray-200">
+              <h3 class="font-bold text-[#E86A17] mb-1.5">2. Εξαιρέσεις Προσφοράς (εκτός ρητής συμφωνίας)</h3>
               <ul class="list-disc pl-4 space-y-1 text-gray-700">
                 <li><strong>Συστήματα & Εξοπλισμός:</strong> Κάμερες, συναγερμός, τηλεφωνικές συσκευές/κέντρα, ενεργός εξοπλισμός δικτύου (routers, switches), κεραίες & ενισχυτές TV.</li>
                 <li><strong>Τελικό Υλικό & Συσκευές:</strong> Ηλεκτρικές συσκευές, πριζοδιακοπτικό υλικό και φωτιστικά σώματα παντός τύπου.</li>
@@ -500,13 +879,22 @@
               </ul>
             </div>
 
-            <!-- Section 3 -->
-            <div class="bg-[#F2F4F7] p-3 rounded-xl border border-gray-200">
-              <h3 class="font-bold text-[#E86A17] mb-1">3. Τεχνικές Προδιαγραφές Υλικών</h3>
+            <!-- Section 3 (Full width across 2 columns on desktop/A4 to eliminate blank space) -->
+            <div class="appendix-card appendix-card-wide sm:col-span-2 bg-[#F3F5F8] p-3.5 rounded-xl border border-gray-200">
+              <h3 class="font-bold text-[#E86A17] mb-1.5">3. Τεχνικές Προδιαγραφές Υλικών</h3>
               <ul class="list-disc pl-4 space-y-1 text-gray-700">
                 <li><strong>Πίνακες & Εξαρτήματα:</strong> Οίκων <strong>Gewiss, ABB, Hager</strong>, κιβώτια <strong>Hager</strong> ή <strong>Geyer</strong>, πλήρης σήμανση κυκλωμάτων και κλέμμες <strong>WAGO/OBO</strong>.</li>
                 <li><strong>Προστασία & ΔΔΕ:</strong> Ρελέ διαρροής <strong>Τύπου Α</strong> κατά ΕΛΟΤ 60364 (προαιρετικά Τύπου F), απαγωγός κρουστικών υπερτάσεων <strong>SPD</strong> στον γενικό πίνακα και σύσταση RCD/RCBO 10mA σε λουτρά/WC.</li>
                 <li><strong>Καλώδια & Σωληνώσεις:</strong> Ελληνικών εταιρειών (<strong>CABLEL, Nexans</strong> κ.λπ.) – ΝΥΑ εντός τοιχοποιίας, ΝΥΜ σε δάπεδα/γυψοσανίδες, ΝΥΥ εξωτερικά. Σωλήνες 320Nm εσωτερικά & ενισχυμένοι στα δάπεδα.</li>
+              </ul>
+            </div>
+
+            <!-- Section 4: Observations / Offer Validity & Payment Terms -->
+            <div class="appendix-card appendix-card-wide sm:col-span-2 bg-[#F3F5F8] p-3.5 rounded-xl border border-gray-200">
+              <h3 class="font-bold text-[#E86A17] mb-1">4. Παρατηρήσεις</h3>
+              <ul class="list-disc pl-4 space-y-1 text-gray-700">
+                <li><strong>Ισχύς προσφοράς:</strong> 30 ημέρες από την ημερομηνία έκδοσης.</li>
+                <li><strong>Τρόπος πληρωμής:</strong> Προκαταβολή τουλάχιστον 1/3 με την έναρξη των εργασιών και εξόφληση τμηματικά ανά στάδιο (ή όπως συμφωνηθεί).</li>
               </ul>
             </div>
           </div>
@@ -526,99 +914,204 @@
       </div>
 
       <!-- PDF Share & Export Actions (Bottom of Offer Tab, Hidden on Print) -->
-      <div class="no-print bg-white rounded-2xl shadow-sm border border-gray-200 p-3 sm:p-4 mt-4 space-y-2.5">
-        <div class="text-xs font-bold uppercase tracking-wider text-gray-500">Δημιουργία PDF & Κοινοποίηση Αρχείου</div>
-        <button id="btn-share-pdf" type="button" onclick="sharePdf()" class="w-full bg-[#E86A17] hover:bg-[#c9560e] active:scale-[0.99] text-white text-sm font-bold py-3.5 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 transition">
+      <div class="no-print bg-white rounded-2xl shadow-sm border border-[#E2E7EE] p-3.5 sm:p-4 mt-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Εξαγωγή & Αποστολή</span>
+          <span class="text-[11px] text-gray-400">Αυτόματη αποθήκευση στο Ιστορικό</span>
+        </div>
+        <button id="btn-share-pdf" type="button" onclick="sharePdf()" class="w-full bg-gradient-to-r from-[#E86A17] to-[#D95E0F] hover:from-[#D95E0F] hover:to-[#C4520B] active:scale-[0.99] text-white text-sm font-bold py-3.5 px-4 rounded-xl shadow-md shadow-orange-500/20 flex items-center justify-center gap-2 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
           </svg>
           <span>Κοινοποίηση PDF (Viber / WhatsApp / Email)</span>
         </button>
         <div class="grid grid-cols-3 gap-2">
-          <button id="btn-download-pdf" type="button" onclick="downloadPdf()" class="bg-[#1F242B] hover:bg-black text-white text-xs font-semibold py-2.5 px-2 rounded-xl flex items-center justify-center gap-1 transition shadow-sm">
-            <span>Λήψη PDF</span>
+          <button id="btn-download-pdf" type="button" onclick="downloadPdf()" class="bg-[#181D24] hover:bg-black active:scale-[0.98] text-white text-xs font-semibold py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 transition shadow-sm">
+            <svg class="w-4 h-4 text-[#E86A17] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span class="truncate">Λήψη PDF</span>
           </button>
-          <button type="button" onclick="printOffer()" class="bg-[#F2F4F7] hover:bg-gray-200 text-[#1F242B] border border-gray-300 text-xs font-semibold py-2.5 px-2 rounded-xl flex items-center justify-center gap-1 transition">
-            <span>Εκτύπωση</span>
+          <button type="button" onclick="printOffer()" class="bg-[#F3F5F8] hover:bg-gray-200/80 active:scale-[0.98] text-[#181D24] border border-[#DCE2EA] text-xs font-semibold py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 transition">
+            <svg class="w-4 h-4 text-gray-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span class="truncate">Εκτύπωση</span>
           </button>
-          <button type="button" onclick="copyOfferText()" class="bg-[#F2F4F7] hover:bg-gray-200 text-[#1F242B] border border-gray-300 text-xs font-semibold py-2.5 px-2 rounded-xl flex items-center justify-center gap-1 transition">
-            <span>Αντιγραφή Κειμένου</span>
+          <button type="button" onclick="copyOfferText()" class="bg-[#F3F5F8] hover:bg-gray-200/80 active:scale-[0.98] text-[#181D24] border border-[#DCE2EA] text-xs font-semibold py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 transition">
+            <svg class="w-4 h-4 text-gray-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span class="truncate">Κείμενο</span>
           </button>
         </div>
       </div>
     </section>
+
+    <!-- App Version Footer (Hidden on Print / PDF) -->
+    <div class="no-print mt-6 pt-3 border-t border-gray-200/80 text-center text-[11px] text-gray-400 font-medium">
+      TN Προσφορές • <span id="footer-version-text" class="font-semibold text-gray-500">Έκδοση v2.0 — 27/12/2026</span>
+    </div>
   </main>
 
   <!-- PDF Generation Loader Overlay -->
-  <div id="pdf-loader" class="no-print hidden fixed inset-0 z-[100] bg-black/60 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl px-6 py-5 shadow-2xl border-2 border-[#E86A17] flex items-center gap-3">
+  <div id="pdf-loader" class="no-print hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl px-6 py-5 shadow-2xl border-2 border-[#E86A17] flex items-center gap-3.5 modal-sheet">
       <div class="w-6 h-6 border-4 border-gray-200 border-t-[#E86A17] rounded-full animate-spin"></div>
-      <span class="text-sm font-bold text-[#1F242B]">Δημιουργία PDF...</span>
+      <div>
+        <div class="text-sm font-bold text-[#181D24]">Δημιουργία PDF...</div>
+        <div class="text-[11px] text-gray-500">Προετοιμασία σελίδας A4</div>
+      </div>
     </div>
   </div>
 
-  <!-- Sticky Bottom Bar (Tab 1 only, hidden on print) -->
-  <div id="sticky-bar" class="no-print fixed bottom-0 left-0 right-0 z-40 bg-[#1F242B] text-white border-t-2 border-[#E86A17] shadow-2xl">
-    <div class="max-w-4xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
-      <div class="min-w-0 leading-tight">
-        <div class="text-[11px] text-gray-300">
-          Επιλεγμένες: <strong id="sticky-count" class="text-white">0</strong> εργασίες
-        </div>
-        <div class="text-sm sm:text-base font-extrabold text-[#E86A17]">
-          <span id="sticky-total">0,00 €</span> <span class="text-[10px] font-normal text-gray-300">(άνευ ΦΠΑ)</span>
-        </div>
+  <!-- Compact Floating Bottom Action Dock (Tab 1 only, hidden on print) -->
+  <div id="sticky-bar" class="no-print fixed bottom-0 left-0 right-0 z-40 px-3 pt-1 dock-safe-bottom pointer-events-none">
+    <div class="max-w-4xl mx-auto pointer-events-auto bg-[#181D24]/95 backdrop-blur-md text-white rounded-xl border border-white/10 shadow-[0_6px_22px_rgba(0,0,0,0.3)] px-3 py-1.5 flex items-center justify-between gap-2">
+      <div class="min-w-0 flex items-center gap-2 sm:gap-3 flex-wrap leading-none">
+        <span class="inline-flex items-center gap-1 text-[11px] text-gray-300">
+          <span class="bg-[#E86A17]/25 text-[#FF9B54] font-bold px-1.5 py-0.5 rounded num" id="sticky-count">0</span>
+          <span class="hidden sm:inline">εργασίες</span>
+        </span>
+        <span class="text-sm sm:text-base font-extrabold text-[#FF8533] num">
+          <span id="sticky-total">0,00 €</span> <span class="text-[10px] font-medium text-gray-400">άνευ ΦΠΑ</span>
+        </span>
+        <span class="hidden sm:inline text-[11px] text-gray-400">
+          • Τελ. με ΦΠΑ: <strong id="sticky-total-vat" class="num text-gray-200">0,00 €</strong>
+        </span>
       </div>
-      <button onclick="switchTab('offer')" class="flex-shrink-0 bg-[#E86A17] hover:bg-[#c9560e] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow transition flex items-center gap-1">
-        <span>Μετάβαση στην Προσφορά</span>
-        <span>→</span>
+      <button type="button" onclick="switchTab('offer')" class="flex-shrink-0 bg-[#E86A17] hover:bg-[#c9560e] active:scale-95 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm transition flex items-center gap-1">
+        <span>Προσφορά</span>
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
       </button>
     </div>
   </div>
 
   <!-- Custom Toast Message Box -->
-  <div id="toast"></div>
+  <div id="toast" role="status" aria-live="polite">
+    <span class="w-2 h-2 rounded-full bg-[#E86A17] flex-shrink-0"></span>
+    <span id="toast-msg" class="truncate"></span>
+  </div>
 
   <!-- Custom Confirm Modal (No native alert/confirm) -->
-  <div id="confirm-modal" class="no-print hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-gray-200">
-      <h3 class="text-base font-bold text-[#1F242B] mb-2">Καθαρισμός Προσφοράς;</h3>
-      <p class="text-sm text-gray-600 mb-5">Θέλετε σίγουρα να μηδενίσετε όλες τις επιλεγμένες ποσότητες και τα στοιχεία πελάτη;</p>
-      <div class="flex justify-end gap-2">
-        <button onclick="closeConfirmModal()" class="px-4 py-2 text-sm font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl transition">Ακύρωση</button>
-        <button onclick="executeResetOffer()" class="px-4 py-2 text-sm font-bold text-white bg-red-600 hover:bg-red-700 rounded-xl transition">Ναι, Καθαρισμός</button>
+  <div id="confirm-modal" onclick="if(event.target===this) closeConfirmModal()" class="no-print hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-gray-200 modal-sheet">
+      <div class="w-11 h-11 rounded-xl bg-red-50 text-red-600 flex items-center justify-center mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+        </svg>
+      </div>
+      <h3 class="text-base font-bold text-[#181D24] mb-1.5">Καθαρισμός Προσφοράς;</h3>
+      <p class="text-sm text-gray-600 mb-5 leading-relaxed">Θέλετε σίγουρα να μηδενίσετε όλες τις επιλεγμένες ποσότητες και τα στοιχεία πελάτη;</p>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2.5 text-sm font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl transition">Ακύρωση</button>
+        <button type="button" onclick="executeResetOffer()" class="px-4 py-2.5 text-sm font-bold text-white bg-red-600 hover:bg-red-700 rounded-xl transition shadow-sm">Ναι, Καθαρισμός</button>
       </div>
     </div>
   </div>
 
   <!-- History Modal (Saved Offers) -->
-  <div id="history-modal" class="no-print hidden fixed inset-0 z-50 bg-black/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[85vh] flex flex-col">
-      <div class="px-4 py-3 bg-[#1F242B] text-white flex items-center justify-between border-b-2 border-[#E86A17]">
+  <div id="history-modal" onclick="if(event.target===this) closeHistoryModal()" class="no-print hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[85vh] flex flex-col modal-sheet">
+      <div class="sm:hidden pt-2.5 pb-1 bg-[#181D24] flex justify-center">
+        <div class="w-10 h-1 rounded-full bg-white/25"></div>
+      </div>
+      <div class="px-4 py-3 bg-[#181D24] text-white flex items-center justify-between border-b-2 border-[#E86A17]">
         <div>
           <h3 class="font-bold text-sm">Ιστορικό Εκδοθέντων Προσφορών</h3>
           <p class="text-[11px] text-gray-300">Αποθηκευμένες τοπικά στη συσκευή για επεξεργασία ή επανέκδοση PDF</p>
         </div>
-        <button type="button" onclick="closeHistoryModal()" class="text-gray-300 hover:text-white text-xl leading-none px-1">✕</button>
+        <button type="button" onclick="closeHistoryModal()" aria-label="Κλείσιμο" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-gray-200 hover:text-white flex items-center justify-center text-sm transition">✕</button>
       </div>
-      <div id="history-list" class="overflow-y-auto p-3 space-y-2.5 flex-1 bg-[#F2F4F7]">
+      <div id="history-list" class="overflow-y-auto p-3 space-y-2.5 flex-1 bg-[#F3F5F8]">
         <!-- Populated dynamically -->
       </div>
-      <div class="px-4 py-2.5 bg-white border-t border-gray-200 flex items-center justify-between gap-2">
+      <div class="px-4 py-3 bg-white border-t border-gray-200 flex items-center justify-between gap-2">
         <span class="text-[11px] text-gray-500">Έως 50 πρόσφατες προσφορές</span>
-        <button type="button" onclick="closeHistoryModal()" class="px-4 py-1.5 text-xs font-bold bg-[#1F242B] text-white rounded-lg">Κλείσιμο</button>
+        <button type="button" onclick="closeHistoryModal()" class="px-4 py-2 text-xs font-bold bg-[#181D24] hover:bg-black text-white rounded-xl transition">Κλείσιμο</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google Sheets 2-Way Sync & Offline Settings Modal -->
+  <div id="sync-modal" onclick="if(event.target===this) closeSyncModal()" class="no-print hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[88vh] flex flex-col modal-sheet">
+      <div class="sm:hidden pt-2.5 pb-1 bg-[#181D24] flex justify-center">
+        <div class="w-10 h-1 rounded-full bg-white/25"></div>
+      </div>
+      <div class="px-4 py-3 bg-[#181D24] text-white flex items-center justify-between border-b-2 border-[#E86A17]">
+        <div>
+          <h3 class="font-bold text-sm">Συγχρονισμός Τιμών (Google Sheets)</h3>
+          <p class="text-[11px] text-gray-300">Αμφίδρομος συγχρονισμός + λειτουργία Offline</p>
+        </div>
+        <button type="button" onclick="closeSyncModal()" aria-label="Κλείσιμο" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-gray-200 hover:text-white flex items-center justify-center text-sm transition">✕</button>
+      </div>
+      <div class="p-4 space-y-3 overflow-y-auto">
+        <!-- Live Connection & Queue Status -->
+        <div class="bg-[#F3F5F8] rounded-xl border border-[#DCE2EA] p-3 text-xs space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="text-gray-600 font-medium">Έκδοση εφαρμογής:</span>
+            <span id="sync-modal-version" class="font-bold text-[#181D24]">v2.0 • 27/12/2026</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-gray-600 font-medium">Κατάσταση δικτύου:</span>
+            <span id="sync-modal-net" class="font-bold text-[#181D24]">—</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-gray-600 font-medium">Τελευταίος συγχρονισμός:</span>
+            <span id="sync-modal-last" class="font-semibold text-gray-700">Ποτέ</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-gray-600 font-medium">Εκκρεμείς αλλαγές (Offline):</span>
+            <span id="sync-modal-pending" class="num font-bold text-[#E86A17]">0</span>
+          </div>
+        </div>
+
+        <div>
+          <label for="sync-url-input" class="block text-xs font-bold text-[#181D24] mb-1">Google Apps Script Web App URL</label>
+          <input id="sync-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-[#F3F5F8] border border-gray-300 rounded-xl px-3 py-2 text-xs text-[#181D24] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E86A17]" />
+        </div>
+
+        <div>
+          <label for="sync-pin-input" class="block text-xs font-bold text-[#181D24] mb-1">Μυστικό PIN (όπως στο Apps Script)</label>
+          <input id="sync-pin-input" type="password" placeholder="π.χ. 4432026" class="w-full bg-[#F3F5F8] border border-gray-300 rounded-xl px-3 py-2 text-xs text-[#181D24] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E86A17]" />
+          <p class="text-[10px] text-gray-500 mt-1">Αποθηκεύεται μόνο τοπικά σε αυτή τη συσκευή.</p>
+        </div>
+
+        <button type="button" onclick="saveSyncConfigAndSync()" class="w-full bg-[#E86A17] hover:bg-[#c9560e] active:scale-[0.99] text-white text-xs sm:text-sm font-bold py-2.5 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
+          <span>Αποθήκευση &amp; Συγχρονισμός Τώρα</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-2 pt-1 border-t border-gray-100">
+          <button type="button" onclick="downloadPricelistBackupJson()" class="bg-[#F3F5F8] hover:bg-gray-200 text-[#181D24] border border-[#DCE2EA] text-xs font-semibold py-2 px-2 rounded-xl transition">
+            Λήψη Backup (JSON)
+          </button>
+          <button type="button" onclick="closeSyncModal()" class="bg-[#181D24] hover:bg-black text-white text-xs font-semibold py-2 px-2 rounded-xl transition">
+            Κλείσιμο
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
     // =========================================================================
-    // 1. PRICELIST DATA (9 Categories, 91 Items from v9 Excel)
+    // 0. APP VERSION & RELEASE DATE
+    // =========================================================================
+    const APP_VERSION = "v2.0";
+    const APP_RELEASE_DATE = "27/12/2026";
+
+    // =========================================================================
+    // 1. PRICELIST DATA (9 Categories, 96 Items synced with v13 Excel)
     // =========================================================================
     const PRICELIST = [
       {
         name: "1. ΥΔΕ, Εργασίες Μπετού & Σωλήνες",
         items: [
-          { id: 1, desc: "Έκδοση ΥΔΕ", unit: "τεμάχιο", price: 130.0 },
+          { id: 1, desc: "Έκδοση ΥΔΕ - βασικοί έλεγχοι", unit: "τεμάχιο", price: 130.0 },
+          { id: 92, desc: "Έκδοση ΥΔΕ - έλεγχος εγκατάστασης (χρέωση ώρας, ελάχιστη 130€)", unit: "ώρα", price: null, minTotal: 130.0 },
           { id: 2, desc: "Αίτηση ΔΕΔΔΗΕ/ΥΔΕ/ μέχρι τελική ηλεκτροδότηση", unit: "τεμάχιο", price: 180.0 },
           { id: 3, desc: "Κατασκευή φρεατίων διέλευσης σωλήνων και καλωδίων (χωρίς προμήθεια φρεατίων)", unit: "τεμάχιο", price: 30.0 },
           { id: 4, desc: "Τοποθέτηση R50/R63 μπετού με σωλήνα 750Nm σε ξυλότυπο", unit: "τεμάχιο", price: 8.0 },
@@ -707,7 +1200,8 @@
           { id: 62, desc: "Σημείο λειτουργίας φωτιστικού (διακόπτης), απλός/διπλός, αλλερετούρ κλπ", unit: "τεμάχιο", price: 15.0 },
           { id: 63, desc: "Σημείο ρευματοληψίας / αναμονή σύνδεσης ηλεκτρικού ρολού", unit: "τεμάχιο", price: 25.0 },
           { id: 64, desc: "Σημείο ρευματοληψίας / αναμονή σύνδεσης ηλεκτρικής τέντας 5x1,5", unit: "τεμάχιο", price: 50.0 },
-          { id: 65, desc: "Τοποθέτηση διακοπτικού υλικού (πρίζες, διακόπτες, TV, OTE, LAN κλπ)", unit: "τεμάχιο", price: 2.0 }
+          { id: 65, desc: "Τοποθέτηση διακοπτικού υλικού (πρίζες, διακόπτες, TV, OTE, LAN κλπ)", unit: "τεμάχιο", price: 2.0 },
+          { id: 93, desc: "Τοποθέτηση διακοπτικού υλικού δύσκολων περιπτώσεων (TV, LAN, USB, γυψοσανίδα κλπ)", unit: "τεμάχιο", price: 4.0 }
         ]
       },
       {
@@ -748,33 +1242,95 @@
           { id: 88, desc: "Εγκατάσταση θυροτηλεφώνου / θυροτηλεόρασης (ανά διαμέρισμα)", unit: "τεμάχιο", price: 45.0 },
           { id: 89, desc: "Κεντρική τηλεφωνική γραμμή με καλώδιο UTP cat5-pet - μέτρο", unit: "μέτρο", price: 4.0 },
           { id: 90, desc: "Κεντρική γραμμή TV 75Ω - ομοαξονικό προς κεραία", unit: "μέτρο", price: 4.0 },
-          { id: 91, desc: "Γραμμή θυροτηλεφώνου UTP cat5-pet (ανά μέτρο)", unit: "μέτρο", price: 4.0 }
+          { id: 91, desc: "Γραμμή θυροτηλεφώνου UTP cat5-pet (ανά μέτρο)", unit: "μέτρο", price: 4.0 },
+          { id: 94, desc: "Αναμονή καρτοδιακόπτη - άνευ καλωδίων", unit: "τεμάχιο", price: 20.0 },
+          { id: 95, desc: "Γραμμή επαφής soft close κλιματιστικού 2x1", unit: "τεμάχιο", price: 40.0 },
+          { id: 96, desc: "Κατασκευή υποδομής για οπτική ίνα", unit: "μέτρο", price: 10.0 }
         ]
       }
     ];
 
+    const SHORT_CAT_NAMES = [
+      "ΥΔΕ & Μπετά",
+      "Γείωση",
+      "Παροχές",
+      "Πίνακες",
+      "Ανεξ. Γραμμές",
+      "Σημεία & Πρίζες",
+      "Τοποθέτηση",
+      "Θέρμανση",
+      "Ασθενή & TV"
+    ];
+
+    const CAT_ACCENT_COLORS = [
+      "#E86A17", // 1. ΥΔΕ, Μπετά & Σωλήνες (TN Orange)
+      "#10B981", // 2. Γείωση (Emerald)
+      "#F59E0B", // 3. Παροχές (Amber)
+      "#3B82F6", // 4. Πίνακες (Blue)
+      "#EF4444", // 5. Ανεξάρτητες Γραμμές (Red)
+      "#8B5CF6", // 6. Σημεία Ρευματοληψίας (Violet)
+      "#06B6D4", // 7. Τοποθέτηση (Cyan)
+      "#E11D48", // 8. Θέρμανση / Αυτονομία (Rose)
+      "#6366F1"  // 9. Ασθενή, Δίκτυα & TV (Indigo)
+    ];
+
     const ALL_JOBS_MAP = {};
-    PRICELIST.forEach((cat) => {
+    const SHEET_AA_TO_JOB_ID = {};
+    let TOTAL_JOBS_COUNT = 0;
+    PRICELIST.forEach((cat, idx) => {
       cat.items.forEach((item) => {
-        ALL_JOBS_MAP[item.id] = { ...item, category: cat.name };
+        const sheetAA = TOTAL_JOBS_COUNT + 1;
+        item.sheetAA = sheetAA;
+        ALL_JOBS_MAP[item.id] = { ...item, category: cat.name, catIndex: idx, orderIndex: TOTAL_JOBS_COUNT, sheetAA };
+        SHEET_AA_TO_JOB_ID[sheetAA] = item.id;
+        TOTAL_JOBS_COUNT++;
       });
     });
 
     // =========================================================================
-    // 2. STATE & STORAGE
+    // 2. STATE, STORAGE & 2-WAY GOOGLE SHEETS SYNC
     // =========================================================================
     const STORAGE_KEY_ITEMS = "tn_prosfores_2026_items";
+    const STORAGE_KEY_CUSTOM = "tn_prosfores_2026_custom";
     const STORAGE_KEY_META = "tn_prosfores_2026_meta";
     const STORAGE_KEY_HISTORY = "tn_prosfores_2026_history";
+    const STORAGE_KEY_PRICE_OVERRIDES = "tn_prosfores_2026_price_overrides";
+    const STORAGE_KEY_PENDING_SYNC = "tn_prosfores_2026_pending_sync";
+    const STORAGE_KEY_SYNC_CFG = "tn_prosfores_2026_sync_cfg";
 
     let selectedItems = {}; // { [jobId]: { qty: number, customPrice?: number } }
+    let customItems = []; // Array of { id: string, desc: string, unit: string, qty: number, price: number }
     let offerHistory = []; // Array of saved offer snapshots
+    let priceOverrides = {}; // { [jobId]: { price: number|null, updatedAt: number } }
+    let pendingPriceSync = {}; // { [jobId]: { sheetAA: number, jobId: number, price: number|null, updatedAt: number } }
+    let syncCfg = { url: "", pin: "", lastSyncAt: null };
+    let isSyncingNow = false;
+    let autoSyncTimer = null;
+
     let meta = {
       clientName: "",
       clientProject: "",
       offerDate: new Date().toISOString().split("T")[0],
-      discount: 0
+      discount: 0,
+      surcharge: 0
     };
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalizeGreek(str) {
+      return String(str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/\./g, ",")
+        .toLowerCase();
+    }
 
     function loadState() {
       try {
@@ -782,6 +1338,13 @@
         if (savedItems) selectedItems = JSON.parse(savedItems) || {};
       } catch (e) {
         selectedItems = {};
+      }
+
+      try {
+        const savedCustom = localStorage.getItem(STORAGE_KEY_CUSTOM);
+        if (savedCustom) customItems = JSON.parse(savedCustom) || [];
+      } catch (e) {
+        customItems = [];
       }
 
       try {
@@ -799,6 +1362,288 @@
       } catch (e) {
         offerHistory = [];
       }
+
+      try {
+        const savedOverrides = localStorage.getItem(STORAGE_KEY_PRICE_OVERRIDES);
+        if (savedOverrides) priceOverrides = JSON.parse(savedOverrides) || {};
+      } catch (e) {
+        priceOverrides = {};
+      }
+
+      try {
+        const savedPending = localStorage.getItem(STORAGE_KEY_PENDING_SYNC);
+        if (savedPending) pendingPriceSync = JSON.parse(savedPending) || {};
+      } catch (e) {
+        pendingPriceSync = {};
+      }
+
+      try {
+        const savedCfg = localStorage.getItem(STORAGE_KEY_SYNC_CFG);
+        if (savedCfg) syncCfg = { ...syncCfg, ...(JSON.parse(savedCfg) || {}) };
+      } catch (e) {}
+
+      applyPriceOverridesToCatalog();
+    }
+
+    function applyPriceOverridesToCatalog() {
+      PRICELIST.forEach((cat) => {
+        cat.items.forEach((item) => {
+          const ov = priceOverrides[item.id];
+          if (ov && ov.price !== undefined) {
+            item.price = ov.price;
+            if (ALL_JOBS_MAP[item.id]) ALL_JOBS_MAP[item.id].price = ov.price;
+          }
+        });
+      });
+    }
+
+    function savePriceSyncStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PRICE_OVERRIDES, JSON.stringify(priceOverrides));
+        localStorage.setItem(STORAGE_KEY_PENDING_SYNC, JSON.stringify(pendingPriceSync));
+        localStorage.setItem(STORAGE_KEY_SYNC_CFG, JSON.stringify(syncCfg));
+      } catch (e) {}
+      updateSyncStatusUI();
+    }
+
+    function updateSyncStatusUI() {
+      const dot = document.getElementById("sync-status-dot");
+      const icon = document.getElementById("sync-header-icon");
+      const badge = document.getElementById("sync-pending-badge");
+      const pendingCount = Object.keys(pendingPriceSync).length;
+      const isOnline = navigator.onLine;
+      const isConfigured = !!(syncCfg.url && syncCfg.pin);
+
+      if (dot) {
+        if (!isOnline) {
+          dot.className = "w-2 h-2 rounded-full bg-amber-400 flex-shrink-0";
+        } else if (isSyncingNow) {
+          dot.className = "w-2 h-2 rounded-full bg-sky-400 animate-pulse flex-shrink-0";
+        } else if (isConfigured && pendingCount === 0) {
+          dot.className = "w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0";
+        } else if (pendingCount > 0) {
+          dot.className = "w-2 h-2 rounded-full bg-[#E86A17] flex-shrink-0";
+        } else {
+          dot.className = "w-2 h-2 rounded-full bg-gray-400 flex-shrink-0";
+        }
+      }
+      if (icon) {
+        icon.classList.toggle("animate-spin", isSyncingNow);
+      }
+      if (badge) {
+        if (pendingCount > 0) {
+          badge.textContent = `↑${pendingCount}`;
+          badge.classList.remove("hidden");
+        } else {
+          badge.classList.add("hidden");
+        }
+      }
+
+      const netEl = document.getElementById("sync-modal-net");
+      const lastEl = document.getElementById("sync-modal-last");
+      const pendEl = document.getElementById("sync-modal-pending");
+      if (netEl) {
+        netEl.textContent = isOnline ? "Online (Συνδεδεμένο)" : "Offline (Εκτός σύνδεσης)";
+        netEl.className = isOnline ? "font-bold text-emerald-700" : "font-bold text-amber-600";
+      }
+      if (lastEl) {
+        lastEl.textContent = syncCfg.lastSyncAt
+          ? new Date(syncCfg.lastSyncAt).toLocaleString("el-GR", {
+              day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit"
+            })
+          : "Ποτέ";
+      }
+      if (pendEl) pendEl.textContent = String(pendingCount);
+    }
+
+    function openSyncModal() {
+      const modal = document.getElementById("sync-modal");
+      const urlInp = document.getElementById("sync-url-input");
+      const pinInp = document.getElementById("sync-pin-input");
+      if (urlInp) urlInp.value = syncCfg.url || "";
+      if (pinInp) pinInp.value = syncCfg.pin || "";
+      updateSyncStatusUI();
+      modal?.classList.remove("hidden");
+    }
+
+    function closeSyncModal() {
+      document.getElementById("sync-modal")?.classList.add("hidden");
+    }
+
+    async function saveSyncConfigAndSync() {
+      const url = (document.getElementById("sync-url-input")?.value || "").trim();
+      const pin = (document.getElementById("sync-pin-input")?.value || "").trim();
+      if (!url || !pin) {
+        showToast("Συμπληρώστε τόσο το Web App URL όσο και το PIN.");
+        return;
+      }
+      syncCfg.url = url;
+      syncCfg.pin = pin;
+      savePriceSyncStorage();
+      await syncWithGoogleSheets(false);
+    }
+
+    function scheduleAutoSync() {
+      if (!syncCfg.url || !syncCfg.pin || !navigator.onLine) return;
+      clearTimeout(autoSyncTimer);
+      autoSyncTimer = setTimeout(() => {
+        syncWithGoogleSheets(true);
+      }, 700);
+    }
+
+    async function syncWithGoogleSheets(silent = false) {
+      if (!syncCfg.url || !syncCfg.pin) {
+        if (!silent) showToast("Ρυθμίστε πρώτα το Google Sheet URL & PIN.");
+        return;
+      }
+      if (!navigator.onLine) {
+        updateSyncStatusUI();
+        if (!silent) showToast("Εκτός σύνδεσης — οι αλλαγές θα συγχρονιστούν μόλις βρείτε δίκτυο.");
+        return;
+      }
+      if (isSyncingNow) return;
+
+      isSyncingNow = true;
+      updateSyncStatusUI();
+
+      // Snapshot pending changes sent in this request
+      const outgoingMap = JSON.parse(JSON.stringify(pendingPriceSync));
+      const changes = Object.values(outgoingMap);
+
+      try {
+        const res = await fetch(syncCfg.url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ pin: syncCfg.pin, changes })
+        });
+        const data = await res.json();
+        if (!data || !data.ok) {
+          throw new Error(data?.error || "Αποτυχία συγχρονισμού");
+        }
+
+        // Clear only the changes we just sent (unless edited again while in-flight)
+        Object.keys(outgoingMap).forEach((jobId) => {
+          if (pendingPriceSync[jobId] && pendingPriceSync[jobId].updatedAt <= outgoingMap[jobId].updatedAt) {
+            delete pendingPriceSync[jobId];
+          }
+        });
+
+        // Apply latest prices returned from Google Sheet
+        if (Array.isArray(data.items)) {
+          data.items.forEach((row) => {
+            const jobId = SHEET_AA_TO_JOB_ID[Number(row.sheetAA)];
+            if (!jobId) return;
+            // Skip if user edited this exact item again while sync was in-flight
+            if (pendingPriceSync[jobId]) return;
+            const sheetPrice = row.price === null || row.price === "" || isNaN(Number(row.price)) ? null : Number(row.price);
+            priceOverrides[jobId] = {
+              price: sheetPrice,
+              updatedAt: Number(row.updatedAt) || Date.now()
+            };
+          });
+          applyPriceOverridesToCatalog();
+        }
+
+        syncCfg.lastSyncAt = Date.now();
+        savePriceSyncStorage();
+        renderJobList();
+        renderOffer();
+
+        if (!silent) {
+          showToast(
+            data.appliedCount > 0
+              ? `Συγχρονίστηκε! (${data.appliedCount} αλλαγές ενημερώθηκαν στο Sheet)`
+              : "Οι τιμές συγχρονίστηκαν με το Google Sheet!"
+          );
+        }
+      } catch (err) {
+        console.error("Sync error:", err);
+        if (!silent) showToast("Σφάλμα συγχρονισμού: " + (err.message || "ελέγξτε URL/PIN"));
+      } finally {
+        isSyncingNow = false;
+        updateSyncStatusUI();
+      }
+    }
+
+    function startEditCatalogPrice(jobId) {
+      const slot = document.getElementById(`price-slot-${jobId}`);
+      const job = ALL_JOBS_MAP[jobId];
+      if (!slot || !job) return;
+      const curVal = job.price !== null ? job.price : "";
+      slot.innerHTML = `
+        <input id="price-edit-inp-${jobId}" type="number" inputmode="decimal" step="0.5" min="0" value="${curVal}"
+          onkeydown="if(event.key==='Enter'){this.blur();} else if(event.key==='Escape'){renderJobList();}"
+          onblur="commitCatalogPrice(${jobId}, this.value)"
+          class="num w-20 bg-[#FFF6F0] border-2 border-[#E86A17] rounded-lg px-2 py-0.5 text-sm font-extrabold text-[#181D24] focus:outline-none" />
+      `;
+      const inp = document.getElementById(`price-edit-inp-${jobId}`);
+      if (inp) {
+        inp.focus();
+        inp.select();
+      }
+    }
+
+    function commitCatalogPrice(jobId, rawVal) {
+      const job = ALL_JOBS_MAP[jobId];
+      if (!job) return;
+      const trimmed = String(rawVal || "").trim();
+      const parsed = trimmed === "" ? null : parseFloat(trimmed);
+      if (parsed !== null && (isNaN(parsed) || parsed < 0)) {
+        renderJobList();
+        return;
+      }
+
+      const oldPrice = job.price;
+      if (parsed !== oldPrice) {
+        const now = Date.now();
+        priceOverrides[jobId] = { price: parsed, updatedAt: now };
+        pendingPriceSync[jobId] = { sheetAA: job.sheetAA, jobId, price: parsed, updatedAt: now };
+        applyPriceOverridesToCatalog();
+        savePriceSyncStorage();
+        refreshCardLineSubtotal(jobId);
+        updateSummaryBadges();
+        renderOffer();
+
+        if (syncCfg.url && syncCfg.pin) {
+          if (navigator.onLine) {
+            scheduleAutoSync();
+            showToast("Η τιμή ενημερώθηκε — συγχρονισμός με Sheet...");
+          } else {
+            showToast("Αποθηκεύτηκε offline — θα συγχρονιστεί μόλις βρεις δίκτυο.");
+          }
+        } else {
+          showToast("Η τιμή μονάδας ενημερώθηκε!");
+        }
+      }
+      renderJobList();
+    }
+
+    function downloadPricelistBackupJson() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        app: "TN Prosfores 2026",
+        totalItems: TOTAL_JOBS_COUNT,
+        items: Object.values(ALL_JOBS_MAP)
+          .sort((a, b) => a.orderIndex - b.orderIndex)
+          .map((it) => ({
+            sheetAA: it.sheetAA,
+            id: it.id,
+            category: it.category,
+            desc: it.desc,
+            unit: it.unit,
+            price: it.price
+          }))
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+      const dateStr = new Date().toISOString().slice(0, 10);
+      triggerBlobDownload(blob, `TN_Pricelist_Backup_${dateStr}.json`);
+      showToast("Αποθηκεύτηκε backup τιμοκαταλόγου (JSON)!");
+    }
+
+    function saveCustomItems() {
+      try {
+        localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(customItems));
+      } catch (e) {}
     }
 
     function saveHistory() {
@@ -810,7 +1655,9 @@
 
     function updateHistoryBadge() {
       const badge = document.getElementById("history-badge");
+      const toolbarBadge = document.getElementById("toolbar-history-badge");
       if (badge) badge.textContent = offerHistory.length;
+      if (toolbarBadge) toolbarBadge.textContent = offerHistory.length;
     }
 
     function saveCurrentOfferToHistory(silent = false) {
@@ -827,6 +1674,7 @@
         savedAt: now.toISOString(),
         meta: { ...meta },
         selectedItems: JSON.parse(JSON.stringify(selectedItems)),
+        customItems: JSON.parse(JSON.stringify(customItems)),
         itemCount: lines.length,
         total: total
       };
@@ -849,17 +1697,17 @@
 
       if (offerHistory.length === 0) {
         list.innerHTML = `
-          <div class="text-center py-10 bg-white rounded-xl border border-dashed border-gray-300 text-sm text-gray-500">
-            Δεν υπάρχουν ακόμη αποθηκευμένες προσφορές.<br/>
-            <span class="text-xs text-gray-400 mt-1 block">Όταν εκδίδετε PDF («Λήψη PDF», «Κοινοποίηση PDF» ή «Εκτύπωση»), η προσφορά θα αποθηκεύεται αυτόματα εδώ.</span>
+          <div class="text-center py-10 px-4 bg-white rounded-2xl border-2 border-dashed border-gray-300 text-sm text-gray-500">
+            <div class="font-bold text-[#181D24] mb-1">Δεν υπάρχουν αποθηκευμένες προσφορές</div>
+            <span class="text-xs text-gray-400 block leading-relaxed">Πατήστε «Αποθήκευση» ή εκδώστε PDF («Λήψη PDF», «Κοινοποίηση PDF», «Εκτύπωση») για να αποθηκευτεί εδώ.</span>
           </div>
         `;
       } else {
         list.innerHTML = offerHistory
           .map((entry) => {
-            const client = entry.meta?.clientName || "Χωρίς όνομα πελάτη";
-            const project = entry.meta?.clientProject || "—";
-            const offerDate = entry.meta?.offerDate || "";
+            const client = escapeHtml(entry.meta?.clientName || "Χωρίς όνομα πελάτη");
+            const project = escapeHtml(entry.meta?.clientProject || "—");
+            const offerDate = escapeHtml(entry.meta?.offerDate || "");
             const savedDate = new Date(entry.savedAt).toLocaleString("el-GR", {
               day: "2-digit",
               month: "2-digit",
@@ -868,23 +1716,23 @@
               minute: "2-digit"
             });
             return `
-              <div class="bg-white rounded-xl border border-gray-200 p-3 shadow-sm">
+              <div class="bg-white rounded-2xl border border-[#E2E7EE] p-3.5 shadow-sm">
                 <div class="flex items-start justify-between gap-2">
                   <div class="min-w-0">
-                    <div class="text-sm font-bold text-[#1F242B] truncate">${client}</div>
-                    <div class="text-xs text-gray-600 truncate">Έργο: ${project}</div>
-                    <div class="text-[11px] text-gray-400 mt-0.5">Ημ/νία: ${offerDate} • Αποθηκεύτηκε: ${savedDate}</div>
+                    <div class="text-sm font-bold text-[#181D24] truncate">${client}</div>
+                    <div class="text-xs text-gray-600 truncate mt-0.5">Έργο: ${project}</div>
+                    <div class="text-[11px] text-gray-400 mt-1">Ημ/νία: ${offerDate} • ${savedDate}</div>
                   </div>
                   <div class="text-right flex-shrink-0">
-                    <div class="text-sm font-extrabold text-[#E86A17]">${formatEuro(entry.total)}</div>
-                    <div class="text-[10px] text-gray-500">${entry.itemCount} εργασίες</div>
+                    <div class="num text-sm font-extrabold text-[#E86A17]">${formatEuro(entry.total)}</div>
+                    <div class="text-[11px] font-medium text-gray-500">${entry.itemCount} εργασίες</div>
                   </div>
                 </div>
-                <div class="grid grid-cols-2 gap-2 mt-2.5 pt-2 border-t border-gray-100">
-                  <button type="button" onclick="loadOfferFromHistory('${entry.id}')" class="bg-[#1F242B] hover:bg-black text-white text-xs font-semibold py-2 rounded-lg transition">
+                <div class="grid grid-cols-2 gap-2 mt-3 pt-2.5 border-t border-gray-100">
+                  <button type="button" onclick="loadOfferFromHistory('${entry.id}')" class="bg-[#181D24] hover:bg-black active:scale-[0.98] text-white text-xs font-bold py-2 rounded-xl transition">
                     Φόρτωση &amp; Επεξεργασία
                   </button>
-                  <button type="button" onclick="deleteOfferFromHistory('${entry.id}')" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-semibold py-2 rounded-lg transition">
+                  <button type="button" onclick="deleteOfferFromHistory('${entry.id}')" class="bg-red-50 hover:bg-red-100 active:scale-[0.98] text-red-700 border border-red-200 text-xs font-bold py-2 rounded-xl transition">
                     Διαγραφή
                   </button>
                 </div>
@@ -906,14 +1754,17 @@
       if (!entry) return;
 
       selectedItems = JSON.parse(JSON.stringify(entry.selectedItems || {}));
+      customItems = JSON.parse(JSON.stringify(entry.customItems || []));
       meta = {
         clientName: entry.meta?.clientName || "",
         clientProject: entry.meta?.clientProject || "",
         offerDate: entry.meta?.offerDate || new Date().toISOString().split("T")[0],
-        discount: Number(entry.meta?.discount) || 0
+        discount: Number(entry.meta?.discount) || 0,
+        surcharge: Number(entry.meta?.surcharge) || 0
       };
 
       saveItems();
+      saveCustomItems();
       try {
         localStorage.setItem(STORAGE_KEY_META, JSON.stringify(meta));
       } catch (e) {}
@@ -922,6 +1773,8 @@
       document.getElementById("client-project").value = meta.clientProject;
       document.getElementById("offer-date").value = meta.offerDate;
       document.getElementById("discount-input").value = meta.discount;
+      const surchargeInp = document.getElementById("surcharge-input");
+      if (surchargeInp) surchargeInp.value = meta.surcharge;
 
       closeHistoryModal();
       renderJobList();
@@ -948,6 +1801,7 @@
       meta.clientProject = (document.getElementById("client-project")?.value || "").trim();
       meta.offerDate = document.getElementById("offer-date")?.value || new Date().toISOString().split("T")[0];
       meta.discount = parseFloat(document.getElementById("discount-input")?.value) || 0;
+      meta.surcharge = Math.max(0, parseFloat(document.getElementById("surcharge-input")?.value) || 0);
       try {
         localStorage.setItem(STORAGE_KEY_META, JSON.stringify(meta));
       } catch (e) {}
@@ -961,11 +1815,18 @@
       return n.toLocaleString("el-GR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
     }
 
+    function formatNumberGR(val) {
+      const n = Number(val) || 0;
+      return n.toLocaleString("el-GR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById("toast");
+      const msgEl = document.getElementById("toast-msg");
       if (!el) return;
-      el.textContent = msg;
+      if (msgEl) msgEl.textContent = msg;
+      else el.textContent = msg;
       el.classList.add("show");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
@@ -978,12 +1839,29 @@
 
       const btnSelect = document.getElementById("btn-tab-select");
       const btnOffer = document.getElementById("btn-tab-offer");
+      const headerBadge = document.getElementById("header-badge");
+
       if (btnSelect && btnOffer) {
-        btnSelect.className = `py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition flex items-center justify-center gap-1.5 ${
-          !isOffer ? "border-[#E86A17] text-white" : "border-transparent text-gray-400 hover:text-white"
+        btnSelect.className = `py-1.5 px-2.5 rounded-md text-xs transition flex items-center justify-center gap-1.5 ${
+          !isOffer
+            ? "font-bold bg-[#E86A17] text-white shadow-sm"
+            : "font-semibold text-gray-300 hover:text-white"
         }`;
-        btnOffer.className = `py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition flex items-center justify-center gap-1.5 ${
-          isOffer ? "border-[#E86A17] text-white" : "border-transparent text-gray-400 hover:text-white"
+        btnOffer.className = `py-1.5 px-2.5 rounded-md text-xs transition flex items-center justify-center gap-1.5 ${
+          isOffer
+            ? "font-bold bg-[#E86A17] text-white shadow-sm"
+            : "font-semibold text-gray-300 hover:text-white"
+        }`;
+      }
+
+      if (headerBadge) {
+        const count = Object.values(selectedItems).filter((x) => x.qty > 0).length;
+        headerBadge.className = `num px-1.5 py-0.5 rounded-full text-[10px] font-bold leading-none min-w-[18px] text-center ${
+          isOffer
+            ? "bg-white text-[#181D24]"
+            : count > 0
+              ? "bg-[#E86A17] text-white"
+              : "bg-white/15 text-white"
         }`;
       }
 
@@ -993,46 +1871,103 @@
     }
 
     // =========================================================================
-    // 4. CATEGORY DROPDOWN / POPUP
+    // 4. CATEGORY CHIPS & BOTTOM-SHEET MODAL
     // =========================================================================
     function populateCategoryDropdown() {
       const sel = document.getElementById("category-select");
       if (!sel) return;
-      sel.innerHTML = `<option value="all">Όλες οι κατηγορίες (91 εργασίες)</option>`;
+      sel.innerHTML = `<option value="all">Όλες οι κατηγορίες (${TOTAL_JOBS_COUNT} εργασίες)</option>`;
       PRICELIST.forEach((cat, idx) => {
         const opt = document.createElement("option");
         opt.value = String(idx);
         opt.textContent = `${cat.name} (${cat.items.length})`;
         sel.appendChild(opt);
       });
-      updateCategoryPickerLabel();
+      updateCategoryUI();
     }
 
-    function updateCategoryPickerLabel() {
+    function renderCategoryChips() {
+      const wrap = document.getElementById("category-chips");
+      if (!wrap) return;
+
+      const currentVal = document.getElementById("category-select")?.value || "all";
+      const totalSelected = Object.values(selectedItems).filter((x) => x.qty > 0).length;
+
+      let html = `
+        <button type="button" data-cat="all" onclick="selectCategory('all')" class="flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 border ${
+          currentVal === "all"
+            ? "bg-[#181D24] text-white border-[#181D24] shadow-sm"
+            : "bg-[#F3F5F8] text-[#181D24] border-[#DCE2EA] hover:bg-gray-200/70"
+        }">
+          <span>Όλες</span>
+          ${
+            totalSelected > 0
+              ? `<span class="num text-[10px] px-1.5 py-0.5 rounded-full leading-none ${
+                  currentVal === "all" ? "bg-[#E86A17] text-white" : "bg-orange-100 text-[#C9560E]"
+                }">${totalSelected}</span>`
+              : ""
+          }
+        </button>
+      `;
+
+      PRICELIST.forEach((cat, idx) => {
+        const isActive = currentVal === String(idx);
+        const selCount = cat.items.filter((it) => (selectedItems[it.id]?.qty || 0) > 0).length;
+        const shortName = SHORT_CAT_NAMES[idx] || cat.name;
+        const accent = CAT_ACCENT_COLORS[idx] || "#E86A17";
+
+        html += `
+          <button type="button" data-cat="${idx}" onclick="selectCategory('${idx}')" class="flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-1.5 border ${
+            isActive
+              ? "bg-[#181D24] text-white border-[#181D24] shadow-sm font-bold"
+              : selCount > 0
+                ? "bg-[#FFF6F0] text-[#181D24] border-[#F4C3A0] hover:bg-[#FFEAD9]"
+                : "bg-[#F3F5F8] text-gray-700 border-[#DCE2EA] hover:bg-gray-200/70"
+          }">
+            <span class="w-2 h-2 rounded-full flex-shrink-0" style="background-color: ${accent};"></span>
+            <span>${idx + 1}. ${shortName}</span>
+            ${
+              selCount > 0
+                ? `<span class="num text-[10px] font-bold px-1.5 py-0.5 rounded-full leading-none bg-[#E86A17] text-white">✓${selCount}</span>`
+                : ""
+            }
+          </button>
+        `;
+      });
+
+      wrap.innerHTML = html;
+    }
+
+    function updateCategoryUI() {
       const sel = document.getElementById("category-select");
       const label = document.getElementById("category-picker-label");
       const badge = document.getElementById("category-picker-badge");
-      if (!sel || !label || !badge) return;
+      if (!sel) return;
 
       const val = sel.value;
       let count = 0;
       if (val === "all") {
-        label.textContent = "Όλες οι κατηγορίες (91 εργασίες)";
+        if (label) label.textContent = "Όλες";
         count = Object.values(selectedItems).filter((x) => x.qty > 0).length;
       } else {
-        const cat = PRICELIST[Number(val)];
-        label.textContent = cat ? cat.name : "Όλες οι κατηγορίες";
+        const idx = Number(val);
+        const cat = PRICELIST[idx];
+        if (label) label.textContent = SHORT_CAT_NAMES[idx] || (cat ? cat.name : "Όλες");
         if (cat) {
           count = cat.items.filter((it) => (selectedItems[it.id]?.qty || 0) > 0).length;
         }
       }
 
-      if (count > 0) {
-        badge.textContent = `✓ ${count}`;
-        badge.classList.remove("hidden");
-      } else {
-        badge.classList.add("hidden");
+      if (badge) {
+        if (count > 0) {
+          badge.textContent = `${count}`;
+          badge.classList.remove("hidden");
+        } else {
+          badge.classList.add("hidden");
+        }
       }
+
+      renderCategoryChips();
     }
 
     function openCategoryModal() {
@@ -1040,7 +1975,7 @@
       if (!modal) {
         modal = document.createElement("div");
         modal.id = "category-modal";
-        modal.className = "no-print fixed inset-0 z-50 bg-black/60 flex items-end sm:items-center justify-center p-0 sm:p-4";
+        modal.className = "no-print fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4";
         modal.onclick = (e) => {
           if (e.target === modal) closeCategoryModal();
         };
@@ -1051,13 +1986,13 @@
       const totalSelected = Object.values(selectedItems).filter((x) => x.qty > 0).length;
 
       let rowsHtml = `
-        <button type="button" onclick="selectCategory('all')" class="w-full text-left px-4 py-3 flex items-center justify-between gap-2 border-b border-gray-100 ${
-          currentVal === "all" ? "bg-[#FFF9F5] font-bold text-[#E86A17]" : "hover:bg-gray-50 text-[#1F242B]"
+        <button type="button" onclick="selectCategory('all')" class="w-full text-left px-4 py-3.5 flex items-center justify-between gap-2 border-b border-gray-100 transition ${
+          currentVal === "all" ? "bg-[#FFF6F0] font-bold text-[#E86A17]" : "hover:bg-gray-50 text-[#181D24]"
         }">
-          <span class="text-sm truncate">Όλες οι κατηγορίες (91 εργασίες)</span>
+          <span class="text-sm truncate">Όλες οι κατηγορίες (${TOTAL_JOBS_COUNT} εργασίες)</span>
           ${
             totalSelected > 0
-              ? `<span class="inline-flex items-center gap-1 bg-green-100 text-green-800 text-xs font-bold px-2 py-0.5 rounded-full">✓ ${totalSelected}</span>`
+              ? `<span class="num inline-flex items-center gap-1 bg-green-100 text-green-800 text-xs font-bold px-2 py-0.5 rounded-full">✓ ${totalSelected}</span>`
               : ""
           }
         </button>
@@ -1066,16 +2001,21 @@
       PRICELIST.forEach((cat, idx) => {
         const selCount = cat.items.filter((it) => (selectedItems[it.id]?.qty || 0) > 0).length;
         const isActive = currentVal === String(idx);
+        const accent = CAT_ACCENT_COLORS[idx] || "#E86A17";
+        const cleanTitle = cat.name.replace(/^\d+\.\s*/, "");
         rowsHtml += `
-          <button type="button" onclick="selectCategory('${idx}')" class="w-full text-left px-4 py-3 flex items-center justify-between gap-2 border-b border-gray-100 ${
-            isActive ? "bg-[#FFF9F5] font-bold text-[#E86A17]" : "hover:bg-gray-50 text-[#1F242B]"
+          <button type="button" onclick="selectCategory('${idx}')" class="w-full text-left px-4 py-3.5 flex items-center justify-between gap-2.5 border-b border-gray-100 transition ${
+            isActive ? "bg-[#FFF6F0] font-bold text-[#E86A17]" : "hover:bg-gray-50 text-[#181D24]"
           }">
-            <span class="text-sm truncate">${cat.name}</span>
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="num w-6 h-6 rounded-md text-white text-[11px] font-extrabold flex items-center justify-center flex-shrink-0" style="background-color:${accent}">${idx + 1}</span>
+              <span class="text-sm truncate">${cleanTitle}</span>
+            </span>
             <span class="flex items-center gap-1.5 flex-shrink-0">
               ${
                 selCount > 0
-                  ? `<span class="inline-flex items-center gap-1 bg-green-100 text-green-800 text-xs font-bold px-2 py-0.5 rounded-full">✓ ${selCount}</span>`
-                  : `<span class="text-[11px] text-gray-400">${cat.items.length}</span>`
+                  ? `<span class="num inline-flex items-center gap-1 bg-green-100 text-green-800 text-xs font-bold px-2 py-0.5 rounded-full">✓ ${selCount}</span>`
+                  : `<span class="num text-xs text-gray-400 font-medium">${cat.items.length}</span>`
               }
             </span>
           </button>
@@ -1083,10 +2023,13 @@
       });
 
       modal.innerHTML = `
-        <div class="bg-white w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[82vh] flex flex-col">
-          <div class="px-4 py-3 bg-[#1F242B] text-white flex items-center justify-between">
+        <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[82vh] flex flex-col modal-sheet">
+          <div class="sm:hidden pt-2.5 pb-1 bg-[#181D24] flex justify-center">
+            <div class="w-10 h-1 rounded-full bg-white/25"></div>
+          </div>
+          <div class="px-4 py-3 bg-[#181D24] text-white flex items-center justify-between border-b-2 border-[#E86A17]">
             <span class="font-bold text-sm">Επιλογή Κατηγορίας</span>
-            <button type="button" onclick="closeCategoryModal()" class="text-gray-300 hover:text-white text-lg leading-none px-1">✕</button>
+            <button type="button" onclick="closeCategoryModal()" aria-label="Κλείσιμο" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-gray-200 hover:text-white flex items-center justify-center text-sm transition">✕</button>
           </div>
           <div class="overflow-y-auto">${rowsHtml}</div>
         </div>
@@ -1102,19 +2045,70 @@
       const sel = document.getElementById("category-select");
       if (sel) sel.value = String(val);
       closeCategoryModal();
-      updateCategoryPickerLabel();
+      updateCategoryUI();
       renderJobList();
+
+      const activeChip = document.querySelector(`#category-chips button[data-cat="${val}"]`);
+      if (activeChip && activeChip.scrollIntoView) {
+        activeChip.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
     }
 
     function clearSearch() {
       const inp = document.getElementById("search-input");
+      if (inp) {
+        inp.value = "";
+        inp.focus();
+      }
+      renderJobList();
+    }
+
+    function resetFilters() {
+      const sel = document.getElementById("category-select");
+      const inp = document.getElementById("search-input");
+      const toggle = document.getElementById("only-selected-toggle");
+      if (sel) sel.value = "all";
       if (inp) inp.value = "";
+      if (toggle) toggle.checked = false;
+      updateCategoryUI();
       renderJobList();
     }
 
     // =========================================================================
     // 5. JOB SELECTION & LIST RENDERING
     // =========================================================================
+    function refreshCardLineSubtotal(jobId) {
+      const job = ALL_JOBS_MAP[jobId];
+      if (!job) return;
+      const entry = selectedItems[jobId];
+      const qty = entry?.qty || 0;
+      const unitPrice = job.price !== null ? job.price : Number(entry?.customPrice || 0);
+      const rawTotal = qty * unitPrice;
+      const minApplied = !!(job.minTotal && qty > 0 && rawTotal < job.minTotal);
+      const lineTotal = minApplied ? job.minTotal : rawTotal;
+
+      const footer = document.getElementById(`card-subtotal-${jobId}`);
+      if (!footer) return;
+
+      if (qty > 0) {
+        footer.classList.remove("hidden");
+        const detail = footer.querySelector(".card-sub-detail");
+        const amount = footer.querySelector(".card-sub-amount");
+        if (detail) {
+          if (minApplied) {
+            detail.textContent = `${qty} ${job.unit} • Ελάχιστη χρέωση ${formatEuro(job.minTotal)}`;
+          } else if (job.price === null && !(entry?.customPrice > 0)) {
+            detail.textContent = `${qty} ${job.unit} • Συμπληρώστε τιμή €`;
+          } else {
+            detail.textContent = `${qty} ${job.unit} × ${formatEuro(unitPrice)}`;
+          }
+        }
+        if (amount) amount.textContent = formatEuro(lineTotal);
+      } else {
+        footer.classList.add("hidden");
+      }
+    }
+
     function updateJobQty(jobId, rawQty) {
       const qty = Math.max(0, parseFloat(rawQty) || 0);
       if (qty > 0) {
@@ -1124,24 +2118,48 @@
         delete selectedItems[jobId];
       }
       saveItems();
-      updateCategoryPickerLabel();
+      updateCategoryUI();
       updateSummaryBadges();
 
       const card = document.getElementById(`job-card-${jobId}`);
       if (card) card.classList.toggle("selected", qty > 0);
       const qtyInput = document.getElementById(`qty-input-${jobId}`);
       if (qtyInput && Number(qtyInput.value) !== qty) qtyInput.value = qty > 0 ? qty : "";
+
+      refreshCardLineSubtotal(jobId);
+
+      // Update live selected count badge on this item's category header
+      const jobInfo = ALL_JOBS_MAP[jobId];
+      if (jobInfo !== undefined) {
+        const catIdx = jobInfo.catIndex;
+        const cat = PRICELIST[catIdx];
+        const headerSel = document.getElementById(`cat-header-sel-${catIdx}`);
+        if (cat && headerSel) {
+          const count = cat.items.filter((it) => (selectedItems[it.id]?.qty || 0) > 0).length;
+          if (count > 0) {
+            headerSel.textContent = `✓ ${count}`;
+            headerSel.classList.remove("hidden");
+          } else {
+            headerSel.classList.add("hidden");
+          }
+        }
+      }
     }
 
     function stepJobQty(jobId, delta) {
       const cur = selectedItems[jobId]?.qty || 0;
-      updateJobQty(jobId, Math.max(0, cur + delta));
+      const next = Math.max(0, Math.round((cur + delta) * 100) / 100);
+      updateJobQty(jobId, next);
     }
 
-    function updateJobCustomPrice(jobId, rawPrice) {
+    function updateJobCustomPrice(jobId, rawPrice, fromOfferTab = false) {
       const val = parseFloat(rawPrice);
       if (!selectedItems[jobId]) {
         selectedItems[jobId] = { qty: 1 };
+        const qtyInput = document.getElementById(`qty-input-${jobId}`);
+        if (qtyInput) qtyInput.value = 1;
+        const card = document.getElementById(`job-card-${jobId}`);
+        if (card) card.classList.add("selected");
       }
       if (!isNaN(val) && val >= 0) {
         selectedItems[jobId].customPrice = val;
@@ -1149,7 +2167,23 @@
         delete selectedItems[jobId].customPrice;
       }
       saveItems();
+      updateCategoryUI();
       updateSummaryBadges();
+      refreshCardLineSubtotal(jobId);
+
+      if (fromOfferTab) {
+        const { lines } = getOfferTotals();
+        const found = lines.find((l) => !l.isCustomRow && l.job.id === jobId);
+        const lineEl = document.getElementById(`offer-line-total-${jobId}`);
+        const printPriceEl = document.getElementById(`offer-print-price-${jobId}`);
+        const effHintEl = document.getElementById(`offer-eff-hint-${jobId}`);
+        if (found) {
+          if (lineEl) lineEl.textContent = formatNumberGR(found.lineTotal);
+          if (printPriceEl) printPriceEl.textContent = formatNumberGR(found.price);
+          if (effHintEl) effHintEl.textContent = `→ ${formatNumberGR(found.price)}`;
+        }
+        updateOfferTotalsDisplay();
+      }
     }
 
     function renderJobList() {
@@ -1157,33 +2191,70 @@
       if (!container) return;
 
       const catVal = document.getElementById("category-select")?.value || "all";
-      const searchVal = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
+      const rawSearch = (document.getElementById("search-input")?.value || "").trim();
+      const searchNorm = normalizeGreek(rawSearch);
       const onlySelected = !!document.getElementById("only-selected-toggle")?.checked;
 
-      document.getElementById("clear-search-btn")?.classList.toggle("hidden", !searchVal);
+      document.getElementById("clear-search-btn")?.classList.toggle("hidden", !rawSearch);
 
-      const groups = catVal === "all" ? PRICELIST : [PRICELIST[Number(catVal)]].filter(Boolean);
+      // Update Only-Selected pill style
+      const pill = document.getElementById("only-selected-pill");
+      const dot = document.getElementById("only-selected-dot");
+      const selCountEl = document.getElementById("only-selected-count");
+      const totalSelectedCount = Object.values(selectedItems).filter((x) => x.qty > 0).length;
+      if (selCountEl) selCountEl.textContent = `(${totalSelectedCount})`;
+      if (pill && dot) {
+        if (onlySelected) {
+          pill.className = "inline-flex items-center gap-1.5 cursor-pointer select-none px-2.5 py-1 rounded-full border border-[#E86A17] bg-[#E86A17] text-white font-bold transition flex-shrink-0 shadow-sm";
+          dot.className = "w-2 h-2 rounded-full bg-white transition";
+          if (selCountEl) selCountEl.className = "num text-[11px] font-bold text-white/90";
+        } else {
+          pill.className = "inline-flex items-center gap-1.5 cursor-pointer select-none px-2.5 py-1 rounded-full border border-[#DCE2EA] bg-[#F3F5F8] hover:bg-gray-200/70 text-[#181D24] font-semibold transition flex-shrink-0";
+          dot.className = `w-2 h-2 rounded-full transition ${totalSelectedCount > 0 ? "bg-[#E86A17]" : "bg-gray-400"}`;
+          if (selCountEl) selCountEl.className = "num text-[11px] font-bold text-gray-500";
+        }
+      }
+
+      const hasActiveFilter = catVal !== "all" || !!rawSearch || onlySelected;
+      document.getElementById("clear-filters-btn")?.classList.toggle("hidden", !hasActiveFilter);
+
+      const groups =
+        catVal === "all"
+          ? PRICELIST.map((cat, idx) => ({ cat, idx }))
+          : PRICELIST[Number(catVal)]
+            ? [{ cat: PRICELIST[Number(catVal)], idx: Number(catVal) }]
+            : [];
       let shownCount = 0;
       let html = "";
 
-      groups.forEach((cat) => {
+      groups.forEach(({ cat, idx }) => {
         const filtered = cat.items.filter((item) => {
           const isSel = (selectedItems[item.id]?.qty || 0) > 0;
           if (onlySelected && !isSel) return false;
-          if (!searchVal) return true;
+          if (!searchNorm) return true;
           return (
-            item.desc.toLowerCase().includes(searchVal) ||
-            String(item.id).includes(searchVal) ||
-            cat.name.toLowerCase().includes(searchVal)
+            normalizeGreek(item.desc).includes(searchNorm) ||
+            String(item.id).includes(searchNorm) ||
+            normalizeGreek(cat.name).includes(searchNorm)
           );
         });
 
         if (filtered.length === 0) return;
         shownCount += filtered.length;
+        const catSelCount = filtered.filter((it) => (selectedItems[it.id]?.qty || 0) > 0).length;
+        const accent = CAT_ACCENT_COLORS[idx] || "#E86A17";
+        const cleanTitle = cat.name.replace(/^\d+\.\s*/, "");
 
         html += `
-          <div class="text-xs font-extrabold uppercase tracking-wide text-[#1F242B] bg-gray-200/80 border-l-4 border-[#E86A17] px-3 py-1.5 rounded-lg mt-3 mb-1.5">
-            ${cat.name}
+          <div class="flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-[#181D24] to-[#262F3B] border border-[#2E3846] shadow-md mt-6 mb-2.5 first:mt-1" style="border-left: 5px solid ${accent};">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="num w-7 h-7 rounded-lg text-white text-xs font-extrabold flex items-center justify-center flex-shrink-0 shadow-sm" style="background-color: ${accent};">${idx + 1}</span>
+              <span class="text-[13px] sm:text-sm font-extrabold tracking-wide text-white leading-snug">${cleanTitle}</span>
+            </div>
+            <span class="flex items-center gap-1.5 flex-shrink-0">
+              <span id="cat-header-sel-${idx}" class="${catSelCount > 0 ? "" : "hidden"} num bg-[#E86A17] text-white text-[11px] font-bold px-2 py-0.5 rounded-full shadow-sm">✓ ${catSelCount}</span>
+              <span class="num bg-white/10 text-gray-200 border border-white/15 text-[11px] font-bold px-2 py-0.5 rounded-full">${filtered.length}</span>
+            </span>
           </div>
         `;
 
@@ -1192,36 +2263,70 @@
           const qty = state?.qty || 0;
           const isSel = qty > 0;
           const isCustom = item.price === null;
+          const isMeter = item.unit === "μέτρο";
+          const unitPrice = isCustom ? Number(state?.customPrice || 0) : item.price;
+          const rawLineTotal = qty * unitPrice;
+          const minApplied = !!(item.minTotal && qty > 0 && rawLineTotal < item.minTotal);
+          const lineTotal = minApplied ? item.minTotal : rawLineTotal;
           const displayPrice = isCustom
             ? (state?.customPrice !== undefined ? state.customPrice : "")
             : item.price;
 
           html += `
-            <div id="job-card-${item.id}" class="job-card ${isSel ? "selected" : ""} bg-white rounded-xl border border-gray-200 p-3 transition">
-              <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0 flex-1">
-                  <div class="text-xs sm:text-sm font-semibold text-[#1F242B] leading-snug">
-                    <span class="inline-block text-[11px] font-bold text-[#E86A17] mr-1">#${item.id}</span>${item.desc}
-                  </div>
-                  <div class="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-gray-500">
-                    <span class="bg-[#F2F4F7] px-2 py-0.5 rounded font-medium">${item.unit}</span>
-                    ${
-                      isCustom
-                        ? `<label class="inline-flex items-center gap-1 text-[#E86A17] font-semibold">
-                             <span>Τιμή €:</span>
-                             <input type="number" step="0.5" min="0" value="${displayPrice}" placeholder="0" onchange="updateJobCustomPrice(${item.id}, this.value)" class="w-16 bg-white border border-orange-300 rounded px-1.5 py-0.5 text-xs text-[#1F242B] font-bold" />
-                           </label>`
-                        : `<span class="font-bold text-[#1F242B]">${formatEuro(item.price)}</span>`
-                    }
-                  </div>
+            <div id="job-card-${item.id}" class="job-card ${isSel ? "selected" : ""} bg-white rounded-2xl border border-[#E2E7EE] p-3.5 shadow-sm">
+              <div class="flex items-start gap-2 mb-2.5">
+                <span class="num inline-flex items-center justify-center text-[11px] font-bold text-[#E86A17] bg-[#FFF6F0] border border-[#F6D5BD] px-1.5 py-0.5 rounded-md flex-shrink-0 mt-0.5">#${item.id}</span>
+                <div class="text-[13px] sm:text-sm font-semibold text-[#181D24] leading-snug flex-1">${item.desc}</div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="bg-[#F3F5F8] text-gray-600 border border-[#E2E7EE] px-2 py-0.5 rounded-lg text-[11px] font-semibold">${item.unit}</span>
+                  ${
+                    isCustom
+                      ? `<label class="inline-flex items-center gap-1.5 bg-[#FFF6F0] border border-[#F4C3A0] rounded-lg px-2 py-1 text-xs font-bold text-[#C9560E]">
+                           <span>€${item.unit === "ώρα" ? "/ώρα" : ""}</span>
+                           <input type="number" inputmode="decimal" step="0.5" min="0" value="${displayPrice}" placeholder="${item.minTotal ? "π.χ. 40" : "Τιμή"}" oninput="updateJobCustomPrice(${item.id}, this.value)" class="num w-16 bg-white border border-[#F4C3A0] rounded-md px-1.5 py-0.5 text-xs text-[#181D24] font-bold focus:outline-none focus:ring-2 focus:ring-[#E86A17]" />
+                         </label>${
+                           item.minTotal
+                             ? `<span class="text-[11px] font-bold text-slate-600 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-lg">ελάχ. ${formatEuro(item.minTotal)}</span>`
+                             : ""
+                         }`
+                      : `<span id="price-slot-${item.id}">
+                           <button type="button" onclick="startEditCatalogPrice(${item.id})" class="num inline-flex items-center gap-1 text-sm font-extrabold text-[#181D24] hover:text-[#E86A17] hover:bg-[#FFF6F0] px-1.5 py-0.5 rounded-lg transition" title="Πάτησε για αλλαγή τιμής">
+                             <span>${formatEuro(item.price)}</span>
+                             <span class="text-[10px] text-gray-400 font-normal">✎</span>
+                           </button>
+                         </span>`
+                  }
+                  ${
+                    isMeter
+                      ? `<div class="flex items-center gap-1">
+                           <button type="button" onclick="stepJobQty(${item.id}, 5)" class="num text-[11px] font-bold px-2 py-1 rounded-lg bg-[#F3F5F8] hover:bg-orange-100 hover:text-[#C9560E] active:scale-95 text-gray-600 border border-[#DCE2EA] transition">+5μ</button>
+                           <button type="button" onclick="stepJobQty(${item.id}, 10)" class="num text-[11px] font-bold px-2 py-1 rounded-lg bg-[#F3F5F8] hover:bg-orange-100 hover:text-[#C9560E] active:scale-95 text-gray-600 border border-[#DCE2EA] transition">+10μ</button>
+                         </div>`
+                      : ""
+                  }
                 </div>
 
-                <!-- Stepper Controls -->
-                <div class="flex items-center gap-1 flex-shrink-0">
-                  <button type="button" onclick="stepJobQty(${item.id}, -1)" class="w-8 h-8 rounded-lg bg-[#F2F4F7] hover:bg-gray-200 text-[#1F242B] font-bold text-base flex items-center justify-center transition">−</button>
-                  <input id="qty-input-${item.id}" type="number" min="0" step="any" value="${qty > 0 ? qty : ""}" placeholder="0" oninput="updateJobQty(${item.id}, this.value)" class="w-12 h-8 text-center text-sm font-bold border border-gray-300 rounded-lg bg-white text-[#1F242B] focus:outline-none focus:ring-2 focus:ring-[#E86A17]" />
-                  <button type="button" onclick="stepJobQty(${item.id}, 1)" class="w-8 h-8 rounded-lg bg-[#E86A17] hover:bg-[#c9560e] text-white font-bold text-base flex items-center justify-center transition">+</button>
+                <!-- Touch-friendly Stepper Controls -->
+                <div class="flex items-center gap-1.5 flex-shrink-0 ml-auto">
+                  <button type="button" onclick="stepJobQty(${item.id}, -1)" aria-label="Μείωση ποσότητας" class="w-10 h-10 rounded-xl bg-[#F3F5F8] hover:bg-gray-200 active:scale-95 border border-[#DCE2EA] text-[#181D24] font-bold text-lg flex items-center justify-center transition">−</button>
+                  <input id="qty-input-${item.id}" type="number" inputmode="decimal" min="0" step="any" value="${qty > 0 ? qty : ""}" placeholder="0" oninput="updateJobQty(${item.id}, this.value)" class="num w-14 h-10 text-center text-sm font-extrabold border border-[#CFD7E2] rounded-xl bg-white text-[#181D24] focus:outline-none focus:ring-2 focus:ring-[#E86A17] focus:border-[#E86A17]" />
+                  <button type="button" onclick="stepJobQty(${item.id}, 1)" aria-label="Αύξηση ποσότητας" class="w-10 h-10 rounded-xl bg-[#E86A17] hover:bg-[#c9560e] active:scale-95 text-white font-bold text-lg flex items-center justify-center shadow-sm transition">+</button>
                 </div>
+              </div>
+
+              <!-- Live Line Subtotal Strip (Shown when selected) -->
+              <div id="card-subtotal-${item.id}" class="${isSel ? "" : "hidden"} mt-2.5 pt-2 border-t border-orange-200/70 flex items-center justify-between text-xs">
+                <span class="card-sub-detail text-gray-600 font-medium">${
+                  minApplied
+                    ? `${qty} ${item.unit} • Ελάχιστη χρέωση ${formatEuro(item.minTotal)}`
+                    : isCustom && !(state?.customPrice > 0)
+                      ? `${qty} ${item.unit} • Συμπληρώστε τιμή €`
+                      : `${qty} ${item.unit} × ${formatEuro(unitPrice)}`
+                }</span>
+                <span class="card-sub-amount num font-extrabold text-[#E86A17]">${formatEuro(lineTotal)}</span>
               </div>
             </div>
           `;
@@ -1230,13 +2335,81 @@
 
       container.innerHTML =
         html ||
-        `<div class="text-center py-8 bg-white rounded-xl border border-dashed border-gray-300 text-sm text-gray-500">Δεν βρέθηκαν εργασίες με αυτά τα κριτήρια.</div>`;
+        `<div class="text-center py-10 px-4 bg-white rounded-2xl border-2 border-dashed border-gray-300">
+           <div class="text-sm font-bold text-[#181D24] mb-1">Δεν βρέθηκαν εργασίες</div>
+           <div class="text-xs text-gray-500 mb-3">Δοκιμάστε διαφορετική αναζήτηση ή καθαρίστε τα φίλτρα.</div>
+           <button type="button" onclick="resetFilters()" class="bg-[#181D24] hover:bg-black text-white text-xs font-bold px-4 py-2 rounded-xl transition">Εμφάνιση όλων</button>
+         </div>`;
 
       const countEl = document.getElementById("results-count");
-      if (countEl) countEl.textContent = `Εμφανίζονται ${shownCount} εργασίες`;
+      if (countEl) {
+        countEl.textContent =
+          shownCount === TOTAL_JOBS_COUNT
+            ? `Εμφανίζονται όλες (${TOTAL_JOBS_COUNT})`
+            : `Εμφανίζονται ${shownCount} από ${TOTAL_JOBS_COUNT}`;
+      }
 
-      updateCategoryPickerLabel();
+      renderTab1BottomNav();
+      updateCategoryUI();
       updateSummaryBadges();
+    }
+
+    function goToNextCategory(nextIdx) {
+      selectCategory(nextIdx);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openCustomItemFromTab1() {
+      switchTab("offer");
+      toggleCustomItemForm(true);
+    }
+
+    function renderTab1BottomNav() {
+      const wrap = document.getElementById("tab1-bottom-nav");
+      if (!wrap) return;
+
+      const catVal = document.getElementById("category-select")?.value || "all";
+      const isSingleCat = catVal !== "all";
+      const curIdx = isSingleCat ? Number(catVal) : -1;
+      const hasNextCat = isSingleCat && curIdx >= 0 && curIdx < PRICELIST.length - 1;
+
+      if (hasNextCat) {
+        const nextIdx = curIdx + 1;
+        const nextName = SHORT_CAT_NAMES[nextIdx] || PRICELIST[nextIdx].name;
+        const nextAccent = CAT_ACCENT_COLORS[nextIdx] || "#E86A17";
+        wrap.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button type="button" onclick="goToNextCategory(${nextIdx})" class="w-full bg-[#181D24] hover:bg-black active:scale-[0.99] text-white text-xs sm:text-sm font-bold py-3 px-4 rounded-xl shadow-md flex items-center justify-between gap-2 transition" style="border-left: 5px solid ${nextAccent};">
+              <span class="flex items-center gap-2 min-w-0">
+                <span class="num w-6 h-6 rounded-md text-white text-[11px] font-extrabold flex items-center justify-center flex-shrink-0" style="background-color:${nextAccent};">${nextIdx + 1}</span>
+                <span class="truncate">Επόμενη κατηγορία: ${nextName}</span>
+              </span>
+              <span class="flex-shrink-0">→</span>
+            </button>
+            <button type="button" onclick="switchTab('offer')" class="w-full bg-[#E86A17] hover:bg-[#c9560e] active:scale-[0.99] text-white text-xs sm:text-sm font-bold py-3 px-4 rounded-xl shadow-md flex items-center justify-center gap-1.5 transition">
+              <span>Επόμενη καρτέλα (2. Προσφορά)</span>
+              <span>→</span>
+            </button>
+          </div>
+          <button type="button" onclick="openCustomItemFromTab1()" class="w-full bg-white hover:bg-[#FFF6F0] text-[#181D24] border border-dashed border-[#E86A17]/60 text-xs font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-1.5 transition">
+            <span class="text-[#E86A17] text-sm leading-none">+</span>
+            <span>Προσθήκη ελεύθερης εργασίας ή προϊόντος (εκτός καταλόγου)</span>
+          </button>
+        `;
+      } else {
+        wrap.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button type="button" onclick="openCustomItemFromTab1()" class="w-full bg-white hover:bg-[#FFF6F0] text-[#181D24] border border-dashed border-[#E86A17]/60 text-xs sm:text-sm font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-1.5 transition">
+              <span class="text-[#E86A17] text-base leading-none">+</span>
+              <span>Προσθήκη ελεύθερης εργασίας / προϊόντος</span>
+            </button>
+            <button type="button" onclick="switchTab('offer')" class="w-full bg-[#E86A17] hover:bg-[#c9560e] active:scale-[0.99] text-white text-xs sm:text-sm font-bold py-3 px-4 rounded-xl shadow-md flex items-center justify-center gap-1.5 transition">
+              <span>Επόμενη καρτέλα (2. Προσφορά)</span>
+              <span>→</span>
+            </button>
+          </div>
+        `;
+      }
     }
 
     // =========================================================================
@@ -1246,18 +2419,62 @@
       const lines = [];
       let subtotal = 0;
 
+      const surchargePct = Math.max(0, Number(meta.surcharge) || 0);
+      const mult = 1 + surchargePct / 100;
+
+      // 1) Catalog items sorted by natural pricelist order
       Object.keys(selectedItems)
         .map(Number)
-        .sort((a, b) => a - b)
+        .filter((id) => ALL_JOBS_MAP[id] && selectedItems[id]?.qty > 0)
+        .sort((a, b) => (ALL_JOBS_MAP[a].orderIndex ?? a) - (ALL_JOBS_MAP[b].orderIndex ?? b))
         .forEach((id) => {
           const job = ALL_JOBS_MAP[id];
           const entry = selectedItems[id];
-          if (!job || !entry || entry.qty <= 0) return;
-          const price = job.price !== null ? job.price : Number(entry.customPrice || 0);
-          const lineTotal = entry.qty * price;
+          const basePrice = job.price !== null ? job.price : Number(entry.customPrice || 0);
+          const effectiveUnit = Math.round(basePrice * mult * 100) / 100;
+          let lineTotal = Math.round(entry.qty * effectiveUnit * 100) / 100;
+          let displayPrice = effectiveUnit;
+          let minApplied = false;
+
+          if (job.minTotal) {
+            const effectiveMin = Math.round(job.minTotal * mult * 100) / 100;
+            if (lineTotal < effectiveMin) {
+              lineTotal = effectiveMin;
+              displayPrice = Math.round((effectiveMin / entry.qty) * 100) / 100;
+              minApplied = true;
+            }
+          }
+
           subtotal += lineTotal;
-          lines.push({ job, qty: entry.qty, price, lineTotal });
+          lines.push({
+            isCustomRow: false,
+            job,
+            qty: entry.qty,
+            basePrice,
+            price: displayPrice,
+            lineTotal,
+            minApplied
+          });
         });
+
+      // 2) Manually added custom items / products
+      customItems.forEach((item) => {
+        if (!item || !(item.qty > 0)) return;
+        const basePrice = Number(item.price || 0);
+        const effectiveUnit = Math.round(basePrice * mult * 100) / 100;
+        const lineTotal = Math.round(item.qty * effectiveUnit * 100) / 100;
+        subtotal += lineTotal;
+        lines.push({
+          isCustomRow: true,
+          customItem: item,
+          job: { id: item.id, desc: item.desc, unit: item.unit, price: null },
+          qty: item.qty,
+          basePrice,
+          price: effectiveUnit,
+          lineTotal,
+          minApplied: false
+        });
+      });
 
       const discountPct = Math.max(0, Math.min(100, Number(meta.discount) || 0));
       const discountAmount = subtotal * (discountPct / 100);
@@ -1266,22 +2483,187 @@
       const vat = roundedNet * 0.24;
       const total = Math.round(roundedNet + vat);
 
-      return { lines, subtotal, discountPct, discountAmount, afterDiscount, roundedNet, vat, total };
+      return { lines, subtotal, surchargePct, discountPct, discountAmount, afterDiscount, roundedNet, vat, total };
     }
 
     function updateSummaryBadges() {
-      const { lines, subtotal } = getOfferTotals();
+      const { lines, subtotal, total } = getOfferTotals();
       const count = lines.length;
       const hBadge = document.getElementById("header-badge");
       const sCount = document.getElementById("sticky-count");
       const sTotal = document.getElementById("sticky-total");
-      if (hBadge) hBadge.textContent = count;
+      const sTotalVat = document.getElementById("sticky-total-vat");
+      const selCountEl = document.getElementById("only-selected-count");
+      const catalogSelectedCount = Object.values(selectedItems).filter((x) => x.qty > 0).length;
+
+      if (hBadge) {
+        hBadge.textContent = count;
+        const isOfferActive = document.getElementById("tab-offer")?.classList.contains("active");
+        if (!isOfferActive) {
+          hBadge.className = `num px-1.5 py-0.5 rounded-full text-[10px] font-bold leading-none min-w-[18px] text-center ${
+            count > 0 ? "bg-[#E86A17] text-white" : "bg-white/15 text-white"
+          }`;
+        }
+      }
       if (sCount) sCount.textContent = count;
       if (sTotal) sTotal.textContent = formatEuro(subtotal);
+      if (sTotalVat) sTotalVat.textContent = formatEuro(total);
+      if (selCountEl) selCountEl.textContent = `(${catalogSelectedCount})`;
+
+      const onlySelected = !!document.getElementById("only-selected-toggle")?.checked;
+      const dot = document.getElementById("only-selected-dot");
+      if (dot && !onlySelected) {
+        dot.className = `w-2 h-2 rounded-full transition ${catalogSelectedCount > 0 ? "bg-[#E86A17]" : "bg-gray-400"}`;
+      }
+    }
+
+    function updateOfferTotalsDisplay() {
+      const { subtotal, surchargePct, discountPct, discountAmount, afterDiscount, roundedNet, vat, total } = getOfferTotals();
+      document.getElementById("sum-subtotal").textContent = formatEuro(subtotal);
+      document.getElementById("sum-discount").textContent = `-${formatEuro(discountAmount)}`;
+      document.getElementById("sum-after-discount").textContent = formatEuro(afterDiscount);
+      document.getElementById("sum-rounded-net").textContent = formatEuro(roundedNet);
+      document.getElementById("sum-vat").textContent = formatEuro(vat);
+      document.getElementById("sum-total").textContent = formatEuro(total);
+
+      document.querySelectorAll(".discount-preset").forEach((btn) => {
+        const val = Number(btn.getAttribute("data-val"));
+        const active = Math.abs(val - discountPct) < 0.001;
+        btn.className = active
+          ? "discount-preset text-[11px] font-bold px-2 py-0.5 rounded-md border border-[#E86A17] bg-[#E86A17] text-white transition"
+          : "discount-preset text-[11px] font-bold px-2 py-0.5 rounded-md border border-gray-200 bg-white hover:border-[#E86A17] hover:text-[#E86A17] text-gray-600 transition";
+      });
+
+      document.querySelectorAll(".surcharge-preset").forEach((btn) => {
+        const val = Number(btn.getAttribute("data-val"));
+        const active = Math.abs(val - surchargePct) < 0.001;
+        btn.className = active
+          ? "surcharge-preset text-[11px] font-bold px-2 py-0.5 rounded-md border border-[#181D24] bg-[#181D24] text-white transition"
+          : "surcharge-preset text-[11px] font-bold px-2 py-0.5 rounded-md border border-gray-200 bg-white hover:border-[#181D24] hover:text-[#181D24] text-gray-600 transition";
+      });
+
+      updateSummaryBadges();
+    }
+
+    function setQuickDiscount(pct) {
+      const inp = document.getElementById("discount-input");
+      if (inp) inp.value = pct;
+      saveMeta();
+      updateOfferTotalsDisplay();
+    }
+
+    function setQuickSurcharge(pct) {
+      const inp = document.getElementById("surcharge-input");
+      if (inp) inp.value = pct;
+      saveMeta();
+      renderOffer();
+    }
+
+    function toggleCustomItemForm(forceOpen) {
+      const form = document.getElementById("custom-item-form");
+      if (!form) return;
+      const shouldShow = typeof forceOpen === "boolean" ? forceOpen : form.classList.contains("hidden");
+      form.classList.toggle("hidden", !shouldShow);
+      if (shouldShow) {
+        setTimeout(() => document.getElementById("custom-desc")?.focus(), 60);
+      }
+    }
+
+    function addCustomItem() {
+      const descEl = document.getElementById("custom-desc");
+      const unitEl = document.getElementById("custom-unit");
+      const qtyEl = document.getElementById("custom-qty");
+      const priceEl = document.getElementById("custom-price");
+
+      const desc = (descEl?.value || "").trim();
+      const unit = unitEl?.value || "τεμάχιο";
+      const qty = Math.max(0, parseFloat(qtyEl?.value) || 0);
+      const price = Math.max(0, parseFloat(priceEl?.value) || 0);
+
+      if (!desc) {
+        showToast("Συμπληρώστε περιγραφή εργασίας ή προϊόντος.");
+        descEl?.focus();
+        return;
+      }
+      if (!(qty > 0)) {
+        showToast("Η ποσότητα πρέπει να είναι μεγαλύτερη από 0.");
+        qtyEl?.focus();
+        return;
+      }
+
+      customItems.push({
+        id: "c_" + Date.now(),
+        desc,
+        unit,
+        qty,
+        price
+      });
+      saveCustomItems();
+
+      if (descEl) descEl.value = "";
+      if (qtyEl) qtyEl.value = "1";
+      if (priceEl) priceEl.value = "";
+      toggleCustomItemForm(false);
+
+      renderOffer();
+      showToast("Το ελεύθερο είδος προστέθηκε στον προϋπολογισμό!");
+    }
+
+    function stepCustomItemQty(customId, delta) {
+      const item = customItems.find((c) => c.id === customId);
+      if (!item) return;
+      const next = Math.max(0, Math.round((item.qty + delta) * 100) / 100);
+      if (next > 0) {
+        item.qty = next;
+      } else {
+        customItems = customItems.filter((c) => c.id !== customId);
+      }
+      saveCustomItems();
+      renderOffer();
+    }
+
+    function updateCustomItemPrice(customId, rawPrice) {
+      const item = customItems.find((c) => c.id === customId);
+      if (!item) return;
+      const val = parseFloat(rawPrice);
+      item.price = !isNaN(val) && val >= 0 ? val : 0;
+      saveCustomItems();
+
+      const surchargePct = Math.max(0, Number(meta.surcharge) || 0);
+      const mult = 1 + surchargePct / 100;
+      const effectiveUnit = Math.round(item.price * mult * 100) / 100;
+      const lineTotal = Math.round(item.qty * effectiveUnit * 100) / 100;
+
+      const lineEl = document.getElementById(`offer-line-total-${customId}`);
+      const printPriceEl = document.getElementById(`offer-print-price-${customId}`);
+      const effHintEl = document.getElementById(`offer-eff-hint-${customId}`);
+      if (lineEl) lineEl.textContent = formatNumberGR(lineTotal);
+      if (printPriceEl) printPriceEl.textContent = formatNumberGR(effectiveUnit);
+      if (effHintEl) effHintEl.textContent = `→ ${formatNumberGR(effectiveUnit)}`;
+      updateOfferTotalsDisplay();
+    }
+
+    function removeCustomItem(customId) {
+      customItems = customItems.filter((c) => c.id !== customId);
+      saveCustomItems();
+      renderOffer();
+    }
+
+    function stepOfferQty(jobId, delta) {
+      const cur = selectedItems[jobId]?.qty || 0;
+      const next = Math.max(0, Math.round((cur + delta) * 100) / 100);
+      if (next > 0) {
+        selectedItems[jobId] = { ...(selectedItems[jobId] || {}), qty: next };
+      } else {
+        delete selectedItems[jobId];
+      }
+      saveItems();
+      renderJobList();
+      renderOffer();
     }
 
     function renderOffer() {
-      const { lines, subtotal, discountAmount, afterDiscount, roundedNet, vat, total } = getOfferTotals();
+      const { lines, surchargePct } = getOfferTotals();
       const tbody = document.getElementById("offer-table-body");
       const empty = document.getElementById("offer-empty");
       if (!tbody) return;
@@ -1292,32 +2674,68 @@
       } else {
         empty?.classList.add("hidden");
         tbody.innerHTML = lines
-          .map(
-            ({ job, qty, price, lineTotal }, idx) => `
-            <tr class="${idx % 2 === 1 ? "bg-gray-50" : "bg-white"}">
-              <td class="py-2 px-2 text-center border border-gray-300 font-semibold">${idx + 1}</td>
-              <td class="py-2 px-2 text-left border border-gray-300">${job.desc}</td>
-              <td class="py-2 px-2 text-center border border-gray-300">${job.unit}</td>
-              <td class="py-2 px-2 text-center border border-gray-300 font-semibold">${qty}</td>
-              <td class="py-2 px-2 text-right border border-gray-300">${price.toLocaleString("el-GR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
-              <td class="py-2 px-2 text-right border border-gray-300 font-bold">${lineTotal.toLocaleString("el-GR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+          .map(({ isCustomRow, job, qty, basePrice, price, lineTotal, minApplied }, idx) => {
+            const safeDesc = isCustomRow ? escapeHtml(job.desc) : job.desc;
+            const rowKey = job.id;
+            const qtyBtns = isCustomRow
+              ? `<button type="button" onclick="stepCustomItemQty('${rowKey}', -1)" class="w-6 h-6 rounded-md bg-[#F3F5F8] hover:bg-gray-200 border border-gray-300 text-[#181D24] font-bold text-xs flex items-center justify-center">−</button>
+                 <span class="min-w-[24px] text-center font-bold">${qty}</span>
+                 <button type="button" onclick="stepCustomItemQty('${rowKey}', 1)" class="w-6 h-6 rounded-md bg-[#E86A17] hover:bg-[#c9560e] text-white font-bold text-xs flex items-center justify-center">+</button>`
+              : `<button type="button" onclick="stepOfferQty(${rowKey}, -1)" class="w-6 h-6 rounded-md bg-[#F3F5F8] hover:bg-gray-200 border border-gray-300 text-[#181D24] font-bold text-xs flex items-center justify-center">−</button>
+                 <span class="min-w-[24px] text-center font-bold">${qty}</span>
+                 <button type="button" onclick="stepOfferQty(${rowKey}, 1)" class="w-6 h-6 rounded-md bg-[#E86A17] hover:bg-[#c9560e] text-white font-bold text-xs flex items-center justify-center">+</button>`;
+
+            let priceCellHtml = "";
+            if (isCustomRow) {
+              priceCellHtml = `
+                <span id="offer-print-price-${rowKey}" class="print-only-inline">${formatNumberGR(price)}</span>
+                <div class="no-print flex flex-col items-end">
+                  <input type="number" inputmode="decimal" step="0.5" min="0" value="${basePrice > 0 ? basePrice : ""}" placeholder="0,00" oninput="updateCustomItemPrice('${rowKey}', this.value)" class="num w-16 text-right bg-[#FFF6F0] border ${
+                    basePrice > 0 ? "border-[#F4C3A0]" : "border-amber-500 ring-1 ring-amber-400"
+                  } rounded-md px-1.5 py-0.5 text-xs font-bold text-[#181D24] focus:outline-none focus:ring-2 focus:ring-[#E86A17]" />
+                  ${surchargePct > 0 ? `<span id="offer-eff-hint-${rowKey}" class="text-[10px] text-slate-500 mt-0.5">→ ${formatNumberGR(price)}</span>` : ""}
+                </div>
+              `;
+            } else if (job.price === null) {
+              priceCellHtml = `
+                <span id="offer-print-price-${rowKey}" class="print-only-inline">${formatNumberGR(price)}</span>
+                <div class="no-print flex flex-col items-end">
+                  <input type="number" inputmode="decimal" step="0.5" min="0" value="${basePrice > 0 ? basePrice : ""}" placeholder="${job.minTotal ? "€/ώρα" : "0,00"}" oninput="updateJobCustomPrice(${rowKey}, this.value, true)" class="num w-16 text-right bg-[#FFF6F0] border ${
+                    basePrice > 0 || minApplied ? "border-[#F4C3A0]" : "border-amber-500 ring-1 ring-amber-400"
+                  } rounded-md px-1.5 py-0.5 text-xs font-bold text-[#181D24] focus:outline-none focus:ring-2 focus:ring-[#E86A17]" />
+                  ${minApplied ? `<span class="text-[10px] text-slate-500 mt-0.5">ελάχ. ${formatNumberGR(lineTotal)}</span>` : surchargePct > 0 ? `<span id="offer-eff-hint-${rowKey}" class="text-[10px] text-slate-500 mt-0.5">→ ${formatNumberGR(price)}</span>` : ""}
+                </div>
+              `;
+            } else {
+              priceCellHtml = formatNumberGR(price);
+            }
+
+            const removeAction = isCustomRow ? `removeCustomItem('${rowKey}')` : `removeOfferItem(${rowKey})`;
+
+            return `
+            <tr class="${idx % 2 === 1 ? "bg-gray-50/80" : "bg-white"}">
+              <td class="col-aa num py-2 px-1.5 text-center border border-gray-300 font-semibold">${idx + 1}</td>
+              <td class="col-desc py-2 px-2 text-left border border-gray-300 leading-snug">
+                <span>${safeDesc}</span>
+                ${isCustomRow ? `<span class="no-print ml-1.5 inline-block text-[10px] font-bold bg-orange-100 text-[#C9560E] px-1.5 py-0.5 rounded">Ελεύθερο</span>` : ""}
+              </td>
+              <td class="col-unit py-2 px-1.5 text-center border border-gray-300 text-gray-600">${escapeHtml(job.unit)}</td>
+              <td class="col-qty num py-2 px-1.5 text-center border border-gray-300 font-semibold">
+                <span class="print-only-inline">${qty}</span>
+                <div class="no-print inline-flex items-center justify-center gap-1">${qtyBtns}</div>
+              </td>
+              <td class="col-price num py-2 px-1.5 text-right border border-gray-300">${priceCellHtml}</td>
+              <td id="offer-line-total-${rowKey}" class="col-total num py-2 px-1.5 text-right border border-gray-300 font-bold text-[#181D24]">${formatNumberGR(lineTotal)}</td>
               <td class="no-print py-2 px-1 text-center border border-gray-300">
-                <button type="button" onclick="removeOfferItem(${job.id})" class="text-red-500 hover:text-red-700 font-bold text-xs" title="Αφαίρεση">✕</button>
+                <button type="button" onclick="${removeAction}" class="w-6 h-6 rounded-md hover:bg-red-50 text-red-500 hover:text-red-700 font-bold text-xs inline-flex items-center justify-center transition" title="Αφαίρεση">✕</button>
               </td>
             </tr>
-          `
-          )
+          `;
+          })
           .join("");
       }
 
-      document.getElementById("sum-subtotal").textContent = formatEuro(subtotal);
-      document.getElementById("sum-discount").textContent = `-${formatEuro(discountAmount)}`;
-      document.getElementById("sum-after-discount").textContent = formatEuro(afterDiscount);
-      document.getElementById("sum-rounded-net").textContent = formatEuro(roundedNet);
-      document.getElementById("sum-vat").textContent = formatEuro(vat);
-      document.getElementById("sum-total").textContent = formatEuro(total);
-
-      updateSummaryBadges();
+      updateOfferTotalsDisplay();
     }
 
     function removeOfferItem(jobId) {
@@ -1337,13 +2755,58 @@
       if (loader) loader.classList.toggle("hidden", !visible);
     }
 
+    function formatDateGR(isoDate) {
+      if (!isoDate) return "—";
+      const parts = String(isoDate).split("-");
+      if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
+      return isoDate;
+    }
+
+    function buildCleanPdfClone(sourceEl) {
+      saveMeta();
+      const clone = sourceEl.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.classList.add("pdf-export-mode");
+
+      // Remove screen-only controls and empty placeholder (if hidden) so they never affect pagination
+      clone.querySelectorAll(".no-print, #offer-empty.hidden").forEach((el) => el.remove());
+
+      // Replace <input> fields with crisp static text nodes (html2canvas reliably renders text, not inputs)
+      const replaceInputWithText = (selector, text, asSpan = false) => {
+        const inp = clone.querySelector(selector);
+        if (!inp) return;
+        const node = document.createElement(asSpan ? "span" : "div");
+        node.className = asSpan ? "num font-bold text-[#1F242B]" : "pdf-field-val";
+        node.textContent = text;
+        inp.replaceWith(node);
+      };
+
+      replaceInputWithText("#client-name", meta.clientName || "—");
+      replaceInputWithText("#client-project", meta.clientProject || "—");
+      replaceInputWithText("#offer-date", formatDateGR(meta.offerDate));
+      replaceInputWithText("#discount-input", `${meta.discount || 0}%`, true);
+
+      // Remove duplicate IDs inside clone to avoid DOM collisions
+      clone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+
+      return clone;
+    }
+
     async function generatePdfBlob() {
       const element = document.getElementById("offer-sheet");
       if (!element || typeof html2pdf === "undefined") {
         throw new Error("Η βιβλιοθήκη html2pdf.js δεν φορτώθηκε.");
       }
 
-      element.classList.add("pdf-export-mode");
+      const prevScrollX = window.scrollX || window.pageXOffset || 0;
+      const prevScrollY = window.scrollY || window.pageYOffset || 0;
+
+      // Scroll to (0, 0) before html2canvas captures, preventing top blank pages & bottom clipping
+      window.scrollTo(0, 0);
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+      const clone = buildCleanPdfClone(element);
+
       try {
         const opt = {
           margin: [8, 8, 10, 8],
@@ -1353,15 +2816,20 @@
             scale: 2,
             useCORS: true,
             logging: false,
-            backgroundColor: "#FFFFFF"
+            backgroundColor: "#FFFFFF",
+            scrollX: 0,
+            scrollY: 0
           },
           jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
-          pagebreak: { mode: ["css", "legacy"], before: ".appendix-page" }
+          pagebreak: {
+            mode: ["css"],
+            avoid: [".appendix-card", ".signatures-block", ".print-totals-wrap"]
+          }
         };
-        const blob = await html2pdf().set(opt).from(element).outputPdf("blob");
+        const blob = await html2pdf().set(opt).from(clone).outputPdf("blob");
         return blob;
       } finally {
-        element.classList.remove("pdf-export-mode");
+        window.scrollTo(prevScrollX, prevScrollY);
       }
     }
 
@@ -1432,7 +2900,7 @@
         "Ηλεκτρολόγος Μηχανικός Τ.Ε.",
         "Τηλ: 6939 403195 | email: electricalchief@gmail.com",
         "----------------------------------------",
-        "ΟΙΚΟΝΟΜΙΚΗ ΠΡΟΣΦΟΡΑ ΕΡΓΑΣΙΩΝ",
+        "ΠΡΟΫΠΟΛΟΓΙΣΜΟΣ ΕΡΓΟΥ",
         meta.clientName ? `Προς: ${meta.clientName}` : null,
         meta.clientProject ? `Έργο: ${meta.clientProject}` : null,
         meta.offerDate ? `Ημερομηνία: ${meta.offerDate}` : null,
@@ -1442,8 +2910,8 @@
       if (lines.length === 0) {
         linesTxt.push("(Δεν έχουν επιλεγεί εργασίες)");
       } else {
-        lines.forEach(({ job, qty, price, lineTotal }) => {
-          linesTxt.push(`• [${job.id}] ${job.desc}`);
+        lines.forEach(({ job, qty, price, lineTotal }, idx) => {
+          linesTxt.push(`• [${idx + 1}] ${job.desc}`);
           linesTxt.push(`   ${qty} ${job.unit} × ${formatEuro(price)} = ${formatEuro(lineTotal)}`);
         });
       }
@@ -1453,12 +2921,12 @@
       if (discountPct > 0) {
         linesTxt.push(`Έκπτωση (${discountPct}%): -${formatEuro(discountAmount)}`);
       }
-      linesTxt.push(`Στρογγυλοποίηση (άνευ ΦΠΑ): ${formatEuro(roundedNet)}`);
+      linesTxt.push(`Σύνολο (μετά από στρογγυλοποίηση): ${formatEuro(roundedNet)}`);
       linesTxt.push(`ΦΠΑ (24%): ${formatEuro(vat)}`);
-      linesTxt.push(`ΤΕΛΙΚΟ ΣΥΝΟΛΟ (με ΦΠΑ): ${formatEuro(total)}`);
+      linesTxt.push(`Σύνολο με ΦΠΑ: ${formatEuro(total)}`);
       linesTxt.push("----------------------------------------");
-      linesTxt.push("Ισχύς προσφοράς: 30 ημέρες • Τιμές άνευ ΦΠΑ");
-      linesTxt.push("Προκαταβολή: 1/3 με την έναρξη & τμηματικά ανά στάδιο.");
+      linesTxt.push("Ισχύς προσφοράς: 30 ημέρες από την ημερομηνία έκδοσης • Τιμές άνευ ΦΠΑ");
+      linesTxt.push("Προκαταβολή: Τουλάχιστον 1/3 με την έναρξη & τμηματικά ανά στάδιο (ή όπως συμφωνηθεί).");
 
       return linesTxt.join("\n");
     }
@@ -1483,7 +2951,15 @@
 
     function copyOfferText() {
       const txt = buildOfferPlainText();
-      if (copyToClipboardFallback(txt)) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(
+          () => showToast("Το κείμενο της προσφοράς αντιγράφηκε!"),
+          () => {
+            if (copyToClipboardFallback(txt)) showToast("Το κείμενο της προσφοράς αντιγράφηκε!");
+            else showToast("Δεν ήταν δυνατή η αντιγραφή.");
+          }
+        );
+      } else if (copyToClipboardFallback(txt)) {
         showToast("Το κείμενο της προσφοράς αντιγράφηκε!");
       } else {
         showToast("Δεν ήταν δυνατή η αντιγραφή.");
@@ -1491,7 +2967,7 @@
     }
 
     // =========================================================================
-    // 8. RESET MODAL
+    // 8. RESET MODAL & KEYBOARD ACCESSIBILITY
     // =========================================================================
     function confirmResetOffer() {
       document.getElementById("confirm-modal").classList.remove("hidden");
@@ -1503,13 +2979,16 @@
 
     function executeResetOffer() {
       selectedItems = {};
+      customItems = [];
       meta = {
         clientName: "",
         clientProject: "",
         offerDate: new Date().toISOString().split("T")[0],
-        discount: 0
+        discount: 0,
+        surcharge: 0
       };
       saveItems();
+      saveCustomItems();
       try {
         localStorage.removeItem(STORAGE_KEY_META);
       } catch (e) {}
@@ -1518,15 +2997,38 @@
       document.getElementById("client-project").value = "";
       document.getElementById("offer-date").value = meta.offerDate;
       document.getElementById("discount-input").value = 0;
+      const surchargeInp = document.getElementById("surcharge-input");
+      if (surchargeInp) surchargeInp.value = 0;
 
       closeConfirmModal();
       renderJobList();
       renderOffer();
-      showToast("Η προσφορά καθαρίστηκε πλήρως.");
+      showToast("Η προσφορά καθαρίστηκε πλήρως (μαζί με προσαύξηση & ελεύθερα είδη).");
     }
 
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeCategoryModal();
+        closeHistoryModal();
+        closeConfirmModal();
+        closeSyncModal();
+      }
+    });
+
+    window.addEventListener("online", () => {
+      updateSyncStatusUI();
+      if (syncCfg.url && syncCfg.pin) {
+        syncWithGoogleSheets(false);
+      }
+    });
+
+    window.addEventListener("offline", () => {
+      updateSyncStatusUI();
+      showToast("Εκτός σύνδεσης (Offline) — η εφαρμογή συνεχίζει κανονικά.");
+    });
+
     // =========================================================================
-    // 9. BOOTSTRAP
+    // 9. BOOTSTRAP & PWA SERVICE WORKER
     // =========================================================================
     window.addEventListener("DOMContentLoaded", () => {
       loadState();
@@ -1536,10 +3038,31 @@
       document.getElementById("client-project").value = meta.clientProject || "";
       document.getElementById("offer-date").value = meta.offerDate || new Date().toISOString().split("T")[0];
       document.getElementById("discount-input").value = meta.discount || 0;
+      const surchargeInp = document.getElementById("surcharge-input");
+      if (surchargeInp) surchargeInp.value = meta.surcharge || 0;
 
       renderJobList();
       renderOffer();
       updateHistoryBadge();
+      updateSyncStatusUI();
+
+      // Display version & release date consistently
+      const hVer = document.getElementById("header-version-tag");
+      const fVer = document.getElementById("footer-version-text");
+      const mVer = document.getElementById("sync-modal-version");
+      if (hVer) hVer.textContent = `${APP_VERSION} • ${APP_RELEASE_DATE}`;
+      if (fVer) fVer.textContent = `Έκδοση ${APP_VERSION} — ${APP_RELEASE_DATE}`;
+      if (mVer) mVer.textContent = `${APP_VERSION} • ${APP_RELEASE_DATE}`;
+
+      // Auto-sync on startup if configured and online
+      if (syncCfg.url && syncCfg.pin && navigator.onLine) {
+        syncWithGoogleSheets(true);
+      }
+
+      // Register Service Worker for full offline PWA support (when served via https/localhost)
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
     });
   </script>
 </body>
